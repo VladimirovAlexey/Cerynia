@@ -27,6 +27,38 @@ to recompute them from the raw data files alone.
 Datasets (CMS-PAS-SMP-20-003):
     CMS13_dQ_50to76, CMS13_dQ_76to106, CMS13_dQ_106to170,
     CMS13_dQ_170to350, CMS13_dQ_350to1000
+
+Result of inspection 15.12.2026 (KPC27 project, data revision of Stage 1):
+    The PAS tables were compared bin by bin with the final publication,
+    CMS, Eur.Phys.J.C 83 (2023) 628 [arXiv:2205.04897], HEPData record
+    ins2079374 (v1), tables "pT ll mass <Q-window>".
+    - Definitions of the final measurement (HEPData + Rivet routine
+      CMS_2022_I2079374): dressed leptons (photons within dR<0.1 added),
+      |eta|<2.4, pT>20 GeV, leading lepton pT>25 GeV, ee and mumu channels
+      combined (the "MU+ MU-" in the .dat headers is only a label).
+      dSigma/dpT in pb/GeV, divided by the bin width. The data are NOT
+      corrected to Born level, so the QED-FSR factors below are still needed
+      in principle.
+    - 106to170, 170to350, 350to1000: same bins; values agree to <=0.13%
+      (rounding), total errors to <=0.08 percentage points. The PAS data
+      are effectively the final data.
+    - 50to76: same bins; in the TMD region the PAS values are 0.3-1.2% lower
+      than the final ones (within the ~2% errors); at qT>85 GeV 4-6% lower.
+    - 76to106: same bins; differences <=0.6% in the TMD region, up to 4% at
+      large qT. Total errors at large qT were reduced in the final paper.
+    - The 9 unlabelled breakdown columns of the .dat files are, in order:
+      data stat., unfolding stat., unfolding model, int. luminosity,
+      lepton energy, efficiency, backgrounds, jet energy, others.
+    - HEPData gives the luminosity uncertainty per bin as 1.2-1.9% (not a
+      flat 1.2%), and full covariance matrices for each source; this
+      parsing treats all non-luminosity errors as uncorrelated.
+    - The FSR factors were computed by CMS (L. Moureaux) from 2020 artemide
+      predictions (data/CMS/CMS-fsr-corrections/aTMDe_for_CMS13.zip) folded
+      with CMS MadGraph migration maps between mass bins. They are strongly
+      model-dependent: in 50to76 they fall from 1.00 to 0.74 over the
+      TMD-region bins (qT=0-12 GeV), and the factor 1.68 for the 85-160 GeV bin
+      of 106to170 looks like a fluctuation. The poor description of 50to76 is
+      most likely related to these factors, not to the data.
 """
 
 import sys

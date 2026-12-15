@@ -63,22 +63,97 @@ def loadData(listOfNames, dirs):
     return Cerynia.DataMultiSet(dataCollection)
 
 #%%
+##################Cut function
+def cutFuncSIDIS(p):          
+    if p["z_avg"]>0.8:
+        return False , p
+    ## bins with low z drop
+    if p["z_avg"]<0.2:
+        return False , p
+    
+    par=1.0
+    if p["xSec"]<0.00000001:
+        err=1
+        delta=1
+    else:
+        ##############3 I MULTIPLY THE ERROR BY 100 (so it does not affect the cuts)
+        err=10000#*numpy.sqrt(p.uncorrErrorsSquare)/p.xSec    
+        gamma2=(2.0*p["M_target"]*p["x_avg"]/p["Q_avg"])**2
+        rho2=(p["M_product"]/p["z_avg"]/(p["Q_avg"]))**2
+        qT=p["pT_avg"]/p["z_avg"]*numpy.sqrt((1+gamma2)/(1-gamma2*rho2))
+        delta=qT/(p["Q_avg"])
+        
+        ### compute the largest possible qT (approximate)
+        gamma2WORST=(2.0*p["M_target"]*p["x_max"]/p["Q_avg"])**2
+        # it is definitely not a TMD point
+        if gamma2WORST*rho2>1:
+            return False , p
+        qTWORST=p["pT_max"]/p["z_min"]*numpy.sqrt((1+gamma2WORST)/(1-gamma2WORST*rho2))
+
+        ## drop if qT>Q/2
+        if qTWORST>p["Q_avg"]/2:
+            return False , p
+
+    ### drop Q<2
+    if p["Q_avg"]<2 :
+        return False , p
+    
+    return (delta<0.1 or (delta<0.25 and par/err*delta**2<1)) , p
+
+#%%    
+def cutFuncDY(p):
+    par=0.5
+    
+    if(p["xSec"]>0):
+        err=Cerynia.Point.uncorrTotal(p)/p["xSec"]
+    else:
+        err=100.
+    delta=p["qT_avg"]/p["Q_avg"]
+    
+    if(p["id"][0] == "E"):
+        delta=p["qT_avg"]/p["Q_max"]
+    
+    if("1_W" in p["id"]):
+        delta=p["qT_min"]/(p["Q_min"]+5.)
+    
+    
+    if(p["id"][0:4] == "E605"):
+        if(p["Q_min"]==10.5):#UPSILON resonance-bin
+            return False , p
+    elif(p["id"][0:4] == "E772"):
+        if(p["Q_min"]<10):#these bins seems broken
+            return False , p
+    elif(p["id"][0:4] == "E615"):
+        if(9<p["Q_avg"]<11.2):#UPSILON resonance-bin
+            return False , p
+    elif(p["id"][0:4] == "E228"):
+        if(9<p["Q_avg"]<11):#UPSILON resonance-bin
+            return False , p
+    else:
+        if(9<p["Q_avg"]<11):#UPSILON resonance-bin
+            return False , p    
+    
+    return ((delta<0.25 and p["qT_avg"]<10.) or (delta<0.25 and par/err*delta**2<1)) , p
+    
+
+#%%
 ### Loading the SIDIS data set
-setSIDISc=loadData([
+theData=loadData([
                 'hermes3D.p.pi+','hermes3D.p.pi-',
                 'hermes3D.d.pi+','hermes3D.d.pi-',
                 'hermes3D.p.k+','hermes3D.p.k-',
                 'hermes3D.d.k+','hermes3D.d.k-',
                 'compass.d.h+','compass.d.h-'],
-                ["/FittingPrograms/KPC26/DataCentered/"])
+                ["DataLib/unpolSIDIS/"])
 
-setSIDISc.prepare()
+setSIDIS=theData.cut(cutFuncSIDIS) 
+setSIDIS.prepare()
 
-print(setSIDISc)
+print(setSIDIS)
 
 #%%
 ### Loading the DY data set
-setDYc=loadData([
+theData=loadData([
                 'CDF1', 'CDF2', 'D01', 'D02', 'D02m', 
                 #'A7-00y10', 'A7-10y20','A7-20y24', 
                 'A8-00y04', 'A8-04y08', 'A8-08y12', 'A8-12y16', 'A8-16y20', 'A8-20y24', 
@@ -94,16 +169,21 @@ setDYc=loadData([
                 'E772',
                 'E605',
                 'D01_W','CDF1_W'
-                ],    
-                ["/FittingPrograms/KPC26/DataCentered/"])
+                ],
+    
+                ["DataLib/DY/","DataLib/DY_W/","DataLib/DY_angular/"])
 
-setDYc.prepare()
+setDY=theData.cut(cutFuncDY) 
+setDY.prepare()
 
-print(setDYc)
+print(setDY)
+
 #%%
 
-Cerynia.harpyInterface.print_chi2_table(setDYc,sys_shift=False,method="semiCentral")
-Cerynia.harpyInterface.print_chi2_table(setSIDISc,sys_shift=False,method="semiCentral")
+Cerynia.harpyInterface.print_chi2_table(setDY,sys_shift=False)
+
+#%%
+Cerynia.harpyInterface.print_chi2_table(setSIDIS,sys_shift=False)
 
 #%%
 #######################################

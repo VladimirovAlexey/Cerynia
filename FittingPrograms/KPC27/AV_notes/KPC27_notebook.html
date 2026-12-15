@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPC27 — fit notebook</title>
+
+<!-- Formulas: MathJax 3. Inline $...$ or \(...\), display $$...$$ or \[...\].
+     Numbered equations: \begin{equation}\label{eq:name} ... \end{equation}, cite with \eqref{eq:name}.
+     Needs internet access the first time the page loads (CDN). -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath:  [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<style>
+  :root {
+    --bg: #fdfdfb; --fg: #1f2328; --muted: #6a737d; --line: #d8dee4;
+    --accent: #2b5797; --panel: #f3f5f7; --code: #f6f8fa;
+    --planned: #8a6d00; --planned-bg: #fff4c2;
+    --running: #0b5cad; --running-bg: #dcecff;
+    --done: #1a7f37;    --done-bg: #dafbe1;
+    --failed: #b42318;  --failed-bg: #ffe1de;
+    --super: #57606a;   --super-bg: #eaeef2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --fg: #e6e8eb; --muted: #9aa4af; --line: #343a42;
+      --accent: #7fb0ff; --panel: #1f2329; --code: #1f2329;
+      --planned: #ffd866; --planned-bg: #3b3311;
+      --running: #8cc3ff; --running-bg: #10304f;
+      --done: #7ee2a0;    --done-bg: #12361f;
+      --failed: #ff9b91;  --failed-bg: #45150f;
+      --super: #b0b8c1;   --super-bg: #2a2f36;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* layout: fixed table of contents on the left */
+  #toc {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 250px;
+    overflow-y: auto; padding: 18px 14px; border-right: 1px solid var(--line);
+    background: var(--panel); font-size: 13.5px;
+  }
+  #toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+  #toc ul { list-style: none; margin: 0; padding: 0; }
+  #toc li { margin: 2px 0; }
+  #toc li.lvl2 { margin-top: 8px; font-weight: 600; }
+  #toc li.lvl3 { padding-left: 12px; }
+  #toc li.stage { padding-left: 12px; }
+  #toc li.run  { padding-left: 24px; font-size: 12.5px; }
+  #toc .tools { margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-size: 12px; padding: 3px 8px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg);
+  }
+  main { margin-left: 250px; padding: 24px 40px 80px; max-width: 1150px; }
+  @media (max-width: 900px) {
+    #toc { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { margin-left: 0; padding: 18px; }
+  }
+
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 20px; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-top: 36px; }
+  h3 { font-size: 16.5px; margin-top: 22px; }
+  h4 { font-size: 14px; margin: 16px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .empty { color: var(--muted); font-style: italic; }
+
+  /* collapsible blocks */
+  details { border: 1px solid var(--line); border-radius: 6px; margin: 10px 0; background: var(--bg); }
+  details > summary {
+    cursor: pointer; padding: 8px 12px; font-weight: 600; list-style: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details[open] > summary { border-bottom: 1px solid var(--line); }
+  details > .body { padding: 6px 16px 12px; }
+  details details { background: var(--panel); }
+  details details > summary { font-weight: 500; font-size: 14px; }
+  summary .date { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 13px; }
+  :target, .flash { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* status badges */
+  .badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; text-transform: uppercase; letter-spacing: .04em; }
+  .planned    { color: var(--planned); background: var(--planned-bg); }
+  .running    { color: var(--running); background: var(--running-bg); }
+  .done       { color: var(--done);    background: var(--done-bg); }
+  .failed     { color: var(--failed);  background: var(--failed-bg); }
+  .superseded { color: var(--super);   background: var(--super-bg); }
+
+  /* tables */
+  table { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }
+  thead th { background: var(--panel); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.kv th { background: var(--panel); white-space: nowrap; font-weight: 600; }
+  table.datatable { font-size: 13px; width: 100%; }
+  table.datatable td:first-child { white-space: nowrap; }
+  table.datatable td:nth-child(4) { white-space: nowrap; }
+  table.datatable tr.group td { background: var(--panel); font-weight: 600; color: var(--muted); }
+
+  pre, code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 13px; }
+  code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
+  pre { background: var(--code); padding: 10px 12px; border-radius: 6px; overflow-x: auto; line-height: 1.4; }
+  pre code { background: none; padding: 0; }
+
+  .note { border-left: 3px solid var(--accent); background: var(--panel); padding: 6px 12px; margin: 10px 0; }
+  .log-entry { margin: 6px 0; }
+  .log-entry .date { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
+</style>
+</head>
+
+<body>
+<nav id="toc">
+  <h2>Contents</h2>
+  <ul id="toc-list"></ul>
+  <div class="tools">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+</nav>
+
+<main>
+<h1>KPC27 — fit notebook</h1>
+<p class="subtitle">DY + SIDIS TMD fit with kinematic power corrections · <code>FittingPrograms/KPC27</code></p>
+
+<!-- ======================================================================= -->
+<h2 id="about">About</h2>
+<p class="empty">Purpose, conventions and references go here.</p>
+
+<!-- ======================================================================= -->
+<h2 id="plan">Plan</h2>
+<div class="note">
+  The fit is built up in stages: each new stage adds data to the previous one.
+  The aim is to get good results at each stage before moving on to the next (it may not work).
+  Every stage starts with a revision of the data.
+</div>
+
+<details class="stage" id="stage-1">
+  <summary><span class="badge running">running</span> Stage 1 — Unpolarized DY</summary>
+  <div class="body">
+    <h4>Data revision</h4>
+    <details id="stage-1-data" open>
+      <summary><span class="badge running">in progress</span> Unpolarized DY data <span class="date">2026-12-15</span></summary>
+      <div class="body">
+        <p>Compared: the bibliography synopsis (<code>/data/WorkingFiles/TMD/Bibliography/TMD_data_core_papers.html</code>,
+          group "Unpolarized cross sections", 33 papers) against <code>DataLib/DY</code> and <code>DataLib/DY_W</code>.
+          Starting point: the DY list of ART23/ART25 (36 files incl. 2 W sets, identical in both, copied into the KPC27 scripts).</p>
+
+        <h4 id="dy-data-table">DataLib DY data sets</h4>
+        <p><b>N<sub>TMD</sub>/N</b> = points passing the ART25 DY cut function (as in <code>cutFuncDY</code> of the KPC27 scripts: roughly
+          $q_T/Q&lt;0.25$, Υ region removed) / all points in the file.
+          Ranges in the kinematics column are read from the files: Q and q<sub>T</sub> in GeV.
+          Fixed-target "y" fields: rapidity for E288, x<sub>F</sub> for E605, E772, E537.</p>
+        <p>
+          <span class="badge done">included</span> 30 files, 577 pts (ART25 list: 36 files, minus 2 W sets dropped, 3 CMS13_dQ and D02m moved to candidates) ·
+          <span class="badge running">in process</span> 1 measurement not yet in DataLib (ATLAS 2404.06204) ·
+          <span class="badge planned">pending decision</span> ·
+          <span class="badge failed">excluded</span>
+        </p>
+
+        <table class="datatable">
+          <thead>
+            <tr><th>Data set</th><th class="num">N<sub>TMD</sub>/N</th><th>Kinematics</th><th>Decision</th><th>Comments</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="5">Fixed target, proton beam</td></tr>
+            <tr><td><code>E288-200</code></td><td class="num">43/89</td><td>p+Cu, √s=19.4 GeV, Q=4–11, y=0.1–0.7</td><td><span class="badge done">included</span></td><td>PRD 23 (1981) 604. Nuclear target.</td></tr>
+            <tr><td><code>E288-300</code></td><td class="num">53/118</td><td>p+Cu, √s=23.7 GeV, Q=4–12, y=−0.09–0.51</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+            <tr><td><code>E288-400</code></td><td class="num">79/177</td><td>p+Cu, √s=27.4 GeV, Q=5–14, y=−0.27–0.33</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+            <tr><td><code>E605</code></td><td class="num">53/74</td><td>p+Cu, √s=38.8 GeV, Q=7–18, x<sub>F</sub>=−0.1–0.2</td><td><span class="badge done">included</span></td><td>PRD 43 (1991) 2815. Υ bin removed by the cut.</td></tr>
+            <tr><td><code>E772</code></td><td class="num">35/91</td><td>p+D, √s=38.8 GeV, Q=5–15, x<sub>F</sub>=0.1–0.3</td><td><span class="badge done">included</span></td><td>PRD 50 (1994) 3038 + erratum. Bins with Q&lt;10 removed by the cut ("seem broken").</td></tr>
+
+            <tr class="group"><td colspan="5">Fixed target, antiproton beam</td></tr>
+            <tr><td><code>E537-dQ</code></td><td class="num">57/137</td><td>p̄+W, √s=15.3 GeV, Q=4–9, x<sub>F</sub>=−0.1–1, Q-differential</td><td><span class="badge planned">pending decision</span></td><td>PRD 38 (1988) 1377. Missed earlier: the p̄ beam probes proton TMDs, but no proton fit has used it. Nuclear target (W).</td></tr>
+            <tr><td><code>E537-dxF</code></td><td class="num">108/154</td><td>same, x<sub>F</sub>-differential</td><td><span class="badge planned">pending decision</span></td><td>Same events as <code>E537-dQ</code> (another projection): use at most one of the two.</td></tr>
+
+            <tr class="group"><td colspan="5">RHIC</td></tr>
+            <tr><td><code>PHE200</code></td><td class="num">3/12</td><td>pp, √s=200 GeV, Q=4.8–8.2, 1.2&lt;|y|&lt;2.2</td><td><span class="badge done">included</span></td><td>PHENIX, arXiv:1805.02448.</td></tr>
+            <tr><td><code>STAR510</code></td><td class="num">11/11</td><td>pp, √s=510 GeV, Q=73–114, |y|&lt;1</td><td><span class="badge done">included</span></td><td>STAR, arXiv:2308.15496.</td></tr>
+
+            <tr class="group"><td colspan="5">Tevatron (pp̄)</td></tr>
+            <tr><td><code>CDF1</code></td><td class="num">33/50</td><td>√s=1.8 TeV, Q=66–116, all y</td><td><span class="badge done">included</span></td><td>Run I, hep-ex/0001021.</td></tr>
+            <tr><td><code>CDF2</code></td><td class="num">45/82</td><td>√s=1.96 TeV, Q=66–116, all y</td><td><span class="badge done">included</span></td><td>Run II, arXiv:1207.7138.</td></tr>
+            <tr><td><code>D01</code></td><td class="num">16/26</td><td>√s=1.8 TeV, Q=75–105, all y</td><td><span class="badge done">included</span></td><td>Run I, hep-ex/9907009.</td></tr>
+            <tr><td><code>D02</code></td><td class="num">9/23</td><td>√s=1.96 TeV, Q=70–110, all y, normalized</td><td><span class="badge done">included</span></td><td>Run II ee, arXiv:0712.0803.</td></tr>
+            <tr><td><code>D02m</code></td><td class="num">4/13</td><td>√s=1.96 TeV, Q=65–115, μμ with fiducial cuts, normalized</td><td><span class="badge planned">pending decision</span></td><td>Run II μμ, arXiv:1006.0618. In ART25. Moved to the candidates (2026-12-15).</td></tr>
+
+            <tr class="group"><td colspan="5">ATLAS</td></tr>
+            <tr><td><code>A7-00y10</code>, <code>-10y20</code>, <code>-20y24</code></td><td class="num">5+5+8 /78</td><td>√s=7 TeV, Q=66–116, |y| bins up to 2.4, normalized</td><td><span class="badge planned">pending decision</span></td><td>arXiv:1406.3660. Commented out in ART23/ART25. It was observed that these data may contradict A8.</td></tr>
+            <tr><td><code>A8-00y04</code> … <code>A8-20y24</code> (6 files)</td><td class="num">30/120</td><td>√s=8 TeV, Q=66–116, |y| bins of 0.4 up to 2.4</td><td><span class="badge done">included</span></td><td>arXiv:1512.02192, absolute.</td></tr>
+            <tr><td><code>A8-46Q66</code></td><td class="num">5/20</td><td>√s=8 TeV, Q=46–66, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+            <tr><td><code>A8-116Q150</code></td><td class="num">9/20</td><td>√s=8 TeV, Q=116–150, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+            <tr><td><code>A8-*-norm</code> (8 files)</td><td class="num">—</td><td>as the absolute A8 sets</td><td><span class="badge failed">excluded</span></td><td>Normalized variants are ignored when an absolute variant exists.</td></tr>
+            <tr><td><code>A8_full_dy</code></td><td class="num">39/178</td><td>√s=8 TeV, Q=80–100, |y|&lt;3.6, full lepton phase space (no fiducial cuts)</td><td><span class="badge planned">pending decision</span></td><td>arXiv:2309.09318. Same 2012 events as A8 (Z-peak y-bins), so an alternative to them, not an addition.</td></tr>
+            <tr><td><code>A13-norm</code></td><td class="num">5/44</td><td>√s=13 TeV, Q=66–116, |y|&lt;2.5, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1912.02844. Only the normalized variant exists.</td></tr>
+
+            <tr class="group"><td colspan="5">CMS</td></tr>
+            <tr><td><code>CMS7</code></td><td class="num">8/18</td><td>√s=7 TeV, Q=60–120, |y|&lt;2.1, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1110.4973.</td></tr>
+            <tr><td><code>CMS8</code></td><td class="num">8/18</td><td>√s=8 TeV, Q=60–120, |y|&lt;2.1, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1606.05864 (Z part).</td></tr>
+            <tr><td><code>CMS8_full_dy</code></td><td class="num">0/50</td><td>√s=8 TeV, Q=81–101, |y| bins up to 2</td><td><span class="badge failed">excluded</span></td><td>arXiv:1504.03511. The first q<sub>T</sub> bin is [0, 20] GeV: nothing in the TMD regime.</td></tr>
+            <tr><td><code>CMS13-00y04</code> … <code>CMS13-16y24</code> (5 files)</td><td class="num">64/165</td><td>√s=13 TeV, Q=76–106, |y| bins up to 2.4</td><td><span class="badge done">included</span></td><td>arXiv:1909.04133, absolute.</td></tr>
+            <tr><td><code>CMS13-*-norm</code> (5 files)</td><td class="num">—</td><td>as the absolute CMS13 sets</td><td><span class="badge failed">excluded</span></td><td>Normalized variants are ignored when an absolute variant exists.</td></tr>
+            <tr><td><code>CMS13_dQ_50to76</code></td><td class="num">6/16</td><td>√s=13 TeV, Q=50–76, |y|&lt;2.4</td><td><span class="badge failed">excluded</span></td><td>Below the Z peak the data are very weird and do not fit anything. A correction factor seems to be missing. <a href="#cms13dq-check">Check 2026-12-15</a>: the data agree with the final paper within ~1% in the TMD region; the suspect is the QED-FSR correction (factors 1.00→0.74).</td></tr>
+            <tr><td><code>CMS13_dQ_76to106</code></td><td class="num">13/37</td><td>√s=13 TeV, Q=76–106, |y|&lt;2.4</td><td><span class="badge failed">excluded</span></td><td>The Z peak is in another set (<code>CMS13-*</code>). <a href="#cms13dq-check">Check 2026-12-15</a>: differences from the final paper ≤0.6% in the TMD region.</td></tr>
+            <tr><td><code>CMS13_dQ_106to170</code></td><td class="num">10/16</td><td>√s=13 TeV, Q=106–170, |y|&lt;2.4</td><td><span class="badge planned">pending decision</span></td><td>In ART25. Parsed from the preliminary CMS-PAS-SMP-20-003. <a href="#cms13dq-check">Checked 2026-12-15</a> against the final publication, EPJC 83 (2023) 628 [arXiv:2205.04897]: identical to rounding (≤0.13%). Moved to the candidates (2026-12-15): to be inspected against the fit.</td></tr>
+            <tr><td><code>CMS13_dQ_170to350</code></td><td class="num">11/13</td><td>√s=13 TeV, Q=170–350, |y|&lt;2.4</td><td><span class="badge planned">pending decision</span></td><td>As above. Moved to the candidates (2026-12-15): to be inspected against the fit.</td></tr>
+            <tr><td><code>CMS13_dQ_350to1000</code></td><td class="num">12/13</td><td>√s=13 TeV, Q=350–1000, |y|&lt;2.4</td><td><span class="badge planned">pending decision</span></td><td>As above. Moved to the candidates (2026-12-15): to be inspected against the fit.</td></tr>
+
+            <tr class="group"><td colspan="5">LHCb (forward, 2&lt;y&lt;4.5, Q=60–120)</td></tr>
+            <tr><td><code>LHCb5</code></td><td class="num">10/12</td><td>√s=5.02 TeV</td><td><span class="badge planned">pending decision</span></td><td>arXiv:2308.12940. To be added. Never used in TMD extractions. Already in the candidates list of <code>DY_only_fit.py</code> (2026-12-15).</td></tr>
+            <tr><td><code>LHCb7</code></td><td class="num">10/14</td><td>√s=7 TeV</td><td><span class="badge done">included</span></td><td>arXiv:1505.07024.</td></tr>
+            <tr><td><code>LHCb8</code></td><td class="num">9/14</td><td>√s=8 TeV</td><td><span class="badge done">included</span></td><td>arXiv:1511.08039.</td></tr>
+            <tr><td><code>LHCb13(2016)</code></td><td class="num">11/14</td><td>√s=13 TeV</td><td><span class="badge failed">excluded</span></td><td>arXiv:1607.06495. Replaced by <code>LHCb13_dy</code>.</td></tr>
+            <tr><td><code>LHCb13(2021)</code></td><td class="num">9/14</td><td>√s=13 TeV, y-integrated</td><td><span class="badge failed">excluded</span></td><td>arXiv:2112.07458: the same measurement as <code>LHCb13_dy</code>, but only the p<sub>T</sub> spectrum integrated over 2&lt;y&lt;4.5. Same events, redundant.</td></tr>
+            <tr><td><code>LHCb13_dy</code></td><td class="num">49/70</td><td>√s=13 TeV, y bins</td><td><span class="badge done">included</span></td><td>arXiv:2112.07458, double-differential in (p<sub>T</sub>, y).</td></tr>
+
+            <tr class="group"><td colspan="5">W bosons (<code>DataLib/DY_W</code>)</td></tr>
+            <tr><td><code>A13_W+</code>, <code>A13_W-</code></td><td class="num">2/10 each</td><td>pp, √s=13 TeV, W<sup>±</sup>→ℓν, full lepton phase space, Born leptons, absolute (pb/GeV, one lepton flavour)</td><td><span class="badge planned">pending decision</span></td><td>arXiv:2509.13759, HEPData ins2970689. Parsed 2026-12-15 by <code>OtherPrograms/DataParsing/DY_W/ATLAS13_W.py</code>.
+              proc_id 4 (W<sup>+</sup>) / 5 (W<sup>−</sup>); no cuts; y=±10; Q=20–300, ⟨Q⟩=80 (as <code>CMS_W.py</code>);
+              normErr 0.92% (lumi), removed in quadrature from the symmetrized sys (assumed included there).
+              TMD bins 0–8 and 8–17 GeV: stat 1.1/3.2% (W<sup>+</sup>), 1.9/4.1% (W<sup>−</sup>); statistical correlations not used (the correlation file was not in the download).
+              First absolute W data: artemide's W normalization not yet tested in a fit. Integrated: ≈12.1 nb (W<sup>+</sup>), ≈9.0 nb (W<sup>−</sup>).
+              To confirm: y- and Q-range choices, lumi-in-sys assumption.<br><b>Problem (2026-12-15):</b> with Q=20–300 and full y, the KPC computation calls x down to ~2·10<sup>−6</sup> (reported: x=8.77·10<sup>−6</sup>), below the KPC x-grid (x<sub>1</sub>x<sub>2</sub>≥Q²/s needs Q≳40 at 13 TeV). Narrowing Q (e.g. 40–300) would cut ~1% of the W line shape; not done, since these are only 2 TMD points per charge. Kept as pending decision.</td></tr>
+            <tr><td><code>A7_W-combined</code>, <code>-electron</code>, <code>-muon</code></td><td class="num">2/11 each</td><td>pp, √s=7 TeV, W→ℓν, Born p<sub>T</sub>, normalized</td><td><span class="badge planned">pending decision</span></td><td>arXiv:1108.6308. To be considered. p<sub>T</sub>(W) from the hadronic recoil. "Combined" is the e+μ combination: use either it or the two channels.</td></tr>
+            <tr><td><code>CMS8_W-electron</code>, <code>-muon</code></td><td class="num">2/13 each</td><td>pp, √s=8 TeV, W→ℓν, normalized</td><td><span class="badge planned">pending decision</span></td><td>arXiv:1606.05864. To be considered.</td></tr>
+            <tr><td><code>CDF1_W</code></td><td class="num">6/20</td><td>pp̄, √s=1.8 TeV, W→eν, normalized</td><td><span class="badge failed">excluded</span></td><td>PRL 66 (1991) 2951. Dropped (was in ART25). Obsolete Run 0 data.</td></tr>
+            <tr><td><code>D01_W</code></td><td class="num">7/20</td><td>pp̄, √s=1.8 TeV, W→eν, normalized</td><td><span class="badge failed">excluded</span></td><td>PRL 80 (1998) 5498 [hep-ex/9803003]. Dropped (was in ART25). Detector-level shape, not corrected for resolution. The file header says "hep-ph/9803003".</td></tr>
+
+            <tr class="group"><td colspan="5">Pion beam (<code>DataLib/piDY</code>)</td></tr>
+            <tr><td><code>E537.pi.*</code>, <code>E615.pi.*</code> (4 files)</td><td class="num">—</td><td>π<sup>−</sup>+W, √s=15.3 and 21.8 GeV</td><td><span class="badge failed">excluded</span></td><td>Pion/kaon data are ignored in this fit.</td></tr>
+          </tbody>
+        </table>
+
+        <details id="cms13dq-check">
+          <summary><span class="badge done">done</span> Check: <code>CMS13_dQ_*</code> (PAS) vs the final paper <span class="date">2026-12-15</span></summary>
+          <div class="body">
+            <p>The PAS tables typed into <code>data/CMS/CMS13_*.dat</code> (CMS-PAS-SMP-20-003, parser
+              <code>OtherPrograms/DataParsing/DY/CMS13_largeQ.py</code>) were compared bin by bin with the final publication:
+              CMS, EPJC 83 (2023) 628 [arXiv:2205.04897], HEPData record ins2079374 (v1).
+              The result is also written into the parser's header ("Result of inspection 15.12.2026").</p>
+
+            <p><b>Definitions of the final measurement</b> (HEPData + Rivet routine <code>CMS_2022_I2079374</code>):
+              dressed leptons (photons within $\Delta R&lt;0.1$ added back), $|\eta|&lt;2.4$, $p_T&gt;20$ GeV, leading lepton $p_T&gt;25$ GeV,
+              ee and μμ combined. Values are dσ/dp<sub>T</sub> in pb/GeV, divided by the bin width.
+              The data are <i>not</i> corrected to Born level, so a QED-FSR correction of the theory is still needed.</p>
+
+            <table>
+              <thead><tr><th>Set</th><th>Bins</th><th class="num">max |PAS/final − 1|</th><th class="num">max Δ(total error)</th><th>Note</th></tr></thead>
+              <tbody>
+                <tr><td><code>106to170</code></td><td>16 = 16</td><td class="num">0.12%</td><td class="num">0.07 pp</td><td>Identical up to rounding.</td></tr>
+                <tr><td><code>170to350</code></td><td>13 = 13</td><td class="num">0.13%</td><td class="num">0.05 pp</td><td>Identical up to rounding.</td></tr>
+                <tr><td><code>350to1000</code></td><td>13 = 13</td><td class="num">0.12%</td><td class="num">0.08 pp</td><td>Identical up to rounding.</td></tr>
+                <tr><td><code>76to106</code></td><td>37 = 37</td><td class="num">≤0.6% (TMD region), 4% (high q<sub>T</sub>)</td><td class="num">5.7 pp (high q<sub>T</sub>)</td><td>Errors at large q<sub>T</sub> reduced in the final paper.</td></tr>
+                <tr><td><code>50to76</code></td><td>16 = 16</td><td class="num">0.3–1.2% (TMD region), 4–6% (q<sub>T</sub>&gt;85)</td><td class="num">3.9 pp (high q<sub>T</sub>)</td><td>PAS values slightly lower, within the ~2% errors.</td></tr>
+              </tbody>
+            </table>
+
+            <p><b>Conclusions</b></p>
+            <ul>
+              <li>The three high-mass sets used in the fit are effectively the final data.</li>
+              <li>The data do not explain the poor description of <code>50to76</code>.
+                The theory there is multiplied by QED-FSR factors (nofsr/fsr) computed by CMS (L. Moureaux)
+                from 2020 artemide predictions folded with CMS MadGraph migration maps between mass bins
+                (<code>data/CMS/CMS-fsr-corrections/</code>). In the TMD-region bins of 50–76 they fall from 1.00 to 0.74 (q<sub>T</sub> = 0–12 GeV):
+                large and model-dependent, the most likely culprit.</li>
+              <li>In <code>106to170</code> the FSR factor of the 85–160 GeV bin is 1.68 (neighbours ≈1.04–1.11), probably a fluctuation.
+                That bin is outside the TMD region.</li>
+              <li>The 9 unlabelled breakdown columns of the .dat files are: data stat., unfolding stat., unfolding model, luminosity,
+                lepton energy, efficiency, backgrounds, jet energy, others.</li>
+              <li>Possible improvements: HEPData has a full covariance matrix for each source (the parser treats everything except luminosity as uncorrelated),
+                and a per-bin luminosity uncertainty of 1.2–1.9% (the parser uses a flat 1.2%).</li>
+            </ul>
+          </div>
+        </details>
+
+        <h4>In the bibliography, not in DataLib</h4>
+        <table class="datatable">
+          <thead><tr><th>Measurement</th><th>Kinematics</th><th>Decision</th><th>Comments</th></tr></thead>
+          <tbody>
+            
+            <tr><td>ATLAS, arXiv:2404.06204</td><td>W and Z p<sub>T</sub>, 5.02 and 13 TeV, low pile-up</td><td><span class="badge running">in process</span></td><td>No HEPData record. To be parsed into DataLib. Tables not on HEPData. Requested from ATLAS on 21.10.2026: they promised to upload them, but nothing has appeared. Wrote again to the group conveners on 15.12.2026; waiting for an answer. Digitizing the figure PDFs was considered and rejected.</td></tr>
+            <tr><td>UA2, Z.Phys.C 47 (1990) 523</td><td>W and Z p<sub>T</sub>, pp̄, 630 GeV</td><td><span class="badge failed">excluded</span></td><td>Huge uncertainties compared with the LHC data.</td></tr>
+            <tr><td>ISR R209 (Paradiso, PhD thesis)</td><td>pp, √s=62 GeV, Q=5–11</td><td><span class="badge failed">excluded</span></td><td>No official data.</td></tr>
+            <tr><td>NA10, NA3</td><td>π/K beams</td><td><span class="badge failed">excluded</span></td><td>Pion/kaon data are ignored in this fit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <h4 id="stage-1-fits">Runs</h4>
+    <table class="datatable">
+      <thead><tr><th>#</th><th>Run</th><th>Status</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Preliminary run</td><td><span class="badge running">running</span></td><td><a href="#run-preliminary">Run: preliminary</a></td></tr>
+        <tr><td class="num">2</td><td>Large-x: switch on/off</td><td><span class="badge planned">pending</span></td><td><a href="#run-largex">Run: large-x on/off</a></td></tr>
+        <tr><td class="num">3</td><td>Different PDF sets</td><td><span class="badge planned">pending</span></td><td><a href="#run-pdfs">Run: different PDF sets</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<details class="stage" id="stage-2">
+  <summary><span class="badge planned">planned</span> Stage 2 — + DY angular coefficients (A<sub>4</sub> at least)</summary>
+  <div class="body">
+    <h4>Data revision</h4>
+    <p class="empty">Not started.</p>
+    <h4>Fits</h4>
+    <p class="empty">No runs yet.</p>
+  </div>
+</details>
+
+<details class="stage" id="stage-3">
+  <summary><span class="badge planned">planned</span> Stage 3 — + SIDIS</summary>
+  <div class="body">
+    <h4>Data revision</h4>
+    <p class="empty">Not started.</p>
+    <h4>Fits</h4>
+    <p class="empty">No runs yet.</p>
+  </div>
+</details>
+
+<details class="stage" id="stage-4">
+  <summary><span class="badge planned">planned</span> Stage 4+ — Further extensions</summary>
+  <div class="body">
+    <p class="empty">To be decided.</p>
+  </div>
+</details>
+
+<!-- ======================================================================= -->
+<h2 id="runs">Runs</h2>
+
+<details class="run" id="run-preliminary">
+  <summary><span class="badge running">running</span> Run: preliminary — Stage 1, first KPC fit of DY <span class="date">2026-12-15</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>First KPC fit of the unpolarized DY data in the preliminary list, started from ART25. See <a href="#stage-1">Stage 1</a>.</p>
+
+    <h4>Setup</h4>
+    <table class="kv">
+      <tr><th>Script</th><td><code>FittingPrograms/KPC27/DY_only_fit.py</code> (cells "Single fit (iMinuit)")</td></tr>
+      <tr><th>Configuration</th><td><code>RUN_CONFIGURATION="KPC"</code></td></tr>
+      <tr><th>INI</th><td><code>INI/ART25_DY_KPC.atmde</code></td></tr>
+      <tr><th>Data / cuts</th><td><code>setDY_preliminary</code>: <code>theData_preliminary</code> (30 files) cut by <code>cutFuncDY</code> (ART25), 659 points.
+        <code>A13_W±</code> removed (x below the KPC grid, see the <a href="#dy-data-table">data table</a>).</td></tr>
+      <tr><th>Free parameters</th><td>10 of 16, as in ART25 <code>DYonly-fit.py</code>: fixed x<sub>0</sub>, x<sub>3</sub>, x<sub>8</sub>, x<sub>10</sub>, x<sub>14</sub>, x<sub>15</sub>
+        (x<sub>0–3</sub> TMDR, x<sub>4–15</sub> uTMDPDF; see <a href="#np-params">parameter table</a>)</td></tr>
+      <tr><th>Starting values</th><td>ART25: <code>inARRAY_TMDR + inARRAY_PDF</code></td></tr>
+      <tr><th>Minimizer</th><td>iMinuit migrad, strategy 1, tol = 0.1·N</td></tr>
+    </table>
+
+    <h4>Results</h4>
+    <table>
+      <thead><tr><th></th><th class="num">N<sub>pt</sub></th><th class="num">$\chi^2/N$</th></tr></thead>
+      <tbody>
+        <tr><td>DY</td><td class="num">659</td><td class="num"></td></tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Parameters</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+    <details>
+      <summary>Per-dataset χ² table</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+
+    <h4>Comments</h4>
+    <p></p>
+  </div>
+</details>
+
+<details class="run" id="run-largex">
+  <summary><span class="badge planned">pending</span> Run: large-x on/off — Stage 1 <span class="date">2026-12-15</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>Fit with the large-x option switched on and off, to see its effect. Details to be defined.</p>
+
+    <h4>Setup</h4>
+    <table class="kv">
+      <tr><th>Script</th><td><code></code></td></tr>
+      <tr><th>Configuration</th><td></td></tr>
+      <tr><th>INI</th><td><code></code></td></tr>
+      <tr><th>Data / cuts</th><td></td></tr>
+      <tr><th>Free parameters</th><td></td></tr>
+      <tr><th>Starting values</th><td></td></tr>
+    </table>
+
+    <h4>Results</h4>
+    <table>
+      <thead><tr><th></th><th class="num">N<sub>pt</sub></th><th class="num">$\chi^2/N$</th></tr></thead>
+      <tbody>
+        <tr><td>DY</td><td class="num"></td><td class="num"></td></tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Parameters</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+    <details>
+      <summary>Per-dataset χ² table</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+
+    <h4>Comments</h4>
+    <p></p>
+  </div>
+</details>
+
+<details class="run" id="run-pdfs">
+  <summary><span class="badge planned">pending</span> Run: different PDF sets — Stage 1 <span class="date">2026-12-15</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>Fit with different collinear PDF sets. Details to be defined.</p>
+
+    <h4>Setup</h4>
+    <table class="kv">
+      <tr><th>Script</th><td><code></code></td></tr>
+      <tr><th>Configuration</th><td></td></tr>
+      <tr><th>INI</th><td><code></code></td></tr>
+      <tr><th>Data / cuts</th><td></td></tr>
+      <tr><th>Free parameters</th><td></td></tr>
+      <tr><th>Starting values</th><td></td></tr>
+    </table>
+
+    <h4>Results</h4>
+    <table>
+      <thead><tr><th></th><th class="num">N<sub>pt</sub></th><th class="num">$\chi^2/N$</th></tr></thead>
+      <tbody>
+        <tr><td>DY</td><td class="num"></td><td class="num"></td></tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Parameters</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+    <details>
+      <summary>Per-dataset χ² table</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+
+    <h4>Comments</h4>
+    <p></p>
+  </div>
+</details>
+
+<!--
+  RUN TEMPLATE: copy, replace NNN, put inside the "Runs" section.
+  Status badge classes: planned · running · done · failed · superseded.
+  Link to a run from anywhere: <a href="#run-NNN">Run NNN</a>  (it opens automatically).
+
+<details class="run" id="run-NNN">
+  <summary><span class="badge planned">planned</span> Run NNN — short title <span class="date">YYYY-MM-DD</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p></p>
+
+    <h4>Setup</h4>
+    <table class="kv">
+      <tr><th>Script</th><td><code></code></td></tr>
+      <tr><th>Configuration</th><td></td></tr>
+      <tr><th>INI</th><td><code></code></td></tr>
+      <tr><th>Data / cuts</th><td></td></tr>
+      <tr><th>Free parameters</th><td></td></tr>
+      <tr><th>Starting values</th><td></td></tr>
+    </table>
+
+    <h4>Results</h4>
+    <table>
+      <thead><tr><th></th><th class="num">N<sub>pt</sub></th><th class="num">$\chi^2/N$</th></tr></thead>
+      <tbody>
+        <tr><td>DY</td><td class="num"></td><td class="num"></td></tr>
+        <tr><td>SIDIS</td><td class="num"></td><td class="num"></td></tr>
+        <tr><td><b>Total</b></td><td class="num"></td><td class="num"></td></tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Parameters</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+    <details>
+      <summary>Per-dataset χ² table</summary>
+      <div class="body"><pre></pre></div>
+    </details>
+
+    <h4>Comments</h4>
+    <p></p>
+  </div>
+</details>
+-->
+
+<!-- ======================================================================= -->
+<h2 id="summary">Results overview</h2>
+<p class="empty">Comparison of finished runs goes here.</p>
+
+<!-- ======================================================================= -->
+<h2 id="notes">Notes &amp; formulas</h2>
+
+<h3 id="np-model">NP model (ART25)</h3>
+<p>The model compiled into harpy (<code>artemide/src/Model/TMDR_model.f90</code>, <code>uTMDPDF_model.f90</code>) is the ART25 model
+  (checked 2026-12-15 against <code>artemide/Models/ART25/Model</code>: identical except the I/O module and the gluon width,
+  \(e^{-0.25b^2}\) instead of \(e^{-0.5b^2}\)).
+  The fit vector is \(x_0\ldots x_{15}\): \(x_{0\text{–}3}\) go to <code>setNPparameters_TMDR</code>,
+  \(x_{4\text{–}15}=\lambda_{1\text{–}12}\) go to <code>setNPparameters_uTMDPDF</code>.</p>
+
+<h4>Collins–Soper kernel (TMDR)</h4>
+\[
+\mathcal{D}(\mu,b)=\mathcal{D}_{\rm pert}\big(\mu_0(b),b^*\big)+\int_{\mu_0(b)}^{\mu}\frac{d\mu'}{\mu'}\,\Gamma_{\rm cusp}(\mu')+\mathcal{D}_{\rm NP}(b),
+\]
+\[
+b^*=\frac{b}{\sqrt{1+b^2/B_{\rm NP}^2}},\qquad \mu_0(b)=\frac{C_0}{b^*},\qquad C_0=2e^{-\gamma_E},
+\]
+\[
+\mathcal{D}_{\rm NP}(b)=b^*\,b_{\rm SS}\Big[c_0+c_1\ln\frac{b^*}{B_{\rm NP}}\Big],\qquad
+b_{\rm SS}=\frac{b}{\big(1+b^6/20^6\big)^{1/6}}.
+\]
+<p>(\(b\) in GeV<sup>−1</sup>; \(\mu_0\) is capped at 1000 GeV. Convention: \(d\mathcal{D}/d\ln\mu=\Gamma_{\rm cusp}\).)</p>
+
+<h4>Unpolarized TMDPDF (uTMDPDF)</h4>
+<p>At the optimal point (ζ-prescription), for the proton:</p>
+\[
+F_f(x,b)=\big[C\otimes f\big](x,b^*_{\rm PDF};\mu_{\rm OPE})\;f^{\rm NP}_f(x,b),
+\]
+\[
+\mu_{\rm OPE}(b)=\frac{C_0}{b}+5\ \text{GeV},\qquad
+b^*_{\rm PDF}=b\,e^{-0.04b^2}+\big(1-e^{-0.04b^2}\big)\frac{C_0}{\mu_{\rm OPE}(b)},
+\]
+\[
+f^{\rm NP}_f(x,b)=\frac{1}{\cosh(w_f\,b)},\qquad
+\begin{aligned}
+w_u&=\lambda_1(1-x)^{\lambda_5}+\lambda_2\,x, & w_{\bar u}&=\lambda_1(1-x)+\lambda_6\,x,\\
+w_d&=\lambda_3(1-x)^{\lambda_7}+\lambda_4\,x, & w_{\bar d}&=\lambda_3(1-x)+\lambda_8\,x,\\
+w_{\rm sea}&=\lambda_9(1-x)+\lambda_{10}\,x &&(s,\bar s,c,\bar c,b,\bar b),
+\end{aligned}
+\]
+\[
+f^{\rm NP}_g=e^{-0.25b^2}.
+\]
+<p>If any \(w_f<0\), all quark \(f^{\rm NP}\) are replaced by \(e^{-10b^2}\) (a penalty that makes such points useless for the fit).
+  \(\lambda_{11},\lambda_{12}\) are not used for the proton. Note that \(\bar u\) shares \(\lambda_1\) with \(u\), and \(\bar d\) shares \(\lambda_3\) with \(d\).</p>
+
+<h4 id="np-params">Parameter table</h4>
+<table class="datatable">
+  <thead><tr><th>Fit</th><th>Code</th><th>Symbol</th><th>Meaning</th><th class="num">ART25 value</th><th>In <a href="#run-preliminary">Run: preliminary</a></th></tr></thead>
+  <tbody>
+    <tr class="group"><td colspan="6">TMDR (<code>setNPparameters_TMDR</code>)</td></tr>
+    <tr><td>\(x_0\)</td><td>NPparam(1)</td><td>\(B_{\rm NP}\)</td><td>b* scale of the CS kernel (also in the log of \(\mathcal{D}_{\rm NP}\))</td><td class="num">1.5004</td><td>fixed (convention; correlated with \(c_0,c_1\))</td></tr>
+    <tr><td>\(x_1\)</td><td>NPparam(2)</td><td>\(c_0\)</td><td>\(\mathcal{D}_{\rm NP}\), coefficient of \(b^*b_{\rm SS}\)</td><td class="num">0.073018</td><td>free</td></tr>
+    <tr><td>\(x_2\)</td><td>NPparam(3)</td><td>\(c_1\)</td><td>\(\mathcal{D}_{\rm NP}\), coefficient of \(b^*b_{\rm SS}\ln(b^*/B_{\rm NP})\)</td><td class="num">0.038048</td><td>free</td></tr>
+    <tr><td>\(x_3\)</td><td>NPparam(4)</td><td>—</td><td>not used</td><td class="num">0</td><td>fixed (must be)</td></tr>
+    <tr class="group"><td colspan="6">uTMDPDF (<code>setNPparameters_uTMDPDF</code>)</td></tr>
+    <tr><td>\(x_4\)</td><td>\(\lambda_1\)</td><td></td><td>\(w_u,w_{\bar u}\): \((1-x)\) coefficient</td><td class="num">0.521462</td><td>free</td></tr>
+    <tr><td>\(x_5\)</td><td>\(\lambda_2\)</td><td></td><td>\(w_u\): \(x\) coefficient</td><td class="num">0.000206</td><td>free</td></tr>
+    <tr><td>\(x_6\)</td><td>\(\lambda_3\)</td><td></td><td>\(w_d,w_{\bar d}\): \((1-x)\) coefficient</td><td class="num">0.402948</td><td>free</td></tr>
+    <tr><td>\(x_7\)</td><td>\(\lambda_4\)</td><td></td><td>\(w_d\): \(x\) coefficient</td><td class="num">7.0219</td><td>free</td></tr>
+    <tr><td>\(x_8\)</td><td>\(\lambda_5\)</td><td></td><td>\(w_u\): exponent of \((1-x)\)</td><td class="num">1.0</td><td>fixed (as ART25 DY fit; freed in the old <code>ART25_KPC/DYonly-KPC-fit.py</code>)</td></tr>
+    <tr><td>\(x_9\)</td><td>\(\lambda_6\)</td><td></td><td>\(w_{\bar u}\): \(x\) coefficient</td><td class="num">20.4051</td><td>free</td></tr>
+    <tr><td>\(x_{10}\)</td><td>\(\lambda_7\)</td><td></td><td>\(w_d\): exponent of \((1-x)\)</td><td class="num">1.0</td><td>fixed (as \(x_8\))</td></tr>
+    <tr><td>\(x_{11}\)</td><td>\(\lambda_8\)</td><td></td><td>\(w_{\bar d}\): \(x\) coefficient</td><td class="num">0.000123</td><td>free</td></tr>
+    <tr><td>\(x_{12}\)</td><td>\(\lambda_9\)</td><td></td><td>\(w_{\rm sea}\): \((1-x)\) coefficient</td><td class="num">1.1037</td><td>free</td></tr>
+    <tr><td>\(x_{13}\)</td><td>\(\lambda_{10}\)</td><td></td><td>\(w_{\rm sea}\): \(x\) coefficient</td><td class="num">0.660734</td><td>free</td></tr>
+    <tr><td>\(x_{14}\)</td><td>\(\lambda_{11}\)</td><td>—</td><td>not used for the proton</td><td class="num">0</td><td>fixed (must be)</td></tr>
+    <tr><td>\(x_{15}\)</td><td>\(\lambda_{12}\)</td><td>—</td><td>not used (0.04 is a leftover of ART23's α; ART25 hardcodes \(e^{-0.04b^2}\) in \(b^*_{\rm PDF}\))</td><td class="num">0.04</td><td>fixed (must be)</td></tr>
+  </tbody>
+</table>
+
+<!-- ======================================================================= -->
+<h2 id="log">Log</h2>
+<div class="log-entry"><span class="date">2026-12-15</span>Notebook created.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>Plan skeleton added: <a href="#stage-1">Stage 1</a> unpolarized DY → <a href="#stage-2">Stage 2</a> + angular coefficients → <a href="#stage-3">Stage 3</a> + SIDIS → <a href="#stage-4">further</a>.</div>
+<div class="log-entry"><span class="date">2026-12-15</span><a href="#stage-1-data">Stage 1 data revision</a> started: first decisions recorded (D01_W and CDF1_W dropped).</div>
+<div class="log-entry"><span class="date">2026-12-15</span><a href="#dy-data-table">DY data table</a> added: all DataLib DY sets with N<sub>TMD</sub>, kinematics and decisions (LHCb5 to be added; LHCb13(2016/2021), norm variants, CMS13_dQ below and at the Z peak excluded).</div>
+<div class="log-entry"><span class="date">2026-12-15</span>D02m moved from included to candidates (as in <code>DY_only_fit.py</code>).</div>
+<div class="log-entry"><span class="date">2026-12-15</span><a href="#cms13dq-check">CMS13_dQ check</a> against the final paper (HEPData ins2079374): the high-mass sets are identical; the 50–76 problem points to the FSR factors. Result also written into the header of <code>CMS13_largeQ.py</code>.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>CMS13_dQ_106to170, _170to350, _350to1000 moved to the candidates (as in <code>DY_only_fit.py</code>): to be inspected against the fit.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>LHCb5 marked as pending decision: it is already in the candidates list of <code>DY_only_fit.py</code>.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>ATLAS 2509.13759 and 2404.06204 marked as in process: to be parsed into DataLib.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>ATLAS 2509.13759 parsed into DataLib as <code>A13_W+</code>, <code>A13_W-</code> (<code>DY_W/ATLAS13_W.py</code>); now pending decision.</div>
+<div class="log-entry"><span class="date">2026-12-15</span><code>A13_W±</code>: KPC reaches x below its grid (Q from 20 GeV, full y). Parser left unchanged (only 2 TMD points per charge); noted in the table, kept as pending decision.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>Stage 1: added the fit-studies table. Run "preliminary" started (single KPC fit on <code>setDY_preliminary</code>, 659 points).</div>
+<div class="log-entry"><span class="date">2026-12-15</span>Notes: added the ART25 NP model (formulas and parameter table), checked against the compiled artemide model.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>Stage 1 fit studies: added planned tries "Large-x: switch on/off" and "Different PDF sets".</div>
+<div class="log-entry"><span class="date">2026-12-15</span>Stage 1 table renamed "Runs"; large-x and PDF tries made pending runs with their own sections.</div>
+<div class="log-entry"><span class="date">2026-12-15</span>ATLAS 2404.06204: tables still not on HEPData (requested 21.10.2026). Wrote again to the group conveners; waiting. Digitizing the figures rejected.</div>
+
+</main>
+
+<script>
+// Build the table of contents from h2/h3 headings and run entries.
+(function buildTOC() {
+  const list = document.getElementById('toc-list');
+  const items = document.querySelectorAll('main h2, main h3, main details.stage, main details.run');
+  let n = 0;
+  items.forEach(el => {
+    if (!el.id) el.id = 'sec-' + (++n);
+    let text, cls;
+    if (el.tagName === 'DETAILS') {
+      const s = el.querySelector(':scope > summary').cloneNode(true);
+      s.querySelectorAll('.badge, .date').forEach(x => x.remove());
+      text = s.textContent.trim(); cls = el.classList.contains('stage') ? 'stage' : 'run';
+    } else {
+      text = el.textContent.trim(); cls = el.tagName === 'H2' ? 'lvl2' : 'lvl3';
+    }
+    const li = document.createElement('li'); li.className = cls;
+    const a = document.createElement('a'); a.href = '#' + el.id; a.textContent = text;
+    li.appendChild(a); list.appendChild(li);
+  });
+})();
+
+// Expand / collapse every block.
+function setAll(open) { document.querySelectorAll('details').forEach(d => d.open = open); }
+
+// Following an internal link opens the target (and the blocks around it).
+function reveal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  for (let p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1200);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (document.getElementById(id)) { e.preventDefault(); history.replaceState(null, '', '#' + id); reveal(id); }
+});
+// MathJax \eqref links are also handled by the listener above.
+window.addEventListener('load', () => { if (location.hash) reveal(decodeURIComponent(location.hash.slice(1))); });
+</script>
+</body>
+</html>
