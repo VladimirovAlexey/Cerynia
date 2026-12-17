@@ -170,6 +170,16 @@ class DataMultiSet:
         return np.concatenate(matched)
 
     # -- Chi2 and diagnostics --------------------------------------------------
+    
+    def residuals(self, theory):
+        """
+        Compute residuals for all sets against a flat matched theory vector.
+        Returns plain vector of all residuals.
+        """
+        theory    = np.asarray(theory, dtype=float)
+        residuals_list = [self._sets[k].residuals(self._slice(theory, k))
+                          for k in range(len(self._sets))]
+        return np.concatenate(residuals_list)
 
     def chi2(self, theory):
         """

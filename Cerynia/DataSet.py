@@ -282,15 +282,26 @@ class DataSet:
         raise ValueError(f"Unknown normalizationMethod: {self.normalizationMethod!r}")
 
     # -- Chi2 and diagnostics --------------------------------------------------
+    
+    def residuals(self, theory):
+        """
+        Compute residual for the given covariance matrix. 
+        It is res= L^{-1} (theory - xSec), where V = L L^T
+        is the Cholesky decomposition (L lower-triangular). chi2 = sum(res**2).
+        Components mix points, so they are not per-point pulls.
+        theory should already be matched via match().
+        """
+        self._require_prepared()
+        x  = np.asarray(theory, dtype=float) - self.df["xSec"].values
+        Lx = solve_triangular(self._L, x, lower=True)
+        return Lx
 
     def chi2(self, theory):
         """
         Compute chi2 = (theory - xSec)^T V^{-1} (theory - xSec).
         theory should already be matched via match().
         """
-        self._require_prepared()
-        x  = np.asarray(theory, dtype=float) - self.df["xSec"].values
-        Lx = solve_triangular(self._L, x, lower=True)
+        Lx=self.residuals(theory)
         return float(np.dot(Lx, Lx))
 
     def systematic_shift(self, theory):

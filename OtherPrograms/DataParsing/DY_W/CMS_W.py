@@ -15,10 +15,21 @@ single visible lepton + neutrino, so there is no second-lepton cut to encode
 
 Datasets (arXiv:1606.05864):
     CMS8_W-electron -- 25 GeV lepton-pT cut, |y|<2.5
-    CMS8_W-muon     -- 20 GeV lepton-pT cut, |y|<2.1 (note cutParams' eta
-                       window is still -2.5/2.5 for this dataset too, not
-                       -2.1/2.1 matching its own y -- ported verbatim from
-                       old parsing, not corrected)
+    CMS8_W-muon     -- 20 GeV lepton-pT cut, |eta|<2.1
+
+Result of inspection 17.12.2026 (KPC27 project, data revision of Stage 1):
+    Checked against arXiv:1606.05864 (JHEP 02 (2017) 096).
+    - Fiducial volume (Sec. 5): pT > 25 (20) GeV, |eta| < 2.5 (2.1) for the
+      electron (muon) channel. The trigger thresholds (22/15 GeV, Sec. 3) are
+      not the fiducial cuts. The old parsing had |eta|<2.5 also for the muon
+      channel; corrected to 2.1 (cutParams of CMS8_W-muon).
+    - Normalized (1/sigma) dsigma/dpT, pre-FSR (Born), W+ and W- combined.
+      Only the separate e and mu channels are published (no e+mu
+      combination). Errors = total (stat (+) syst) -> uncorrErr_0; the
+      largest syst. in the TMD bins is the SVD unfolding bias.
+    - The y_min/y_max window has no effect: artemide's CutFactor is zero for
+      y outside [etaMin, etaMax]. Note that artemide applies the same eta
+      window to the neutrino as well.
 """
 
 import sys
@@ -88,8 +99,9 @@ s = 8000.**2
 Q_min, Q_max = 20., 300.
 y_min, y_max = -2.1, 2.1
 includeCuts = True
-### eta window here is -2.5/2.5, not this dataset's own -2.1/2.1 y-window -- ported verbatim from old parsing
-cutParams = [20., 0., -2.5, 2.5]
+### fiducial volume of the muon channel (Sec. 5 of the paper): pT>20 GeV, |eta|<2.1
+### (old parsing had -2.5/2.5 here; corrected 17.12.2026)
+cutParams = [20., 0., -2.1, 2.1]
 normErr = []
 
 ds = DataSet.empty("DY", name="CMS8_W-muon", comment="CMS 8TeV normalized, W-boson production to muon",

@@ -15,6 +15,15 @@ Datasets:
     D01   -- D0 run 1,  hep-ex/9907009
     D02   -- D0 run 2,  arXiv:0712.0803
     D02m  -- D0 run 2, muon channel, arXiv:1006.0618
+
+Result of inspection 17.12.2026 (KPC27 project, data revision of Stage 1):
+    D02m checked against arXiv:1006.0618, Table I: fiducial cuts, normalization
+    and the error split are correct. The data are at particle level with muons
+    AFTER QED FSR ("By construction, the muons are considered after QED FSR"),
+    while artemide computes Born level. Changed (AV request): the per-bin FSR
+    correction factors of Table I are applied to xSec and to all errors
+    (data_Born = data * FSR). Effect at the KPC27 t4 minimum: chi2 of the 4 TMD
+    points 10.8 -> 7.4.
 """
 
 import sys
@@ -214,6 +223,12 @@ ps_def, h_1, h_2, proc_id = 1, 1, -1, 3
 ### Muon-channel fiducial cuts: p_T(mu) > 15 GeV, |eta(mu)| < 1.7 (see paper page 5)
 includeCuts = True
 cutParams = [15., 15., -1.7, 1.7]
+### QED FSR correction factors per pT bin, column "FSR" of Table I of the paper.
+### The measurement is defined with muons after QED FSR; multiplying by these
+### factors gives the Born-level (pre-FSR) distribution that artemide computes.
+### The paper gives only central values (no uncertainty on the factors).
+### Added 17.12.2026 (not in the old parsing).
+FSRfactor = [1.06, 1.01, 0.97, 0.95, 0.98, 0.99, 1.00, 1.01, 1.02, 1.03, 1.03, 1.04, 1.05]
 
 ds = DataSet.empty("DY", name="D02m", comment="D0 run2 data for muons", reference="arXiv:1006.0618",
                     normErr=normErr, isNormalized=True)
@@ -221,6 +236,8 @@ ds = DataSet.empty("DY", name="D02m", comment="D0 run2 data for muons", referenc
 for i, row in enumerate(rows):
     x, qT_min, qT_max, xSec = row[0], row[1], row[2], row[3]
     dyp1, dym1, dyp2, dym2, dyp3, dym3, dyp4, dym4, dyp5, dym5 = row[4:14]
+    ### Born-level correction (see FSRfactor above), applied to the value and to all errors
+    fsr = FSRfactor[i]
     
     #### artemide computes the avarage over bin, this factor compensates this
     atmdeFactor=(Q_max - Q_min)*(y_max-y_min)*(qT_max-qT_min)
@@ -233,15 +250,15 @@ for i, row in enumerate(rows):
         includeCuts=includeCuts,
         cutParams_0=cutParams[0], cutParams_1=cutParams[1],
         cutParams_2=cutParams[2], cutParams_3=cutParams[3],
-        xSec=xSec,
-        ### two uncorrelated error bands 
-        uncorrErr_0=(dyp1 - dym1) / 2.,
-        uncorrErr_1=(dyp2 - dym2) / 2.,
-        ### three correlated (shape) systematic bands
+        xSec=xSec * fsr,
+        ### two uncorrelated error bands: statistical, uncorrelated systematic
+        uncorrErr_0=(dyp1 - dym1) / 2. * fsr,
+        uncorrErr_1=(dyp2 - dym2) / 2. * fsr,
+        ### three correlated (shape) systematic bands: 1/pT resolution, muon efficiency, other selections
         ### signs genuinely flip bin-to-bin, verified against the raw HEPData table
-        corrErr_0=(dyp3 - dym3) / 2.,
-        corrErr_1=(dyp4 - dym4) / 2.,
-        corrErr_2=(dyp5 - dym5) / 2.,
+        corrErr_0=(dyp3 - dym3) / 2. * fsr,
+        corrErr_1=(dyp4 - dym4) / 2. * fsr,
+        corrErr_2=(dyp5 - dym5) / 2. * fsr,
     ))
 
 ds.save_csv(path_to_save + ds.name + ".csv")

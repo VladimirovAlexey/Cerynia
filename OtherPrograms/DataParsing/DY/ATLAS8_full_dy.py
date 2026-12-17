@@ -2,7 +2,8 @@
 Parsing of ATLAS 8 TeV Z -> l+l- transverse-momentum spectrum in 8 |y| bins,
 measured in the full phase space of the decay leptons (no fiducial cuts).
 
-Source: /data/arTeMiDe_Repository/data/ATLAS/ATLAS8_full_merged.json
+Source: /data/arTeMiDe_Repository/data/ATLAS/2309.09318/Table1.csv ... Table8.csv
+        (HEPData record 144246 v2, CSV export; one table per |y| bin)
 Output: /data/arTeMiDe_Repository/Cerynia/DataLib/DY/A8_full_dy.csv
 
 Dataset (arXiv:2309.09318):
@@ -37,14 +38,14 @@ UNCERTAINTIES
 """
 
 import sys
-import json
+import csv
 
-sys.path.append("/home/sara/data/arTeMiDe_Repository/Cerynia")
+sys.path.append("/data/arTeMiDe_Repository/Cerynia")
 
 from Cerynia import DataSet
 
-path_to_data = "/home/sara/data/arTeMiDe_Repository/data/"
-path_to_save = "/home/sara/data/arTeMiDe_Repository/Cerynia/DataLib/DY/"
+path_to_data = "/data/arTeMiDe_Repository/data/"
+path_to_save = "/data/arTeMiDe_Repository/Cerynia/DataLib/DY/"
 
 # <Q> forced to Z mass, as in the other Z-peak sets
 M_Z = 91. 
@@ -54,8 +55,20 @@ M_Z = 91.
 # ============================================================================
 # ATLAS 8 TeV, full lepton phase space -- arXiv:2309.09318
 # ============================================================================
-with open(path_to_data + "ATLAS/ATLAS8_full_merged.json") as f:
-    tables = json.load(f)["tables"]
+### HEPData Tables 1-8 = pT spectra in the 8 |y| bins (Table 9 = dsigma/d|y|, Table 10 = normalized; not used).
+### The |y| range of each table is given only in its description line, so it is listed here.
+yBins = [(1, 0.0, 0.4), (2, 0.4, 0.8), (3, 0.8, 1.2), (4, 1.2, 1.6),
+         (5, 1.6, 2.0), (6, 2.0, 2.4), (7, 2.4, 2.8), (8, 2.8, 3.6)]
+
+
+def _read_hepdata_csv(path):
+    """
+    Read a HEPData CSV export: skip "#:" comment lines and the column-header row.
+    Columns: pT, pT_low, pT_high, dsigma/dpT, tot+, tot-, lumi+, lumi-.
+    """
+    with open(path) as f:
+        rows = [r for r in csv.reader(l for l in f if not l.startswith("#")) if r]
+    return [[float(x) for x in r] for r in rows[1:]]
 
 ### M(ll) window
 Q_min, Q_max = 80., 100.
@@ -78,15 +91,14 @@ ds = DataSet.empty("DY", name=name,
 # Running point index over the whole dataset (as in LHCb13_dy.csv)
 n = 0   
 
-### Tables sorted in |y| so the points come out ordered 0<|y|<0.4, 0.4<|y|<0.8, ...
-for table in sorted(tables, key=lambda t: t["y_min"]):
-    y_min, y_max = table["y_min"], table["y_max"]
+### Tables in |y| order, so the points come out ordered 0<|y|<0.4, 0.4<|y|<0.8, ...
+for tab, y_min, y_max in yBins:
 
-    for v in table["values"]:
-        qT_min, qT_max = float(v["x"][0]["low"]), float(v["x"][0]["high"])
-        y0 = v["y"][0]
-        xSec = float(y0["value"])
-        errs = {e["label"]: float(e["symerror"]) for e in y0["errors"]}
+    for r in _read_hepdata_csv(path_to_data + f"ATLAS/2309.09318/Table{tab}.csv"):
+        qT_min, qT_max = r[1], r[2]
+        xSec = r[3]
+        ### errors are symmetric in HEPData (tot+ = -tot-); lumi (r[6]) is in normErr
+        errs = {"tot": r[4]}
 
         #### arTeMiDe computes the average over bin, this factor compensates this
         atmdeFactor = (Q_max - Q_min) * (y_max - y_min) * (qT_max - qT_min)

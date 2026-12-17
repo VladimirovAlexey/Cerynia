@@ -33,9 +33,23 @@ gives PT**2 (center, low, high), not PT, so qT bounds are sqrt() of those.
 Rows with zero-or-negative symmetrized uncorrErr (placeholder "not measured"
 rows) are dropped, exactly as old parsing did.
 
-Datasets (Phys.Rev.D 93 (1988) 1377):
+Datasets (Phys.Rev.D 38 (1988) 1377, HEPData record 23243, Tables 2 and 3 = Table III of the paper):
     E537-dQ  -- Q-differential view (fixed y-window, Q swept per block)
     E537-dxF -- xF-differential view (fixed Q-window, y swept per block)
+
+Result of inspection 17.12.2026 (KPC27 project, data revision of Stage 1):
+    Checked against the paper (scan of PRD 38 (1988) 1377). Changed (AV request):
+    * E537-dQ xF window -0.1..1.0 -> 0.0..1.0. The paper gives dsigma/dM "for
+      all pT and xF>0" (p. 1389). Cross-check: the dQ table equals the dxF table
+      summed over 0<xF<1 to 1.003 (with the -0.1..0 bin: 1.31). The old window
+      made the theory ~20% too large for dQ. The dxF windows were correct.
+    * normErr [0.08] -> [0.08, 0.11]. Sec. V.C, Table IV: overall systematic
+      8% ("conservative"), plus a separate +-11% from the assumed A^1
+      dependence (alpha known to +-2%); cross sections are per average nucleon
+      (40% p, 60% n). Two independent, fully correlated nuisances.
+      Not included: the "less than 10%" relative systematic between extreme
+      values of the variables (shape-type, no breakdown given).
+    * reference "Phys.Rev.D 93" -> "Phys.Rev.D 38".
 """
 
 import sys
@@ -83,7 +97,7 @@ def _read_e537_table(path, n_header, trigger_prefix):
 
 #%%
 # ============================================================================
-# E537, Q-differential -- Phys.Rev.D 93 (1988) 1377
+# E537, Q-differential -- Phys.Rev.D 38 (1988) 1377
 # ============================================================================
 rows = _read_e537_table(path_to_data + "FNAL-537/pbar+W(dQ).dat", n_header=9, trigger_prefix="#: M")
 
@@ -92,12 +106,13 @@ s = 235.4
 ### Process is virtual-photon DY for pbar-tungsten
 ## ps_def, h_1, h_2, proc_id = 2, -1, 1, 103  ##(<6.04 definition)
 ps_def, h_1, h_2, proc_id = 2, -1, 184074, 1  ##(>6.04 definition)
-### fixed y-window for the Q-differential view (as in old parsing)
-y_min, y_max = -0.1, 1.0
-### 8% normalization uncertainty (as in old parsing)
-normErr = [0.08]
+### fixed xF-window for the Q-differential view: the paper's dsigma/dM is for xF>0
+### (was -0.1..1.0 in old parsing; corrected 17.12.2026)
+y_min, y_max = 0.0, 1.0
+### normalization: 8% overall systematic + 11% from the assumed A^1 dependence (paper, Sec. V.C)
+normErr = [0.08, 0.11]
 
-ds = DataSet.empty("DY", name="E537-dQ", comment="E537 data Q-differential", reference="Phys.Rev.D 93 (1988) 1377",
+ds = DataSet.empty("DY", name="E537-dQ", comment="E537 data Q-differential", reference="Phys.Rev.D 38 (1988) 1377",
                     normErr=normErr, isNormalized=False)
 
 for label, k, Q_min, Q_max, pt2, pt2_min, pt2_max, xSec, errp, errm in rows:
@@ -124,7 +139,7 @@ ds.save_csv(path_to_save + ds.name + ".csv")
 
 #%%
 # ============================================================================
-# E537, xF-differential -- Phys.Rev.D 93 (1988) 1377
+# E537, xF-differential -- Phys.Rev.D 38 (1988) 1377
 # ============================================================================
 rows = _read_e537_table(path_to_data + "FNAL-537/pbar+W(dxF).dat", n_header=9, trigger_prefix="#: XL")
 
@@ -138,9 +153,10 @@ ps_def, h_1, h_2, proc_id = 2, -1, 184074, 1  ##(>6.04 definition)
 
 ### fixed Q-window for the xF-differential view (as in old parsing)
 Q_min, Q_max = 4.0, 9.0
-normErr = [0.08]
+### normalization: 8% overall systematic + 11% from the assumed A^1 dependence (paper, Sec. V.C)
+normErr = [0.08, 0.11]
 
-ds = DataSet.empty("DY", name="E537-dxF", comment="E537 data xF-differential", reference="Phys.Rev.D 93 (1988) 1377",
+ds = DataSet.empty("DY", name="E537-dxF", comment="E537 data xF-differential", reference="Phys.Rev.D 38 (1988) 1377",
                     normErr=normErr, isNormalized=False)
 
 for label, k, y_min, y_max, pt2, pt2_min, pt2_max, xSec, errp, errm in rows:

@@ -18,6 +18,45 @@ unrelated correction/acceptance factor, unused, exactly as old parsing.
 
 Dataset:
     A13-norm -- arXiv:1912.02844
+
+Result of inspection 17.12.2026 (KPC27 project, after the preliminary fit gave
+chi2/N ~ 5.8-6.5 for this set):
+    The uncertainty treatment was checked against the paper, ATLAS,
+    Eur.Phys.J.C 80 (2020) 616 [arXiv:1912.02844], Sec. 4, Sec. 5.1, Tables 3-4.
+    - The combined normalized pT(ll) spectrum (Table 4 = HEPData Table 4a) is
+      published with two uncertainties per bin only: "Corr." (bin-to-bin
+      correlated systematics, largely cancelled by the 1/sigma_fid
+      normalization) and "Uncorr." (data and MC statistics + bin-to-bin
+      uncorrelated systematics). No breakdown by source is given in the paper.
+      corrErr_0 = Corr. (one fully correlated source), uncorrErr_0 = Uncorr.:
+      this is the best possible with the published information. Correct.
+    - Luminosity (2.1%) applies only to the absolute measurements: normErr=[]
+      is correct.
+    - Values are at Born level (QED FSR removed); y[1] (group 1) is the k_dr
+      factor Born->dressed. Using group 0 and ignoring k_dr is correct for
+      artemide (no QED FSR in the theory).
+    - Fiducial cuts pT(l)>27 GeV, |eta(l)|<2.5, m(ll)=66-116 GeV: as in the
+      parsing.
+    - Spot-check of values and percentages at low qT against Table 4: agree.
+    - HEPData error in the last bin (900-2500 GeV): JSON value 2.51767e-06,
+      paper 1.5735e-09; ratio = 1600 = bin width, i.e. that HEPData bin is not
+      divided by the bin width. Irrelevant for TMD fits (far outside the cuts).
+    - Absolute values: only the integrated fiducial cross section is published
+      (Table 3, Born, combined: 736.2 +- 0.2 (stat) +- 6.4 (sys) +- 15.5 (lumi)
+      pb). The differential spectrum is published only normalized. HEPData
+      (ins1768911) could not be checked for extra tables (absolute, per-channel,
+      breakdown by source): automated access refused.
+    - Remarks (not errors of the parsing): (1) for a normalized spectrum the
+      true correlated shifts change sign across qT; a single same-sign source
+      acts like a normalization change, which the "integral" normalization
+      removes (hence sys.shift = 0.000% in the fit). (2) With
+      normalizationMethod="integral" the theory is rescaled to the data
+      integral over the points passing the cut (qT = 0-10 GeV, 5 points), while
+      the data are normalized to the full sigma_fid; the fluctuation of the
+      in-window data sum is not in the covariance. (3) Errors are 0.05-0.18%
+      per point, so a ~0.3% shape mismatch already gives chi2/N of several
+      units: the high chi2 is due to the precision of the data, not to the
+      error treatment.
 """
 
 import sys
