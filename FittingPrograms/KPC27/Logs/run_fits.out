@@ -1,0 +1,16 @@
+nohup: ignoring input
+=== 2026-12-17 17:18:38 start ART25_DY_KPC.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC.txt
+=== 2026-12-17 17:31:38 end   ART25_DY_KPC.atmde (exit code 0)
+=== 2026-12-17 17:31:38 start ART25_DY_KPC_1.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC_1.txt
+=== 2026-12-17 18:00:20 end   ART25_DY_KPC_1.atmde (exit code 0)
+=== 2026-12-17 18:00:20 start ART25_DY_KPC_2.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC_2.txt
+=== 2026-12-17 18:23:00 end   ART25_DY_KPC_2.atmde (exit code 0)
+=== 2026-12-17 18:23:00 start ART25_DY_KPC_3.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC_3.txt
+=== 2026-12-17 18:46:49 end   ART25_DY_KPC_3.atmde (exit code 0)
+=== 2026-12-17 18:46:49 start ART25_DY_KPC_4.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC_4.txt
+=== 2026-12-17 19:05:38 end   ART25_DY_KPC_4.atmde (exit code 0)
+=== 2026-12-17 19:05:38 start ART25_DY_KPC_5.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC_5.txt
+=== 2026-12-17 19:26:09 end   ART25_DY_KPC_5.atmde (exit code 0)
+=== 2026-12-17 19:26:09 start ART25_DY_KPC_6.atmde -> Logs/DY_only_out_20261217_1718_ART25_DY_KPC_6.txt
+=== 2026-12-17 19:55:49 end   ART25_DY_KPC_6.atmde (exit code 0)
+=== all done 2026-12-17 19:55:49

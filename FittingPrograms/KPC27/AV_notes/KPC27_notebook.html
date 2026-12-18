@@ -478,11 +478,22 @@ window.MathJax = {
       <thead><tr><th>#</th><th>Run</th><th>Status</th><th>Details</th></tr></thead>
       <tbody>
         <tr><td class="num">1</td><td>Preliminary run</td><td><span class="badge done">done</span></td><td><a href="#run-preliminary">Run: preliminary</a></td></tr>
-        <tr><td class="num">2</td><td>Large-x: switch on/off</td><td><span class="badge done">part 1 done</span></td><td><a href="#run-largex">Run: large-x on/off</a> (t7: χ²/N 1.030 vs 1.047 on; symmetric-start part overnight)</td></tr>
-        <tr><td class="num">3</td><td>Different PDF sets</td><td><span class="badge planned">pending</span></td><td><a href="#run-pdfs">Run: different PDF sets</a></td></tr>
+        <tr><td class="num">2</td><td>Large-x: switch on/off</td><td><span class="badge done">done</span></td><td><a href="#run-largex">Run: large-x on/off</a> (t7 / t9: χ²/N 1.030 vs 1.047 on; same minimum from both starts)</td></tr>
+        <tr><td class="num">3</td><td>Different PDF sets</td><td><span class="badge done">done</span></td><td><a href="#run-pdfs">Run: different PDF sets</a> (t10–t14: all +74…+364 vs MSHT20_REP; normalization shifts not reduced; u/d structure PDF-dependent)</td></tr>
         <tr><td class="num">4</td><td>Old vs new minimizer (decision: DFO-LS main, final check with iMinuit later)</td><td><span class="badge done">done</span></td><td><a href="#run-minimizers">Run: old vs new minimizer</a></td></tr>
         <tr><td class="num">5</td><td>Without A13-norm</td><td><span class="badge done">done</span></td><td><a href="#run-noA13">Run: without A13-norm</a></td></tr>
         <tr><td class="num">6</td><td>Revised data set (+ CMS13 high-Q)</td><td><span class="badge done">done</span></td><td><a href="#run-revised">Run: revised data set</a></td></tr>
+        <tr><td class="num">8</td><td>Tied large-x widths: λ<sub>2</sub> = λ<sub>4</sub>, λ<sub>6</sub> = λ<sub>8</sub></td><td><span class="badge done">done</span></td><td><a href="#run-tied">Run: tied large-x widths</a> (t15: +182 vs t6; λ<sub>1</sub>, λ<sub>3</sub> → 0; fixed-target shifts 75–96%)</td></tr>
+        <tr><td class="num">13</td><td>OPE b*: vary the damping parameter a (resummation kept)</td><td><span class="badge done">closed</span></td><td><a href="#smallb-bstar">Runs: small-b prescriptions (a)</a> (a = 0.01 fails the large-x guard; t20 a = 0.02: +13 vs t17 in the same valley, cost in fixed target; t21 a = 0.08 from t18: +2.7 main, A13-norm −110. Closed: AV keeps a = 0.04)</td></tr>
+        <tr><td class="num">14</td><td>Variations of μ<sub>OPE</sub></td><td><span class="badge planned">planned</span></td><td><a href="#smallb-muope">Runs: small-b prescriptions (b)</a></td></tr>
+        <tr><td class="num">15</td><td>B<sub>NP</sub> in different places</td><td><span class="badge planned">planned</span></td><td><a href="#smallb-bnp">Runs: small-b prescriptions (c)</a></td></tr>
+        <tr><td class="num">16</td><td>New f<sub>NP</sub>: Bernstein x-form + cosh<sup>−p</sup> b-shape (KPC27 model)</td><td><span class="badge running">pending</span></td><td><a href="#run-fnpKPC27">Run: KPC27 f<sub>NP</sub></a> (t22: p = 1 fixed, sech kernel, start matched to t18)</td></tr>
+        <tr><td class="num">17</td><td>Weekend queue on the KPC27 model: b-shape/B<sub>NP</sub>, flavour ties, kernel profiles and valleys, data sets, PDFs, p profile, LP, MSHT20 replicas, iMinuit check</td><td><span class="badge running">pending</span></td><td><a href="#run-weekend">Runs: weekend queue</a> (t23–t64)</td></tr>
+        <tr><td class="num">12</td><td>LP instead of KPC</td><td><span class="badge done">done</span></td><td><a href="#run-lp">Run: LP instead of KPC</a> (t19: χ²/N 0.951, −12 vs t18; KPC raises theory ~3% LHC, ~5% E288; fixed-target deficit same)</td></tr>
+        <tr><td class="num">11</td><td>Q-dependence of the fixed-target deficit</td><td><span class="badge done">done</span></td><td><a href="#run-qdep">Check: Q- and x<sub>F</sub>-dependence</a> (no 1/Q² fall-off; constant ≈ 1.7 for heavy targets, 1.35 for D, 0.94 for PHENIX)</td></tr>
+        <tr><td class="num">10</td><td>Minimal-width test (what fixes the fixed-target shift?)</td><td><span class="badge done">done</span></td><td><a href="#run-minwidth">Check: minimal-width test</a> (no ceiling; steep shape wall: zero E288 shift at half widths costs ~+4 700)</td></tr>
+        <tr><td class="num">9</td><td>CS kernel constant at large b: model C, then sinh-type</td><td><span class="badge done">done</span></td><td><a href="#run-csC">Run: CS kernel model C</a> (t16: χ²/N 0.964, −58 vs t6; D<sub>∞</sub> = 0.230 ± 0.009); <a href="#run-csSech">Run: sech switch</a> (t17: χ²/N 0.993, +20 vs t16, secondary minimum; t18: χ²/N 0.969, +4 vs t16, same configuration as t16)</td></tr>
+        <tr><td class="num">7</td><td>Symmetric start (another minimum?)</td><td><span class="badge done">done</span></td><td><a href="#run-symstart">Run: symmetric start</a> (t8: different point, same χ² as t6, +0.47)</td></tr>
       </tbody>
     </table>
   </div>
@@ -675,7 +686,7 @@ Total              |   309 |      1.230 |            |</pre></div>
 </details>
 
 <details class="run" id="run-largex">
-  <summary><span class="badge done">done (part 1)</span> Run: large-x on/off — Stage 1, DFO-LS t7 <span class="date">2026-12-17</span></summary>
+  <summary><span class="badge done">done</span> Run: large-x on/off — Stage 1, DFO-LS t7, t9 <span class="date">2026-12-17</span></summary>
   <div class="body">
     <h4>Goal</h4>
     <p>Fit with the large-x resummation of the OPE coefficient function switched off, compared with the <a href="#benchmark">benchmark t6</a> (switched on). Part 1: ART25 start (as t6). Part 2: the same INI from the symmetric start, in the overnight queue (<code>run_fits.sh</code>, 2026-12-17).</p>
@@ -723,44 +734,119 @@ Total              |   309 |      1.230 |            |</pre></div>
       <li>The fit compensates mainly in the CS kernel (c<sub>0</sub> −9σ, c<sub>1</sub> −3σ) and in the d̄ width at x→1 (λ<sub>8</sub> 0.76 → 0.26) and the sea (λ<sub>9</sub>). So large-x resummation and the NP kernel are correlated: comparisons of c<sub>0</sub>, c<sub>1</sub> with other extractions depend on this setting.</li>
       <li>Part 2 (overnight, symmetric start, same INI) will show whether the large-x-off minimum depends on the start.</li>
     </ul>
+
+    <h4>Part 2 (t9): large-x off, symmetric start (overnight queue, 2026-12-17)</h4>
+    <p>INI <code>_1</code>, start as <a href="#run-symstart">t8</a> (λ<sub>2</sub> = λ<sub>4</sub> = λ<sub>6</sub> = λ<sub>8</sub> = 3.5). Output <code>Logs/DY_only_out_20261217_1718_ART25_DY_KPC_1.txt</code>. 145 calls, 1692 s, exit 0 (rho reached rhoend).</p>
+    <p><b>χ² = 711.62, χ²/N = 1.030: the same minimum as t7</b>. All parameters agree with t7 to 3–4 digits:
+      <code>[1.5004, 0.063944, 0.049076, 0.0, 0.514439, 0.0001, 0.619946, 6.7872, 1.0, 39.0791, 1.0, 0.261899, 0.607922, 0.0001, 0.0, 0.04]</code>. The per-set table and the candidates (495.8, 3.005) are the same as t7. Scale check: spread 1.68, consistent, caps on x1, x9, x13. <b>λ<sub>2</sub> and λ<sub>10</sub> on the lower limit</b>, as in t7.</p>
+    <p><b>Reading.</b> With large-x resummation off, ART25 start and symmetric start reach the same minimum. With it on (t6 / <a href="#run-symstart">t8</a>) they reach two different points with equal χ². In the large-x-off minimum the u/d asymmetry is the t6 type (λ<sub>2</sub> = 0, λ<sub>4</sub> = 6.8). Relative to t8 it is 12.6 lower (A8-46Q66 −10.4); on the candidates A13-norm is +27 and E537-dxF −21.</p>
   </div>
 </details>
 
 <details class="run" id="run-pdfs">
-  <summary><span class="badge planned">pending</span> Run: different PDF sets — Stage 1 <span class="date">2026-12-15</span></summary>
+  <summary><span class="badge done">done</span> Run: different PDF sets — Stage 1, DFO-LS t10–t14 <span class="date">2026-12-17</span></summary>
   <div class="body">
     <h4>Goal</h4>
-    <p>Fit with different collinear PDF sets. Test of the hypothesis (AV, 2026-12-17) that the normalization problem of the low-energy experiments (sys. shifts E605 40%, E288 34–36%, E772 22%, PHE200 −25% in <a href="#run-preliminary">Run: preliminary</a>) is mainly due to the collinear PDFs. Details to be defined.</p>
+    <p>Fit with different collinear PDF sets. Test of the hypothesis (AV, 2026-12-17) that the normalization problem of the low-energy experiments (sys. shifts E605 40%, E288 34–36%, E772 22%, PHE200 −25% in <a href="#run-preliminary">Run: preliminary</a>) is mainly due to the collinear PDFs.</p>
 
     <h4>Setup</h4>
     <table class="kv">
-      <tr><th>Script</th><td><code></code></td></tr>
-      <tr><th>Configuration</th><td></td></tr>
-      <tr><th>INI</th><td><code></code></td></tr>
-      <tr><th>Data / cuts</th><td></td></tr>
-      <tr><th>Free parameters</th><td></td></tr>
-      <tr><th>Starting values</th><td></td></tr>
+      <tr><th>Script</th><td><code>DY_only_fit.py</code> via <code>run_fits.sh</code> (overnight queue started 2026-12-17 17:18, runs 3–7 of 7; copies <code>Logs/_run_20261217_1718_ART25_DY_KPC_N.py</code>)</td></tr>
+      <tr><th>Configuration</th><td>KPC, large-x on (as t6)</td></tr>
+      <tr><th>INI</th><td><code>INI/ART25_DY_KPC_N.atmde</code>, N = 2…6: α<sub>s</sub> set (line 41) and uPDF set (line 55) both changed, nothing else (checked by diff)</td></tr>
+      <tr><th>Data / cuts</th><td>main list, 33 files, 691 pts (as t6)</td></tr>
+      <tr><th>Free parameters</th><td>same 10 as t6, same limits, hard-coded scales as t6</td></tr>
+      <tr><th>Starting values</th><td>symmetric start as <a href="#run-symstart">t8</a>, so <b>t8 (MSHT20_REP, same start) is the reference</b></td></tr>
+      <tr><th>Output</th><td><code>Logs/DY_only_out_20261217_1718_ART25_DY_KPC_N.txt</code>, call logs <code>Logs/DY_only_calls_20261217_1718_ART25_DY_KPC_N.csv</code>; all exit 0, "rho has reached rhoend"</td></tr>
     </table>
 
     <h4>Results</h4>
     <table>
-      <thead><tr><th></th><th class="num">N<sub>pt</sub></th><th class="num">$\chi^2/N$</th></tr></thead>
+      <thead><tr><th>run</th><th>PDF (α<sub>s</sub> and uPDF)</th><th class="num">χ² (691)</th><th class="num">χ²/N</th><th class="num">Δχ² vs t8</th><th class="num">candidates χ²/N (165)</th><th class="num">calls</th></tr></thead>
       <tbody>
-        <tr><td>DY</td><td class="num"></td><td class="num"></td></tr>
+        <tr><td><a href="#run-symstart">t8</a></td><td>MSHT20_REP (reference)</td><td class="num">724.26</td><td class="num">1.048</td><td class="num">0</td><td class="num">3.126</td><td class="num">64</td></tr>
+        <tr><td>t10 (_2)</td><td>MSHT20qed_nnlo</td><td class="num">798.52</td><td class="num">1.156</td><td class="num">+74.3</td><td class="num">3.883</td><td class="num">114</td></tr>
+        <tr><td>t11 (_3)</td><td>NNPDF40_nnlo_as_01180_1000</td><td class="num">1087.87</td><td class="num">1.574</td><td class="num">+363.6</td><td class="num">3.497</td><td class="num">120</td></tr>
+        <tr><td>t12 (_4)</td><td>MSHT20xNNPDF40_NNLO</td><td class="num">827.98</td><td class="num">1.198</td><td class="num">+103.7</td><td class="num">3.274</td><td class="num">94</td></tr>
+        <tr><td>t13 (_5)</td><td>CT18NNLO</td><td class="num">840.26</td><td class="num">1.216</td><td class="num">+116.0</td><td class="num">3.749</td><td class="num">103</td></tr>
+        <tr><td>t14 (_6)</td><td>HERAPDF20_NNLO_REP</td><td class="num">897.42</td><td class="num">1.299</td><td class="num">+173.2</td><td class="num">3.702</td><td class="num">150</td></tr>
       </tbody>
     </table>
+    <p>Largest per-set changes vs t8 (main list):</p>
+    <ul>
+      <li>t10 MSHT20qed: A8-46Q66 +24, CDF2 +22, E288-400 +17, A8_full_dy +13; STAR510 −11, LHCb8 −10.</li>
+      <li>t11 NNPDF4.0: E288-400 +167, CDF2 +67, A8_full_dy +51, E288-300 +26, A8-46Q66 +21, D02 +10; STAR510 −11.</li>
+      <li>t12 MSHT20xNNPDF40: CDF2 +37, E288-400 +28, A8-46Q66 +20, A8_full_dy +18, E288-300 +11; STAR510 −12, LHCb8 −10.</li>
+      <li>t13 CT18: A8_full_dy +74, CDF2 +39; LHCb8 −14, STAR510 −11, E288-400 −10.</li>
+      <li>t14 HERAPDF2.0: LHCb13_dy +61, STAR510 +25, CMS13_dQ high-Q +39 (three sets), E772 +17, E288-400 +14, E605 +10.</li>
+      <li>Candidates: A13-norm is worse with every set (+21 … +103); E537-dxF is better with t10–t13 (−13 … −14).</li>
+    </ul>
 
-    <details>
-      <summary>Parameters</summary>
-      <div class="body"><pre></pre></div>
-    </details>
-    <details>
-      <summary>Per-dataset χ² table</summary>
-      <div class="body"><pre></pre></div>
-    </details>
+    <h4>Normalization shifts (sys. shift %, main list)</h4>
+    <table>
+      <tr><th>set</th><th>t8 MSHT20_REP</th><th>t10 MSHT20qed</th><th>t11 NNPDF4.0</th><th>t12 MSHTxNNPDF</th><th>t13 CT18</th><th>t14 HERAPDF2.0</th></tr>
+      <tr><td>E288-200</td><td class="num">30.6</td><td class="num">31.4</td><td class="num">33.5</td><td class="num">29.8</td><td class="num">39.5</td><td class="num">81.1</td></tr>
+      <tr><td>E288-300</td><td class="num">34.7</td><td class="num">34.3</td><td class="num">33.4</td><td class="num">32.2</td><td class="num">40.3</td><td class="num">79.6</td></tr>
+      <tr><td>E288-400</td><td class="num">36.6</td><td class="num">35.9</td><td class="num">33.6</td><td class="num">33.5</td><td class="num">41.2</td><td class="num">82.1</td></tr>
+      <tr><td>E772</td><td class="num">22.4</td><td class="num">21.4</td><td class="num">21.4</td><td class="num">20.2</td><td class="num">27.5</td><td class="num">62.5</td></tr>
+      <tr><td>E605</td><td class="num">40.3</td><td class="num">39.5</td><td class="num">34.4</td><td class="num">36.0</td><td class="num">39.3</td><td class="num">78.6</td></tr>
+      <tr><td>E537-dQ</td><td class="num">40.6</td><td class="num">25.1</td><td class="num">30.8</td><td class="num">25.2</td><td class="num">25.2</td><td class="num">34.8</td></tr>
+      <tr><td>PHE200</td><td class="num">−3.3</td><td class="num">−1.9</td><td class="num">−9.6</td><td class="num">−6.4</td><td class="num">−9.4</td><td class="num">−17.4</td></tr>
+      <tr><td>STAR510</td><td class="num">11.0</td><td class="num">11.8</td><td class="num">11.4</td><td class="num">11.1</td><td class="num">16.1</td><td class="num">26.8</td></tr>
+      <tr><td>CDF1</td><td class="num">8.2</td><td class="num">8.4</td><td class="num">5.8</td><td class="num">7.0</td><td class="num">6.7</td><td class="num">4.1</td></tr>
+      <tr><td>LHCb5</td><td class="num">6.3</td><td class="num">6.5</td><td class="num">4.5</td><td class="num">5.4</td><td class="num">5.2</td><td class="num">0.7</td></tr>
+    </table>
 
-    <h4>Comments</h4>
-    <p></p>
+    <h4>Parameters</h4>
+    <table>
+      <tr><th>param</th><th>t6</th><th>t8 MSHT20_REP</th><th>t10 MSHT20qed</th><th>t11 NNPDF4.0</th><th>t12 MSHTxNNPDF</th><th>t13 CT18</th><th>t14 HERAPDF2.0</th></tr>
+      <tr><td>c<sub>0</sub></td><td class="num">0.0713</td><td class="num">0.0685</td><td class="num">0.0749</td><td class="num">0.0655</td><td class="num">0.0692</td><td class="num">0.0758</td><td class="num">0.0749</td></tr>
+      <tr><td>c<sub>1</sub></td><td class="num">0.0517</td><td class="num">0.0597</td><td class="num">0.0573</td><td class="num">0.0441</td><td class="num">0.0474</td><td class="num">0.0516</td><td class="num">0.0341</td></tr>
+      <tr><td>λ<sub>1</sub></td><td class="num">0.504</td><td class="num">0.741</td><td class="num">0.977</td><td class="num">0.857</td><td class="num">0.902</td><td class="num">0.851</td><td class="num">0.576</td></tr>
+      <tr><td>λ<sub>2</sub> (u, x→1)</td><td class="num">L</td><td class="num">0.683</td><td class="num">0.668</td><td class="num">1.142</td><td class="num">0.763</td><td class="num">0.897</td><td class="num">2.316</td></tr>
+      <tr><td>λ<sub>3</sub></td><td class="num">0.586</td><td class="num">0.265</td><td class="num">0.187</td><td class="num">0.339</td><td class="num">0.279</td><td class="num">L</td><td class="num">0.209</td></tr>
+      <tr><td><b>λ<sub>4</sub> (d, x→1)</b></td><td class="num">7.04</td><td class="num">8.10</td><td class="num"><b>L</b></td><td class="num"><b>L</b></td><td class="num"><b>L</b></td><td class="num"><b>L</b></td><td class="num"><b>L</b></td></tr>
+      <tr><td>λ<sub>6</sub> (ū, x→1)</td><td class="num">40.4</td><td class="num">39.7</td><td class="num">35.9</td><td class="num">28.5</td><td class="num">29.8</td><td class="num">29.4</td><td class="num">50.3</td></tr>
+      <tr><td>λ<sub>8</sub> (d̄, x→1)</td><td class="num">0.755</td><td class="num">L</td><td class="num">L</td><td class="num">L</td><td class="num">L</td><td class="num">L</td><td class="num">L</td></tr>
+      <tr><td>λ<sub>9</sub></td><td class="num">0.723</td><td class="num">1.064</td><td class="num">0.344</td><td class="num">0.677</td><td class="num">0.505</td><td class="num">L</td><td class="num">L</td></tr>
+      <tr><td><b>λ<sub>10</sub> (sea, x→1)</b></td><td class="num">L</td><td class="num">L</td><td class="num"><b>12.7</b></td><td class="num"><b>8.71</b></td><td class="num"><b>10.4</b></td><td class="num"><b>35.7</b></td><td class="num"><b>5.60</b></td></tr>
+    </table>
+    <p>L = on the lower limit 0.0001. Raw vectors:</p>
+    <pre>t10 [1.5004, 0.074869, 0.057332, 0.0, 0.977356, 0.668187, 0.187143, 0.0001, 1.0, 35.8715, 1.0, 0.0001, 0.343958, 12.7472, 0.0, 0.04]
+t11 [1.5004, 0.065518, 0.044099, 0.0, 0.857194, 1.1415, 0.338934, 0.0001, 1.0, 28.4893, 1.0, 0.0001, 0.677042, 8.7074, 0.0, 0.04]
+t12 [1.5004, 0.069237, 0.047386, 0.0, 0.902207, 0.762561, 0.278753, 0.0001, 1.0, 29.7744, 1.0, 0.0001, 0.505376, 10.4291, 0.0, 0.04]
+t13 [1.5004, 0.075797, 0.051572, 0.0, 0.851101, 0.896524, 0.0001, 0.0001, 1.0, 29.4088, 1.0, 0.0001, 0.0001, 35.7485, 0.0, 0.04]
+t14 [1.5004, 0.074912, 0.034055, 0.0, 0.57625, 2.3156, 0.209044, 0.0001, 1.0, 50.3085, 1.0, 0.0001, 0.0001, 5.6007, 0.0, 0.04]</pre>
+
+    <h4>Scale checks</h4>
+    <ul>
+      <li>t10, t11, t12: spread 4.06 / 3.77 / 3.59, consistent; caps on x1, x9, x13. <b>λ<sub>4</sub> and λ<sub>8</sub> on the lower limit.</b></li>
+      <li><b>t13 (CT18): warning.</b> Spread 32.7. The script still says "consistent" because capped parameters are excluded from the test. x6, x7, x11 (λ<sub>3</sub>, λ<sub>4</sub>, λ<sub>8</sub>) are capped with σ = 4.1, 37, 36, so these directions are flat. <b>Four parameters on the lower limit</b> (λ<sub>3</sub>, λ<sub>4</sub>, λ<sub>8</sub>, λ<sub>9</sub>). Then w<sub>d</sub> = w<sub>d̄</sub> = 0 at all x: <b>the d-quark NP factor is switched off</b>, and the sea width is λ<sub>10</sub>·x only, with λ<sub>10</sub> = 36. This is a degenerate corner, not a regular minimum.</li>
+      <li><b>t14 (HERAPDF2.0): warning.</b> Spread 11.3, caps on x7, x11 (λ<sub>4</sub>, λ<sub>8</sub>) besides x1, x9, x13; λ<sub>9</sub> scale off by 10.7 (σ 0.35 vs scale 0.65). λ<sub>4</sub>, λ<sub>8</sub>, λ<sub>9</sub> on the lower limit.</li>
+    </ul>
+
+    <h4>Reading</h4>
+    <ul>
+      <li><b>MSHT20_REP is clearly the best set</b> for this model: every other set costs +74 to +364. The extra χ² comes mostly from CDF2, A8 (46Q66 and full_dy) and E288-400. Even MSHT20qed (same group, separate fit with a photon PDF) costs +74. Caveats: one start per set, and t6/t8 show that the surface has more than one minimum. The ART25 setup (base INI) uses MSHT20, so the model form may favour it (not tested).</li>
+      <li><b>The normalization hypothesis is not supported.</b> With MSHT20qed, NNPDF4.0, MSHT20xNNPDF40 and CT18 the fixed-target shifts stay at 20–41% (E288 30–41%, E605 34–40%, E772 20–28%). NNPDF4.0 lowers E605 to 34%, but E288-400 then costs +167. HERAPDF2.0 makes them twice as large (60–80%). So within these sets the collinear PDF does not explain the fixed-target normalization.</li>
+      <li><b>The u/d structure at x → 1 depends on the PDF.</b> With all five other sets, λ<sub>4</sub> (d) and λ<sub>8</sub> (d̄) go to the lower limit, λ<sub>2</sub> (u) = 0.67–2.3, and the sea becomes wide at x → 1 (λ<sub>10</sub> = 5.6–36, while it is on the limit with MSHT20_REP). With MSHT20_REP the order is reversed (d wide, λ<sub>4</sub> ≈ 7–8). So the flavour dependence of the NP part at large x absorbs differences between the collinear PDFs (d/u at large x). The strong asymmetry seen in t6 is not a robust feature of the data, consistent with AV's doubt.</li>
+      <li>ū at x → 1 stays large in every set (λ<sub>6</sub> = 28–50, scale capped): a common feature, possibly an unconstrained direction (small ū at large x).</li>
+      <li>c<sub>0</sub> ranges 0.066–0.076 and c<sub>1</sub> 0.034–0.060 between sets: the CS-kernel parameters carry a PDF uncertainty several times the local σ (0.0008–0.0009).</li>
+    </ul>
+
+    <h4 id="norm-corr">Low-energy normalization vs parameters (2026-12-18, AV question)</h4>
+    <p>Source: the minima of the 8 fits on the same 691 pts (t6, t7 = t9, t8, t10–t14), shifts from their χ² tables, no new evaluations. The call logs store per-set χ² and parameters per call but not the shifts, so only the minima can be compared. Script: scratchpad <code>corr_norm.py</code>.</p>
+    <ul>
+      <li><b>Controlled pairs (same PDF):</b>
+        <ul>
+          <li>t6 → t8 (λ<sub>1</sub> +0.24, λ<sub>2</sub> +0.68, λ<sub>3</sub> −0.32, λ<sub>8</sub> −0.75, λ<sub>9</sub> +0.34, c<sub>1</sub> +9σ): E288 / E605 / E772 shifts change by at most 1.3 points (E288-400 37.9 → 36.6, E605 41.2 → 40.3). Only E537-dQ (27.5 → 40.6) and PHE200 (−11.3 → −3.3) move.</li>
+          <li>t6 → t7 (large-x off; c<sub>0</sub> −9σ, λ<sub>8</sub> −0.49): fixed-target shifts change by less than 1 point.</li>
+        </ul></li>
+      <li><b>Across the PDF fits</b> the mean E288/E605/E772 shift is 30–34% (t6, t7, t8, t10–t12), 38% for CT18 and 77% for HERAPDF2.0. With all 8 fits, the correlations (|r| = 0.7–0.8 with λ<sub>2</sub>, λ<sub>6</sub>, c<sub>1</sub>) come from the HERAPDF point alone. Without it, the correlations are weak and change sign between experiments (e.g. λ<sub>2</sub>: E605 −0.74, E772 +0.07). The only |r| ≈ 0.6–0.7 left is with λ<sub>10</sub>, and that comes from the CT18 point alone (λ<sub>10</sub> = 36, shift 38%). The same holds for c<sub>0</sub> (r = 0.55, which drops to 0.12 without CT18). c<sub>1</sub> is weak and changes sign between experiments. B<sub>NP</sub> (x0) is fixed in all fits, so it is not tested.</li>
+      <li><b>Result:</b> the E288 / E605 / E772 normalization does not follow any NP or CS parameter. It stays fixed when the parameters move by 5–17σ between minima, and it changes only with the PDF set (CT18, HERAPDF). E537-dQ and PHE200 are the exceptions: their shifts move with the t6 ↔ t8 direction (λ<sub>2</sub>/λ<sub>8</sub> trade).</li>
+      <li><b>Revised by <a href="#run-tied">t15</a>:</b> when the quark widths at moderate x change strongly (λ<sub>1</sub>, λ<sub>3</sub> → 0), the fixed-target shifts double (75–96%). The normalization does follow the TMD width at x ≈ 0.2–0.5; the 8 minima above just have similar widths there.</li>
+      <li>Limit: this tests only directions the minima moved along. A local check (∂shift/∂parameter at t6, 10 theory evaluations) is possible but not done (needs AV's go).</li>
+    </ul>
   </div>
 </details>
 
@@ -1246,6 +1332,120 @@ x15  lambda12   0.04              0.04        fixed
 
 raw (t4): [1.5004, 0.071584, 0.051648, 0.0, 0.524125, 0.0001, 0.571419, 7.1275, 1.0, 39.6124, 1.0, 0.738112, 0.713564, 0.0001, 0.0, 0.04]</pre></div>
     </details>
+    <details>
+      <summary>Scale check</summary>
+      <div class="body"><pre># --- scale check 2026-12-17 13:18:53: scales at the minimum vs scales used in this fit ---
+#   param   used_scale    new_scale    new/used   sigma_at_min
+#   x1         0.0105       0.0105           1     0.0008128  (cap)
+#   x2        0.01909      0.01855       0.972     0.0009276
+#   x4         0.2893       0.3681        1.27        0.0184
+#   x5         0.7462        1.191         1.6       0.05954
+#   x6         0.3099       0.3273        1.06       0.01636
+#   x7          8.789        8.553       0.973        0.4277
+#   x9             10           10           1         2.229  (cap)
+#   x11         1.229         1.36        1.11       0.06802
+#   x12        0.6577       0.7466        1.14       0.03733
+#   x13            10           10           1         1.924  (cap)
+#   spread of new/used (max/min) = 1.64: scales consistent (all within 10x of the median)
+#   initialValues = [1.5004, 0.0715838, 0.0516484, 0, 0.524125, 0.0001, 0.571419, 7.12751, 1, 39.6124, 1, 0.738112, 0.713564, 0.0001, 0, 0.04]
+#   scale_full = numpy.array([1, 0.0105, 0.01855, 1, 0.3681, 1.191, 0.3273, 8.553, 1, 10, 1, 1.36, 0.7466, 10, 1, 1])</pre></div>
+    </details>
+    <details>
+      <summary>DFO-LS output</summary>
+      <div class="body"><pre>****** DFO-LS Results ******
+Solution xmin = [6.81750556e+00 2.70552221e+00 1.81170175e+00 1.34012329e-04
+ 1.84388124e+00 8.10958214e-01 3.96123505e+00 6.00579171e-01
+ 1.08493836e+00 1.00000000e-05]      (scaled units u = x/s)
+Objective value f(xmin) = 726.6938847
+Needed 74 objective evaluations (at 74 points)
+Solution xmin was evaluation point 67
+Approximate Jacobian formed using evaluation points [67 61 72 66 64 65 68 69 70 71 73]
+Exit flag = 0
+Success: rho has reached rhoend
+****************************
+Total number of chi2 calls:  74
+Total time of minimization:  868.1372201442719
+chi2 = 726.6938847213053    chi2/N = 1.057778580380357    calls = 74</pre></div>
+    </details>
+    <details>
+      <summary>Per-dataset χ² table (fitted set)</summary>
+      <div class="body"><pre>name               |     N |    chi^2/N | sys.shift% |
+-------------------+-------+------------+------------+
+CDF1               |    33 |      0.704 |      8.102 |
+CDF2               |    45 |      1.829 |      2.716 |
+D01                |    16 |      0.646 |      0.110 |
+D02                |     9 |      2.104 |      0.000 |
+A8-46Q66           |     5 |      4.466 |     -1.748 |
+A8-116Q150         |     9 |      0.555 |      0.772 |
+A8_full_dy         |    39 |      1.814 |      2.052 |
+CMS7               |     8 |      1.583 |      0.000 |
+CMS8               |     8 |      0.794 |      0.000 |
+CMS13-00y04        |    10 |      3.261 |      1.324 |
+CMS13-04y08        |    12 |      1.129 |      1.387 |
+CMS13-08y12        |    13 |      0.844 |      1.110 |
+CMS13-12y16        |    14 |      0.404 |      1.434 |
+CMS13-16y24        |    15 |      0.381 |      0.849 |
+CMS13_dQ_106to170  |    10 |      0.755 |      0.408 |
+CMS13_dQ_170to350  |    11 |      0.465 |      0.217 |
+CMS13_dQ_350to1000 |    12 |      0.677 |     -0.839 |
+LHCb7              |    10 |      2.287 |      3.588 |
+LHCb8              |     9 |      1.930 |      3.034 |
+LHCb13_dy          |    49 |      1.288 |      3.857 |
+LHCb5              |    10 |      1.737 |      6.080 |
+PHE200             |     3 |      0.592 |    -10.790 |
+STAR510            |    11 |      2.759 |     10.649 |
+E288-200           |    43 |      0.524 |     29.722 |
+E288-300           |    53 |      0.537 |     35.024 |
+E288-400           |    79 |      0.780 |     37.711 |
+E772               |    35 |      1.137 |     22.636 |
+E605               |    53 |      0.460 |     41.010 |
+E537-dQ            |    57 |      0.579 |      9.698 |
+A7_W-combined      |     2 |      3.907 |      0.000 |
+CMS8_W-electron    |     2 |      5.519 |      0.000 |
+CMS8_W-muon        |     2 |      2.016 |      0.000 |
+-------------------+-------+------------+------------+
+Total              |   687 |      1.058 |            |</pre></div>
+    </details>
+    <details>
+      <summary>Per-dataset χ² table (candidates)</summary>
+      <div class="body"><pre>name            |     N |    chi^2/N | sys.shift% |
+----------------+-------+------------+------------+
+D02m            |     4 |      2.711 |      1.834 |
+A7-00y10        |     5 |      3.204 |     -0.022 |
+A7-10y20        |     5 |      7.484 |     -0.041 |
+A7-20y24        |     8 |      1.940 |      0.014 |
+A8-00y04        |     5 |      4.132 |      1.454 |
+A8-04y08        |     5 |      8.492 |      1.427 |
+A8-08y12        |     5 |      4.603 |      1.479 |
+A8-12y16        |     5 |      1.576 |      1.793 |
+A8-16y20        |     5 |      1.732 |      2.448 |
+A8-20y24        |     5 |      1.129 |      3.232 |
+CMS8_W-electron |     2 |      5.519 |      0.000 |
+CMS8_W-muon     |     2 |      2.016 |      0.000 |
+A7_W-combined   |     2 |      3.907 |      0.000 |
+A7_W-electron   |     2 |      4.135 |      0.000 |
+A7_W-muon       |     2 |      2.242 |      0.000 |
+A13-norm        |     5 |     57.287 |     -0.026 |
+LHCb5           |    10 |      1.737 |      6.080 |
+E537-dQ         |    57 |      0.579 |      9.698 |
+E537-dxF        |   108 |      0.388 |     28.395 |
+----------------+-------+------------+------------+
+Total           |   242 |      2.489 |            |</pre></div>
+    </details>
+
+    <h4>Comments</h4>
+    <p><i>Observations (AV_notes):</i></p>
+    <ul>
+      <li><b>Scale check: OK</b> (spread 1.64, all within 10×). x<sub>1</sub>, x<sub>9</sub>, x<sub>13</sub> at the cap range/10 (not tested).
+        <b>Warning:</b> λ<sub>2</sub> (x<sub>5</sub>) and λ<sub>10</sub> (x<sub>13</sub>) are on the lower limit 0.0001, as in t3: the minimum is on the boundary in these two directions; λ<sub>10</sub> is unconstrained (σ ≈ 1.9).</li>
+      <li><b>Same minimum as t3.</b> All parameters within ~3% of t3 (largest: λ<sub>9</sub> −2.5%, λ<sub>3</sub> −2.5%). The common 654 points: 705.9 vs 706.3.
+        The CMS13 high-Q sets cost nothing: 20.8 for 33 points (21.2 at the t3 minimum as candidates). As expected, they guard the high-Q region without pulling.</li>
+      <li>Largest per-set changes vs t3 (Δχ²): A8_full_dy +1.6, A8-46Q66 +0.8, CDF2 −0.8, CMS8_W-muon −0.7 (new |η|&lt;2.1 cut used; 2.356 → 2.016 per point, cut change and parameter shift not separated), CMS13-00y04 −0.4. All small.</li>
+      <li>Candidates unchanged in character: A13-norm 57 per point, A8 y-bins and A7 y-bins high (A8-04y08 8.5, A7-10y20 7.5), W sets as before (CMS8_W-electron 5.5, A7_W-combined 3.9).</li>
+      <li>Same start (ART25) and settings as t3, 74 calls vs 82: DFO-LS reaches the same minimum reproducibly from ART25 with a slightly changed data set.</li>
+    </ul>
+  </div>
+</details>
 
 <details class="run" id="run-d02m">
   <summary><span class="badge done">done</span> Run: + E537-dxF, D02m (FSR) — Stage 1, DFO-LS t5 <span class="date">2026-12-17</span></summary>
@@ -1390,117 +1590,492 @@ raw (t4): [1.5004, 0.071584, 0.051648, 0.0, 0.524125, 0.0001, 0.571419, 7.1275, 
   </div>
 </details>
 
-    <details>
-      <summary>Scale check</summary>
-      <div class="body"><pre># --- scale check 2026-12-17 13:18:53: scales at the minimum vs scales used in this fit ---
-#   param   used_scale    new_scale    new/used   sigma_at_min
-#   x1         0.0105       0.0105           1     0.0008128  (cap)
-#   x2        0.01909      0.01855       0.972     0.0009276
-#   x4         0.2893       0.3681        1.27        0.0184
-#   x5         0.7462        1.191         1.6       0.05954
-#   x6         0.3099       0.3273        1.06       0.01636
-#   x7          8.789        8.553       0.973        0.4277
-#   x9             10           10           1         2.229  (cap)
-#   x11         1.229         1.36        1.11       0.06802
-#   x12        0.6577       0.7466        1.14       0.03733
-#   x13            10           10           1         1.924  (cap)
-#   spread of new/used (max/min) = 1.64: scales consistent (all within 10x of the median)
-#   initialValues = [1.5004, 0.0715838, 0.0516484, 0, 0.524125, 0.0001, 0.571419, 7.12751, 1, 39.6124, 1, 0.738112, 0.713564, 0.0001, 0, 0.04]
-#   scale_full = numpy.array([1, 0.0105, 0.01855, 1, 0.3681, 1.191, 0.3273, 8.553, 1, 10, 1, 1.36, 0.7466, 10, 1, 1])</pre></div>
-    </details>
-    <details>
-      <summary>DFO-LS output</summary>
-      <div class="body"><pre>****** DFO-LS Results ******
-Solution xmin = [6.81750556e+00 2.70552221e+00 1.81170175e+00 1.34012329e-04
- 1.84388124e+00 8.10958214e-01 3.96123505e+00 6.00579171e-01
- 1.08493836e+00 1.00000000e-05]      (scaled units u = x/s)
-Objective value f(xmin) = 726.6938847
-Needed 74 objective evaluations (at 74 points)
-Solution xmin was evaluation point 67
-Approximate Jacobian formed using evaluation points [67 61 72 66 64 65 68 69 70 71 73]
-Exit flag = 0
-Success: rho has reached rhoend
-****************************
-Total number of chi2 calls:  74
-Total time of minimization:  868.1372201442719
-chi2 = 726.6938847213053    chi2/N = 1.057778580380357    calls = 74</pre></div>
-    </details>
-    <details>
-      <summary>Per-dataset χ² table (fitted set)</summary>
-      <div class="body"><pre>name               |     N |    chi^2/N | sys.shift% |
--------------------+-------+------------+------------+
-CDF1               |    33 |      0.704 |      8.102 |
-CDF2               |    45 |      1.829 |      2.716 |
-D01                |    16 |      0.646 |      0.110 |
-D02                |     9 |      2.104 |      0.000 |
-A8-46Q66           |     5 |      4.466 |     -1.748 |
-A8-116Q150         |     9 |      0.555 |      0.772 |
-A8_full_dy         |    39 |      1.814 |      2.052 |
-CMS7               |     8 |      1.583 |      0.000 |
-CMS8               |     8 |      0.794 |      0.000 |
-CMS13-00y04        |    10 |      3.261 |      1.324 |
-CMS13-04y08        |    12 |      1.129 |      1.387 |
-CMS13-08y12        |    13 |      0.844 |      1.110 |
-CMS13-12y16        |    14 |      0.404 |      1.434 |
-CMS13-16y24        |    15 |      0.381 |      0.849 |
-CMS13_dQ_106to170  |    10 |      0.755 |      0.408 |
-CMS13_dQ_170to350  |    11 |      0.465 |      0.217 |
-CMS13_dQ_350to1000 |    12 |      0.677 |     -0.839 |
-LHCb7              |    10 |      2.287 |      3.588 |
-LHCb8              |     9 |      1.930 |      3.034 |
-LHCb13_dy          |    49 |      1.288 |      3.857 |
-LHCb5              |    10 |      1.737 |      6.080 |
-PHE200             |     3 |      0.592 |    -10.790 |
-STAR510            |    11 |      2.759 |     10.649 |
-E288-200           |    43 |      0.524 |     29.722 |
-E288-300           |    53 |      0.537 |     35.024 |
-E288-400           |    79 |      0.780 |     37.711 |
-E772               |    35 |      1.137 |     22.636 |
-E605               |    53 |      0.460 |     41.010 |
-E537-dQ            |    57 |      0.579 |      9.698 |
-A7_W-combined      |     2 |      3.907 |      0.000 |
-CMS8_W-electron    |     2 |      5.519 |      0.000 |
-CMS8_W-muon        |     2 |      2.016 |      0.000 |
--------------------+-------+------------+------------+
-Total              |   687 |      1.058 |            |</pre></div>
-    </details>
-    <details>
-      <summary>Per-dataset χ² table (candidates)</summary>
-      <div class="body"><pre>name            |     N |    chi^2/N | sys.shift% |
-----------------+-------+------------+------------+
-D02m            |     4 |      2.711 |      1.834 |
-A7-00y10        |     5 |      3.204 |     -0.022 |
-A7-10y20        |     5 |      7.484 |     -0.041 |
-A7-20y24        |     8 |      1.940 |      0.014 |
-A8-00y04        |     5 |      4.132 |      1.454 |
-A8-04y08        |     5 |      8.492 |      1.427 |
-A8-08y12        |     5 |      4.603 |      1.479 |
-A8-12y16        |     5 |      1.576 |      1.793 |
-A8-16y20        |     5 |      1.732 |      2.448 |
-A8-20y24        |     5 |      1.129 |      3.232 |
-CMS8_W-electron |     2 |      5.519 |      0.000 |
-CMS8_W-muon     |     2 |      2.016 |      0.000 |
-A7_W-combined   |     2 |      3.907 |      0.000 |
-A7_W-electron   |     2 |      4.135 |      0.000 |
-A7_W-muon       |     2 |      2.242 |      0.000 |
-A13-norm        |     5 |     57.287 |     -0.026 |
-LHCb5           |    10 |      1.737 |      6.080 |
-E537-dQ         |    57 |      0.579 |      9.698 |
-E537-dxF        |   108 |      0.388 |     28.395 |
-----------------+-------+------------+------------+
-Total           |   242 |      2.489 |            |</pre></div>
-    </details>
+<details class="run" id="run-symstart">
+  <summary><span class="badge done">done</span> Run: symmetric start (reference of the overnight queue) — Stage 1, DFO-LS t8 <span class="date">2026-12-17</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>The test proposed after the <a href="#lam4-scan">λ<sub>4</sub> scan</a>: does a fit started from a symmetric point (λ<sub>2</sub> = λ<sub>4</sub> = λ<sub>6</sub> = λ<sub>8</sub> = 3.5) return to <a href="#benchmark">t6</a>, or find another minimum? Same INI and data as t6, so it is also the reference for the overnight <a href="#run-pdfs">PDF runs</a> and the <a href="#run-largex">large-x part 2</a>, which use the same start.</p>
 
-    <h4>Comments</h4>
-    <p><i>Observations (AV_notes):</i></p>
+    <h4>Setup</h4>
+    <table class="kv">
+      <tr><th>Script</th><td><code>DY_only_fit.py</code> via <code>run_fits.sh</code> (first of 7 in the queue; copy <code>Logs/_run_20261217_1718_ART25_DY_KPC.py</code>)</td></tr>
+      <tr><th>INI</th><td><code>INI/ART25_DY_KPC.atmde</code> (MSHT20_REP, large-x on) = t6</td></tr>
+      <tr><th>Data / cuts</th><td>main list, 33 files, 691 pts (as t6)</td></tr>
+      <tr><th>Free parameters</th><td>same 10 as t6, same limits, hard-coded scales as t6</td></tr>
+      <tr><th>Starting values</th><td>symmetric: <code>inARRAY_PDF = [0.521462, 3.5, 0.402948, 3.5, 1.0, 3.5, 1.0, 3.5, 1.1037, 0.660734, 0.0, 0.04]</code>, TMDR as ART25 (call 1: χ²/N = 6.86)</td></tr>
+      <tr><th>Output</th><td><code>Logs/DY_only_out_20261217_1718_ART25_DY_KPC.txt</code>, call log <code>Logs/DY_only_calls_20261217_1718_ART25_DY_KPC.csv</code></td></tr>
+    </table>
+
+    <h4>Result (t8)</h4>
+    <p>DFO-LS, 64 calls, 750 s, exit 0 (rho reached rhoend), 17:18–17:31.</p>
+    <table>
+      <tr><th></th><th>N</th><th>χ² t8</th><th>χ²/N t8</th><th>χ² t6</th></tr>
+      <tr><td>Main list</td><td class="num">691</td><td class="num">724.26</td><td class="num">1.048</td><td class="num">723.79</td></tr>
+      <tr><td>Candidates</td><td class="num">165</td><td class="num">515.8</td><td class="num">3.126</td><td class="num">511.6</td></tr>
+    </table>
+
+    <h4>Parameters (t6 → t8)</h4>
+    <table>
+      <tr><th>param</th><th>t6 (ART25 start)</th><th>t8 (symmetric start)</th><th>σ at min (t8)</th><th>shift / σ</th></tr>
+      <tr><td>x1 (c<sub>0</sub>)</td><td class="num">0.07131</td><td class="num">0.06850</td><td class="num">0.0008 (cap)</td><td class="num">−3.5</td></tr>
+      <tr><td>x2 (c<sub>1</sub>)</td><td class="num">0.05171</td><td class="num">0.05971</td><td class="num">0.0009</td><td class="num">+9</td></tr>
+      <tr><td>λ<sub>1</sub></td><td class="num">0.504</td><td class="num">0.741</td><td class="num">0.014</td><td class="num">+17</td></tr>
+      <tr><td><b>λ<sub>2</sub></b></td><td class="num">0.0001 (limit)</td><td class="num"><b>0.683</b></td><td class="num">0.040</td><td class="num">+17</td></tr>
+      <tr><td>λ<sub>3</sub></td><td class="num">0.586</td><td class="num">0.265</td><td class="num">0.028</td><td class="num">−12</td></tr>
+      <tr><td>λ<sub>4</sub></td><td class="num">7.04</td><td class="num">8.10</td><td class="num">0.43</td><td class="num">+2.5</td></tr>
+      <tr><td>λ<sub>6</sub></td><td class="num">40.4</td><td class="num">39.7</td><td class="num">2.2 (cap)</td><td class="num">−0.3</td></tr>
+      <tr><td><b>λ<sub>8</sub></b></td><td class="num">0.755</td><td class="num"><b>0.0001 (limit)</b></td><td class="num">0.14</td><td class="num">−5</td></tr>
+      <tr><td>λ<sub>9</sub></td><td class="num">0.723</td><td class="num">1.064</td><td class="num">0.031</td><td class="num">+11</td></tr>
+      <tr><td>λ<sub>10</sub></td><td class="num">0.0001 (limit)</td><td class="num">0.0001 (limit)</td><td class="num">1.8 (cap)</td><td class="num">0</td></tr>
+    </table>
+    <p>Raw: <code>[1.5004, 0.068504, 0.059714, 0.0, 0.740879, 0.683042, 0.264784, 8.1016, 1.0, 39.6653, 1.0, 0.0001, 1.0637, 0.0001, 0.0, 0.04]</code></p>
+    <p>Scale check: spread 2.38, consistent; caps on x1, x9, x13 as in t6. <b>Warning: λ<sub>8</sub> and λ<sub>10</sub> on the lower limit</b> (in t6 it was λ<sub>2</sub> and λ<sub>10</sub>).</p>
+
+    <h4>Per-set changes (t8 − t6)</h4>
+    <p>Main list (+0.5 in total): A8-46Q66 +10.5, CMS13-00y04 −5.4, LHCb8 +4.4, A8_full_dy −4.1, E288-400 −2.8, LHCb7 +2.5, STAR510 −2.3, CDF2 −1.3, D02m −1.3; all others below 1.
+      Normalization shifts: E288 30.6 / 34.7 / 36.6%, E605 40.3%, E772 22.4% (as t6), but <b>E537-dQ +40.6% (t6: +27.5%)</b> at the same χ² (24.6 vs 24.1); PHE200 −3.3% (t6 −11.3%).
+      Candidates (+4.2): A13-norm −33.9 (253 vs 287), E537-dxF +15.7, A7 and A8 central y-bins +4…+7 each.</p>
+
+    <h4>Reading</h4>
     <ul>
-      <li><b>Scale check: OK</b> (spread 1.64, all within 10×). x<sub>1</sub>, x<sub>9</sub>, x<sub>13</sub> at the cap range/10 (not tested).
-        <b>Warning:</b> λ<sub>2</sub> (x<sub>5</sub>) and λ<sub>10</sub> (x<sub>13</sub>) are on the lower limit 0.0001, as in t3: the minimum is on the boundary in these two directions; λ<sub>10</sub> is unconstrained (σ ≈ 1.9).</li>
-      <li><b>Same minimum as t3.</b> All parameters within ~3% of t3 (largest: λ<sub>9</sub> −2.5%, λ<sub>3</sub> −2.5%). The common 654 points: 705.9 vs 706.3.
-        The CMS13 high-Q sets cost nothing: 20.8 for 33 points (21.2 at the t3 minimum as candidates). As expected, they guard the high-Q region without pulling.</li>
-      <li>Largest per-set changes vs t3 (Δχ²): A8_full_dy +1.6, A8-46Q66 +0.8, CDF2 −0.8, CMS8_W-muon −0.7 (new |η|&lt;2.1 cut used; 2.356 → 2.016 per point, cut change and parameter shift not separated), CMS13-00y04 −0.4. All small.</li>
-      <li>Candidates unchanged in character: A13-norm 57 per point, A8 y-bins and A7 y-bins high (A8-04y08 8.5, A7-10y20 7.5), W sets as before (CMS8_W-electron 5.5, A7_W-combined 3.9).</li>
-      <li>Same start (ART25) and settings as t3, 74 calls vs 82: DFO-LS reaches the same minimum reproducibly from ART25 with a slightly changed data set.</li>
+      <li><b>The symmetric start does not return to t6.</b> It ends at a different point with the same χ² (+0.47). Between t6 and t8, λ<sub>1</sub>, λ<sub>2</sub> (u) and λ<sub>9</sub> (sea) grow, λ<sub>3</sub> and λ<sub>8</sub> (d, d̄) fall, and c<sub>1</sub> moves by 9σ. So the χ² surface has (at least) two equivalent minima, or a flat valley between them. These runs cannot tell which. The σ from the scale check is a local curvature, so it underestimates the real uncertainty along this direction.</li>
+      <li><b>The u/d asymmetry at x → 1 stays</b> (λ<sub>2</sub> = 0.68 vs λ<sub>4</sub> = 8.1). Only the boundary moved: λ<sub>2</sub> left the limit and λ<sub>8</sub> (d̄ at x → 1) went to it. The antiquarks are now even more asymmetric (ū: λ<sub>6</sub> = 40, d̄: 0).</li>
+      <li>E537-dQ fits equally well with a +27% or a +41% shift. Hypothesis: π<sup>−</sup>W DY is dominated by ū<sub>π</sub>·u<sub>N</sub>, so its shape trades with λ<sub>2</sub> (u at large x) and its normalization follows.</li>
+      <li>A13-norm is 34 lower at t8. The candidates do not choose between the two minima (+4.2 in total).</li>
+    </ul>
+
+    <h4 id="path-t6-t8">Straight path t6 → t8 (2026-12-18, run on AV's request)</h4>
+    <p>χ² at p(α) = (1−α)·t6 + α·t8, all parameters interpolated together, no refit; 13 theory evaluations (scratchpad <code>path_t6_t8.py</code>). The end points reproduce t6 (723.79) and t8 (724.26) exactly. At α = −0.2 and 1.2, the widths λ<sub>2</sub> and λ<sub>8</sub> would go negative, so they are clipped at 0.</p>
+    <table>
+      <tr><th>α</th><th>−0.2</th><th>0 (t6)</th><th>0.1</th><th>0.2</th><th>0.3</th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.7</th><th>0.8</th><th>0.9</th><th>1 (t8)</th><th>1.2</th></tr>
+      <tr><td>Δχ² main (691)</td><td class="num">+17.9</td><td class="num">0</td><td class="num">+1.9</td><td class="num">+5.5</td><td class="num">+9.4</td><td class="num">+12.4</td><td class="num"><b>+13.6</b></td><td class="num">+12.8</td><td class="num">+10.2</td><td class="num">+6.3</td><td class="num">+2.5</td><td class="num">+0.5</td><td class="num">+14.7</td></tr>
+      <tr><td>Δχ² candidates (165)</td><td class="num">−44.7</td><td class="num">0</td><td class="num">+17.4</td><td class="num">+32.5</td><td class="num">+44.3</td><td class="num">+52.0</td><td class="num">+55.2</td><td class="num">+53.5</td><td class="num">+47.2</td><td class="num">+36.4</td><td class="num">+21.8</td><td class="num">+4.3</td><td class="num">−35.3</td></tr>
+      <tr><td>E537-dQ shift %</td><td class="num">26.5</td><td class="num">27.5</td><td class="num">28.8</td><td class="num">30.1</td><td class="num">31.5</td><td class="num">33.0</td><td class="num">34.3</td><td class="num">35.7</td><td class="num">37.0</td><td class="num">38.2</td><td class="num">39.4</td><td class="num">40.6</td><td class="num">42.6</td></tr>
+    </table>
+    <ul>
+      <li><b>There is a barrier on the straight line: +13.6 at the midpoint.</b> Along this line the surface is a shallow double well: moving 20% outside either minimum costs +15…+18, and the middle costs +13.6.</li>
+      <li>The barrier comes from E288-400 (+7.9), E288-200 (+3.8), E605 (+3.6), A8-46Q66 (+3.1) and CDF2 (+2.0). It is partly offset by A8_full_dy (−5.8), LHCb13_dy (−2.0), STAR510 (−1.4), E537-dQ (−1.3) and E772 (−1.1). Toward t8, A8-46Q66 (+10.5), LHCb8 (+4.4) and LHCb7 (+2.6) rise, and CMS13-00y04 (−5.4) falls.</li>
+      <li>Candidates (not in the fit, evaluated for information only; the +13.6 barrier above contains no A13-norm): a much larger barrier (+55), almost all from A13-norm (+38 at α = 0.4). A13-norm keeps falling beyond both ends (−39 at α = −0.2, −80 at 1.2). The A8 y-bins also have a barrier (A8-08y12 +7.9).</li>
+      <li>Fixed-target shifts dip slightly in the middle (E288-200 30.2 → 26.6 → 30.6). E537-dQ and PHE200 move monotonically from one end to the other.</li>
+      <li><b>Reading:</b> the straight line gives an upper bound on the barrier. A curved valley between t6 and t8 could still exist. So the two minima are probably separate, but this is not proven. The decisive test is one refit at the midpoint with one coordinate fixed, e.g. λ<sub>8</sub> = 0.38 (or λ<sub>2</sub> = 0.34) with all else free. If it returns χ² ≈ 724, it is one valley; if it stays near +13, there are two minima. In practice the barrier (13.6) is small compared with the PDF effects (+74…+364), so for the model discussion the two minima are equivalent descriptions.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="run" id="run-minwidth">
+  <summary><span class="badge done">done</span> Check: minimal-width test for the fixed-target normalization (12 evaluations, no fit) <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Question</h4>
+    <p>Every fit ends at fixed-target shifts of about 30–40%, while t15 shows that larger shifts are cheap. What stops the shift from going lower: (a) a ceiling, where even the narrowest TMD cannot reach the data normalization, or (b) a shape wall, where narrower TMDs could reach it but the q<sub>T</sub> shape is then wrong?</p>
+    <h4>Setup</h4>
+    <ul>
+      <li>Fixed-target sets only (E288 ×3, E772, E605, E537-dQ, PHE200; 323 points after the fit cuts). Harpy as built for t17 (sech-switch kernel, .so of 2026-12-18 10:59), INI <code>ART25_DY_KPC.atmde</code>.</li>
+      <li>Start: t16 parameters. All width parameters λ<sub>1–4</sub>, λ<sub>6</sub>, λ<sub>8–10</sub> scaled by s = 1, 0.5, 0.25, 0.1, 0.03, 0 (floor 10<sup>−4</sup>); exponents λ<sub>5</sub>, λ<sub>7</sub> unchanged.</li>
+      <li>Two kernels, both in the <b>sech-switch form</b> (the current build, not model C): t16 values (c<sub>0</sub> 0.066, c<sub>1</sub> 0.025, D<sub>∞</sub> 0.23) and minimal (c<sub>0</sub> 0.005, c<sub>1</sub> 0, D<sub>∞</sub> 0.05). So "t16 kernel" below means the t16 parameters in the sech form, not the t16 point itself. At s = 1 the fixed-target χ² and shifts are within a few % of t16's (e.g. E288-400 0.74 vs 0.64 per point, shift 42.1 vs 41.0%).</li>
+      <li>Script and full output: <code>/tmp/claude-1000/s/008679141455/scratchpad/minwidth/minwidth_scan.py</code>, <code>…/minwidth_scan.out</code> (scratchpad, not durable). Ran while t17 was running.</li>
+    </ul>
+    <h4>Result (shift %, with χ²/N of the set)</h4>
+    <table>
+      <tr><th>point</th><th>E288-200</th><th>E288-300</th><th>E288-400</th><th>E772</th><th>E605</th><th>E537-dQ</th><th>χ² (323 pts)</th></tr>
+      <tr><td>t16 kernel, s = 1</td><td class="num">36.0 (0.42)</td><td class="num">40.3 (0.52)</td><td class="num">42.1 (0.74)</td><td class="num">25.0 (1.23)</td><td class="num">42.1 (0.42)</td><td class="num">32.2 (0.40)</td><td class="num">193</td></tr>
+      <tr><td>t16 kernel, s = 0.5</td><td class="num"><b>−9.8</b> (19.1)</td><td class="num"><b>−0.6</b> (15.2)</td><td class="num">11.0 (38.2)</td><td class="num">14.7 (1.49)</td><td class="num">28.1 (1.93)</td><td class="num">5.8 (1.11)</td><td class="num">4 878</td></tr>
+      <tr><td>t16 kernel, s = 0.25</td><td class="num">−57.6 (120)</td><td class="num">−44.2 (99)</td><td class="num">−21.2 (188)</td><td class="num">−1.2 (2.8)</td><td class="num">−2.0 (7.1)</td><td class="num">−8.4 (3.7)</td><td class="num">25 954</td></tr>
+      <tr><td>t16 kernel, s = 0</td><td class="num">−80 (3 056)</td><td class="num">−51 (4 466)</td><td class="num">−156 (12 592)</td><td class="num">−84 (234)</td><td class="num">−192 (1 268)</td><td class="num">4.6 (30)</td><td class="num">1.4·10<sup>6</sup></td></tr>
+      <tr><td>minimal kernel, s = 1</td><td class="num">21.2 (3.66)</td><td class="num">28.2 (2.80)</td><td class="num">31.1 (10.2)</td><td class="num">24.9 (1.39)</td><td class="num">42.4 (1.25)</td><td class="num">27.5 (0.49)</td><td class="num">1 255</td></tr>
+      <tr><td>minimal kernel, s = 0.5</td><td class="num">−61.1 (173)</td><td class="num">−42.9 (137)</td><td class="num">−22.6 (429)</td><td class="num">18.1 (10.1)</td><td class="num">17.7 (22.0)</td><td class="num">−2.6 (4.6)</td><td class="num">50 385</td></tr>
+    </table>
+    <p>s = 0.1 and 0.03 continue the trend (in the output file). At s = 1 the normalization part χ<sub>L</sub>/N is 0.04–0.18; at every narrower point the χ² is shape (χ<sub>D</sub>) almost entirely.</p>
+    <h4>Reading</h4>
+    <ul>
+      <li><b>No ceiling: answer (b).</b> Halving the widths already brings E288-200/300 to zero shift, and narrower TMDs overshoot the data (negative shifts). The theory can reach the data normalization easily.</li>
+      <li><b>The shape wall is steep:</b> at zero E288 shift the E288 shape costs 15–38 per point (about +4 700 on these sets). Reducing the shift through the kernel instead (minimal kernel, s = 1) gives a similar picture: shift −10 points for +1 060.</li>
+      <li>Together with t15 (wide side cheap): the 30–40% shift is the lowest normalization compatible with the measured q<sub>T</sub> width of the fixed-target data. In TMD factorization the q<sub>T</sub>-integral is fixed by collinear input, so at the width the data demand, the theory rate in the window comes out ~30–40% below the data. This is a reading, not proven: the scan is one direction (uniform scaling) in parameter space.</li>
+      <li>Not usable: the extra column <code>_best_norm</code> in the output uses the full covariance including the normalization error, so it is not a plain data/theory rate ratio.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="run" id="run-fnpKPC27">
+  <summary><span class="badge running">pending</span> Run: KPC27 f<sub>NP</sub> (Bernstein x-form, cosh<sup>−p</sup>) — Stage 1, DFO-LS t22 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>AV, 2026-12-18: the ART25 widths are not flexible enough in x ("does not nicely separate large and small x"). New uTMDPDF model with separate small/mid/large-x coefficients and a b-shape family that contains sech and the Gaussian. First run directly with p = 1.</p>
+    <h4>Model (artemide uTMDPDF_model.f90, uncommitted; built 14:07)</h4>
+    <ul>
+      <li>w<sub>f</sub> = λ<sub>s</sub>(1−x)² + λ<sub>m</sub>x(1−x) + λ<sub>9</sub>x². u: λ1/λ2; d: λ3/λ4; ū: λ1/λ5; d̄: λ3/λ6; sea: λ7/λ8; λ9 common large-x coefficient.</li>
+      <li>F<sub>f</sub> = cosh(w<sub>f</sub>b/√p)<sup>−p</sup>, p = λ10: curvature w²/2 for all p, tail e<sup>−√p·wb</sup>; p = 1 is sech(wb), p → ∞ the Gaussian.</li>
+      <li>λ11, λ12 unused for the proton. b*: a = 0.04. TMDR: sech kernel (ART25-csSech).</li>
+    </ul>
+    <h4>Setup t22</h4>
+    <p>KPC, main list, DFO-LS. Start: t18 kernel + PDF widths matched to t18 (relative least squares, x = 0.005–0.6, within ~10% for x ≤ 0.3). Free: c<sub>0</sub>, c<sub>1</sub>, D<sub>∞</sub>, λ1–λ9 (12 free). Fixed: B<sub>NP</sub> = 1.5, p = 1, λ11, λ12.</p>
+    <pre>inARRAY_TMDR=[1.5, 0.06311, 0.023511, 0.215817]
+inARRAY_PDF=[0.653, 0.6278, 0.5841, 7.9534, 53.5472, 1.4571, 0.0216, 8.241, 0.8059, 1.0, 0.0, 0.04]</pre>
+    <p class="empty">Results: pending.</p>
+  </div>
+</details>
+
+<details class="run" id="run-weekend">
+  <summary><span class="badge running">pending</span> Runs: weekend queue on the KPC27 f<sub>NP</sub> model — t23–t62 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Setup</h4>
+    <p>AV, 2026-12-18: the computer is free for the weekend; run a broad set of variations of the main KPC27 run (<a href="#run-fnpKPC27">t22</a>), with MSHT20 replicas and a final iMinuit check at the end. Runner <code>run_variants.py</code> (KPC27/): sequential, one copy of <code>DY_only_fit.py</code> per run with inserted blocks (start/free/limits/data/replica before <code>scale=</code>; ties as a <code>to_full</code> wrapper before <code>u0 =</code>; iMinuit appended), own call log and output, 3 h limit per run (6 h for iMinuit). All copies are made and parsed before anything runs. All runs start from the t22 minimum except t37. Parallel queues were not used: artemide already loads ~15 of 24 cores.</p>
+    <p>Indices: x0 B<sub>NP</sub>, x1 c<sub>0</sub>, x2 c<sub>1</sub>, x3 D<sub>∞</sub>, x4–x12 λ1–λ9, x13 p.</p>
+    <h4>A. b-shape and B<sub>NP</sub></h4>
+    <p id="wk-t23"><b>t23 <code>pfree</code></b>: p free (0.25, 30), 13 free. Does the b-shape move from sech towards Gaussian (large p) or a longer tail (p &lt; 1)? <span class="empty">Result: pending.</span></p>
+    <p id="wk-t24"><b>t24 <code>bnpfree</code></b>: B<sub>NP</sub> free (1.0, 2.5), p = 1, 13 free. The kernel handle that is not degenerate with c<sub>0</sub>, c<sub>1</sub>, D<sub>∞</sub> (moves b* in D<sub>pert</sub>). <span class="empty">Result: pending.</span></p>
+    <p id="wk-t25"><b>t25 <code>LP</code></b>: LP INI (ART25_main.atmde), same as t22. LP vs KPC for the new model (cf. t19 vs t18). <span class="empty">Result: pending.</span></p>
+    <p id="wk-t26"><b>t26 <code>pbnp</code></b>: p and B<sub>NP</sub> free, 14 free. Do p and B<sub>NP</sub> trade off? <span class="empty">Result: pending.</span></p>
+    <h4>B. flavour ties</h4>
+    <p id="wk-t27"><b>t27 <code>ud_mid</code></b>: tie λ4 = λ2 (u = d at mid x), 11 free. Does the u/d mid-x asymmetry survive the new x-form? <span class="empty">Result: pending.</span></p>
+    <p id="wk-t28"><b>t28 <code>ubdb_mid</code></b>: tie λ6 = λ5 (ū = d̄ at mid x), 11 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t29"><b>t29 <code>qqbar_mid</code></b>: ties λ5 = λ2, λ6 = λ4 (antiquark = quark at mid x), 10 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t30"><b>t30 <code>ud_small</code></b>: tie λ3 = λ1 (u = d at small x), 11 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t31"><b>t31 <code>univ_small</code></b>: ties λ3 = λ7 = λ1 (one small-x width for all flavours), 10 free. Expected to pull towards the small-kernel valley. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t32"><b>t32 <code>flavourblind</code></b>: ties λ3 = λ7 = λ1, λ4 = λ5 = λ6 = λ8 = λ2 (no flavour dependence), 6 free. Reference: what the flavour dependence buys. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t33"><b>t33 <code>nolargex</code></b>: λ9 = 0.0001 fixed (no x² term), 11 free. <span class="empty">Result: pending.</span></p>
+    <h4>C. kernel and valleys</h4>
+    <p id="wk-t34"><b>t34 <code>c1zero</code></b>: c<sub>1</sub> = 0 fixed (no log term in the kernel), 11 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t35"><b>t35 <code>dinf006</code></b>: D<sub>∞</sub> = 0.06 fixed (t17-valley profile point), 11 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t36"><b>t36 <code>dinf012</code></b>: D<sub>∞</sub> = 0.12 fixed (profile point between the valleys), 11 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t37"><b>t37 <code>start_t17</code></b>: t22 setup, start matched to t17 (small kernel, sea ≈ 1). Two valleys with the new x-form? <span class="empty">Result: pending.</span></p>
+    <h4>D. data sets</h4>
+    <p id="wk-t38"><b>t38 <code>collider</code></b>: fit without PHE200, E288-200/300/400, E772, E605, E537-dQ; these printed with the candidates as check sets. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t39"><b>t39 <code>plusA13</code></b>: main + A13-norm in the fit. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t40"><b>t40 <code>pluscand</code></b>: main + all candidates except E537-dxF (duplicates E537-dQ) in the fit. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t63"><b>t63 <code>cut_pure025</code></b> (AV): main list with the cut δ &lt; 0.25 only (no q<sub>T</sub> &lt; 10 / par/err·δ² &lt; 1 conditions; resonance exclusions unchanged). Looser than the standard cut: keeps δ &lt; 0.25 points with q<sub>T</sub> &gt; 10. Same cut for the candidates. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t64"><b>t64 <code>cut_d020</code></b> (AV): standard rule with δ &lt; 0.2 instead of 0.25 in both clauses. Same cut for the candidates. <span class="empty">Result: pending.</span></p>
+    <h4>E. PDFs</h4>
+    <p id="wk-t41"><b>t41 <code>nolargexres</code></b>: INI _1: large-x resummation off. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t42"><b>t42 <code>pdf_qed</code></b>: INI _2: MSHT20qed_nnlo. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t43"><b>t43 <code>pdf_nnpdf</code></b>: INI _3: NNPDF40_nnlo_as_01180_1000. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t44"><b>t44 <code>pdf_msht_nnpdf</code></b>: INI _4: MSHT20xNNPDF40_NNLO. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t45"><b>t45 <code>pdf_ct18</code></b>: INI _5: CT18NNLO. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t46"><b>t46 <code>pdf_hera</code></b>: INI _6: HERAPDF20_NNLO_REP. <span class="empty">Result: pending.</span></p>
+    <h4>F. p profile and LP</h4>
+    <p id="wk-t47"><b>t47 <code>p05</code></b>: p = 0.5 fixed (longer tail). <span class="empty">Result: pending.</span></p>
+    <p id="wk-t48"><b>t48 <code>p3</code></b>: p = 3 fixed. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t49"><b>t49 <code>p10</code></b>: p = 10 fixed (near Gaussian). <span class="empty">Result: pending.</span></p>
+    <p id="wk-t50"><b>t50 <code>LP_pfree</code></b>: LP, p free (0.25, 30), 13 free. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t51"><b>t51 <code>LP_flavourblind</code></b>: LP, flavour-blind ties as t32, 6 free. <span class="empty">Result: pending.</span></p>
+    <h4>G. MSHT20_REP replicas 1–10</h4>
+    <p id="wk-t52"><b>t52 <code>rep01</code></b>: MSHT20_REP replica 1 (harpy.setPDFreplica(1, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t53"><b>t53 <code>rep02</code></b>: MSHT20_REP replica 2 (harpy.setPDFreplica(2, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t54"><b>t54 <code>rep03</code></b>: MSHT20_REP replica 3 (harpy.setPDFreplica(3, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t55"><b>t55 <code>rep04</code></b>: MSHT20_REP replica 4 (harpy.setPDFreplica(4, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t56"><b>t56 <code>rep05</code></b>: MSHT20_REP replica 5 (harpy.setPDFreplica(5, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t57"><b>t57 <code>rep06</code></b>: MSHT20_REP replica 6 (harpy.setPDFreplica(6, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t58"><b>t58 <code>rep07</code></b>: MSHT20_REP replica 7 (harpy.setPDFreplica(7, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t59"><b>t59 <code>rep08</code></b>: MSHT20_REP replica 8 (harpy.setPDFreplica(8, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t60"><b>t60 <code>rep09</code></b>: MSHT20_REP replica 9 (harpy.setPDFreplica(9, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <p id="wk-t61"><b>t61 <code>rep10</code></b>: MSHT20_REP replica 10 (harpy.setPDFreplica(10, h=1)), main setup. <span class="empty">Result: pending.</span></p>
+    <h4>H. iMinuit check</h4>
+    <p id="wk-t62"><b>t62 <code>iminuit</code></b>: DFO-LS from the t22 minimum, then iMinuit MIGRAD + HESSE on the same residuals and limits (tol 0.1·N, strategy 1). Minimizer check; time limit 6 h. <span class="empty">Result: pending.</span></p>
+  </div>
+</details>
+
+<details class="run" id="run-smallb">
+  <summary><span class="badge planned">planned</span> Runs: small-b prescriptions (OPE b*, μ<sub>OPE</sub>, B<sub>NP</sub>) — Stage 1 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>AV, 2026-12-18, after the t17/t18 discussion: the high-energy data cannot distinguish large-b models but are very sensitive to small-b details. So test the small-b prescriptions before deciding on A13-norm and the ATLAS y-bins. Planned runs (AV's list):</p>
+    <h4 id="smallb-bstar">(a) OPE b* without the damping term</h4>
+    <p>AV: "no damping term in OPE b*", not necessary for a constant CS kernel. Current code (<code>uTMDPDF_model.f90</code>, ART25): <code>ee=exp(-0.04d0*bT**2)</code>, <code>bSTAR=bT*ee+(1-ee)*C0_const/muOPE(bT,x,y,1.d0)</code>. My reading of the change: b* → b, or with the interpolation removed. Details are AV's to set.</p>
+    <p><b>Check against 2501.17274, sec. 4.1 (2026-12-18).</b> The interpolation b<sub>int</sub> = b e<sup>−ab²</sup> + C<sub>0</sub>/μ<sub>OPE</sub>(1 − e<sup>−ab²</sup>), a = 0.04 GeV², eq. (4.8), was introduced for the <i>large-x resummation</i>, not for the CS kernel. The resummed coefficient (2.17) contains (1−x)<sup>−1−α<sub>f</sub></sup> with α<sub>f</sub> = 2D<sub>p.t.</sub>(b*; μ<sub>OPE</sub>), and the convolution diverges unless α<sub>f</sub> &lt; 1 for all b, eq. (4.4). With b* = b, L<sub>μ</sub> grows as ln b², and α<sub>f</sub> eventually exceeds 1. This D<sub>p.t.</sub> sits inside the OPE coefficient, so the model of the evolution CS kernel does not enter, and <b>a constant CS kernel does not lift the restriction</b>.
+      LO estimate (1-loop α<sub>s</sub>, my arithmetic): with μ<sub>OPE</sub> = C<sub>0</sub>/b + 5 GeV and b* = b, α<sub>f</sub> = 0.28 / 0.54 / 0.65 / 0.77 / 0.93 / 1.05 at b = 1 / 5 / 10 / 20 / 50 / 100; with the damping, α<sub>f</sub> ≤ 0.39 and → 0 for b ≳ 10. With +2 GeV the crossing (α<sub>f</sub> = 1) is at b ≈ 50. Higher orders increase α<sub>f</sub>, so the true crossing is earlier. The paper's fig. 2 is at N3LO.
+      Relevant here: with a flat CS kernel the evolution damps large b less. With the near-undamped small-x sea of t16/t18 (λ<sub>9</sub> ≈ 0.03) and the KPC k<sub>T</sub>-grid transform (uTMDPDF b<sub>max</sub> = 100), the large-b OPE region gets more weight, not less. Possible variants (AV to decide): b* = b with large-x resummation off (t7 showed the resummation barely changes the fit); or keep the interpolation with a different a.</p>
+    <p><b>Decision (AV, 2026-12-18): keep the large-x resummation on and vary a</b> (instead of removing the damping). LO estimate for μ<sub>OPE</sub> = C<sub>0</sub>/b + 5 GeV (my arithmetic):</p>
+    <table>
+      <tr><th>a [GeV²]</th><th>1/√a [GeV<sup>−1</sup>]</th><th>max α<sub>f</sub> (LO), at b</th><th>b*/b at b = 1 / 2 / 3</th></tr>
+      <tr><td class="num">0.005</td><td class="num">14.1</td><td class="num">0.57 at 10</td><td class="num">0.996 / 0.982 / 0.959</td></tr>
+      <tr><td class="num">0.01</td><td class="num">10.0</td><td class="num">0.51 at 7.2</td><td class="num">0.992 / 0.965 / 0.920</td></tr>
+      <tr><td class="num">0.02</td><td class="num">7.1</td><td class="num">0.46 at 5.1</td><td class="num">0.984 / 0.931 / 0.847</td></tr>
+      <tr><td class="num"><b>0.04 (ART25)</b></td><td class="num">5.0</td><td class="num">0.40 at 3.6</td><td class="num">0.968 / 0.867 / 0.719</td></tr>
+      <tr><td class="num">0.08</td><td class="num">3.5</td><td class="num">0.35 at 2.6</td><td class="num">0.937 / 0.754 / 0.522</td></tr>
+      <tr><td class="num">0.16</td><td class="num">2.5</td><td class="num">0.29 at 1.8</td><td class="num">0.879 / 0.575 / 0.290</td></tr>
+    </table>
+    <p>All values keep α<sub>f</sub> well below 1 at LO; higher orders raise it somewhat. Note: already at b = 1, a = 0.04 changes b* by 3%. That is in the region the precision Z data see, so a is also a small-b parameter. In the code a is the constant <code>0.04d0</code> in <code>bSTAR</code> (uTMDPDF_model.f90), and the OPE grid is built at initialization, so each value means one rebuild and one fit (not a fit parameter). Values to run: AV. Suggested (2026-12-18): 0.01, 0.02, 0.08 in the t18 configuration, started from the t18 point.</p>
+    <p>a = 0.01: stopped at initialization (large-x guard, power 0.947 &gt; 0.9 at b = 8).</p>
+    <h4>t20: a = 0.02 (sech kernel, KPC)</h4>
+    <p>DFO-LS, 120 calls, 1398 s, exit 0; scale check 13:20. The used scales were the t18-run line (x12 = 0.59, x3 = 0.11), not the t18 scale-check values.</p>
+    <table>
+      <tr><th></th><th>χ² t20</th><th>χ²/N</th><th>vs t18 (a = 0.04, large-kernel valley)</th><th>vs t17 (a = 0.04, small-kernel valley)</th></tr>
+      <tr><td>Main list (691)</td><td class="num">698.95</td><td class="num">1.011</td><td class="num">+29.0</td><td class="num"><b>+13.0</b></td></tr>
+      <tr><td>Candidates (165)</td><td class="num">468.0</td><td class="num">2.836</td><td class="num">−143.6</td><td class="num">+11.0</td></tr>
+    </table>
+    <p>Raw: <code>[1.5, 0.055094, 0.037876, 0.040192, 0.780874, 0.728417, 0.700061, 7.4817, 1.0, 44.8919, 1.0, 1.1658, 1.0769, 0.0001, 0.0, 0.04]</code>. D<sub>∞</sub> = 0.040 ± 0.004, κ = 1.66 GeV; λ<sub>9</sub> = 1.08, <b>λ<sub>10</sub> on its lower limit</b>. So the fit is in the <b>t17-type valley</b> (small kernel, damped sea), not t18's. Scale check spread 1.6, consistent.</p>
+    <p>Against t17 (same valley, only a differs): almost the whole +13 is fixed target (E288-400 +6.3, E772 +1.6, rest spread), with E537-dxF +5.3 among the candidates. The collider sets are practically unchanged. Shifts E288 42.1 / 45.0 / 45.4% (t17: 39.6 / 42.9 / 43.9%).</p>
+    <p><b>Reading:</b> a = 0.02 is worse than 0.04 by 13, and the cost sits in the low-Q fixed-target data. There b ≈ 2–5 GeV<sup>−1</sup> matters, and b*/b changes by 7–15% between a = 0.02 and 0.04; at b ≈ 1 the change is only 1.6%. The high-energy sets do not see a. Caveat: compared within the t17-type valley; the run did not stay in the t18 valley. Whether it started from t18 cannot be read from the output: initialValues were not recomputed in the version I checked, and the old scales were used.</p>
+    <h4>t21: a = 0.08 (sech kernel, KPC, start t18)</h4>
+    <p>DFO-LS, 76 calls, 883 s, exit 0; scale check 13:48. Build: <code>.so</code> of 13:33 with <code>exp(-0.08d0*bT**2)</code> (the model file was set back to 0.04 at 13:46, after the build). Started from the full t18 point with the t18 scale-check scales (initialValues fixed in the script, line 164).</p>
+    <table>
+      <tr><th></th><th>χ² t21</th><th>χ²/N</th><th>vs t18 (a = 0.04, same valley)</th></tr>
+      <tr><td>Main list (691)</td><td class="num">672.59</td><td class="num">0.973</td><td class="num"><b>+2.7</b> (collider +5.3, fixed target −2.6)</td></tr>
+      <tr><td>Candidates (165)</td><td class="num">488.4</td><td class="num">2.960</td><td class="num"><b>−123.3</b> (A13-norm −109.9: 66.4 → 44.4 /pt)</td></tr>
+    </table>
+    <p>Raw: <code>[1.5, 0.068215, 0.026287, 0.18079, 0.65803, 0.030486, 0.588332, 5.8481, 1.0, 45.3265, 1.0, 0.877193, 0.041663, 9.6505, 0.0, 0.04]</code>. Stayed in the <b>t18-type valley</b>: D<sub>∞</sub> = 0.181 ± 0.007 (t18 0.216), c<sub>0</sub> 0.0682, c<sub>1</sub> 0.0263, κ = 0.87 GeV (t18 0.77); sea λ<sub>9</sub> = 0.042, λ<sub>10</sub> = 9.65. Notable PDF change: u large-x coefficient λ<sub>2</sub> 0.309 → 0.030; the rest moved by ≤ 10% except λ<sub>10</sub> (6.86 → 9.65).</p>
+    <p>Scale check: no parameter on a limit; spread 1.4, consistent; caps at x9 (λ<sub>6</sub>, σ 2.3) and x13 (λ<sub>10</sub>, σ 0.93), as in t18. Largest ratio x12 (λ<sub>9</sub>) 1.29.</p>
+    <p>Per set vs t18 (|Δχ²| &gt; 0.8): A8-46Q66 +3.9, CDF2 +2.3, STAR510 +1.1, A8_full_dy +0.9, CMS13-16y24 +0.9; CMS13-00y04 −2.2, E288-400 −2.2, LHCb13_dy −1.8, E772 −1.0. Candidates: A13-norm −109.9, A8-08y12 −4.6, A7-10y20 −3.6, A8-16y20 −3.3, A7-20y24 −2.7, A7-00y10 −1.8; A8-00y04 +3.1, A8-20y24 +1.5. Shifts E288 32.7 / 38.0 / 40.5% (t18: 33.7 / 38.5 / 40.6%).</p>
+    <p><b>Reading:</b> for the main list a = 0.08 and 0.04 are equivalent (+2.7, below anything meaningful for 691 points). The precision Z normalization (A13-norm, not in the fit) prefers a = 0.08 strongly, so the small-b part of b* (b ≲ 1, where b*/b changes by 4% between 0.04 and 0.08) is what A13-norm is sensitive to. This is consistent with the t17/t18 observation that A13-norm reacts to compensating changes at b ≤ 1. Caveat: a fitted on A13-norm would partly calibrate the prescription rather than measure the TMD.</p>
+    <p>a-scan so far (sech, KPC): 0.01 fails the guard; 0.02 (t20, t17 valley) 698.95; 0.04 (t18) 669.91; 0.08 (t21) 672.59. The a = 0.02 point is not in the same valley, so the main-list trend between 0.02 and 0.04 is not clean.</p>
+    <p><b>Decision (AV, 2026-12-18):</b> stay with a = 0.04. "In principle, all these a-games, could be absorbed into the fNP, because they happen at relatively large b." Plan (a) is closed.</p>
+    <h4 id="smallb-muope">(b) Variations of μ<sub>OPE</sub></h4>
+    <p>Current: <code>muOPE=C0_const*c4/bT+5d0</code> (uTMDPDF; a commented variant uses +2 GeV). TMDR uses <code>muOPE=C0_const/bSTAR(bT)*c1</code> with b* = b/√(1+b²/B<sub>NP</sub>²). Values of the variation: to be set by AV.</p>
+    <h4 id="smallb-bnp">(c) B<sub>NP</sub> in different places</h4>
+    <p>Currently one parameter, x0 = B<sub>NP</sub> = 1.5 (fixed), enters three places in TMDR: b* in D<sub>pert</sub>(b*), μ<sub>OPE</sub> of TMDR (through b*), and the log ln(b²/(b²+B<sub>NP</sub>²)) of D<sub>NP</sub> (Λ = B<sub>NP</sub>, AV's choice for model C). The run varies where and how B<sub>NP</sub> enters (details: AV).</p>
+    <p>Model files for each variant go to <code>Models/&lt;name&gt;/</code>.</p>
+    <p class="empty">Setups and results: to be filled.</p>
+  </div>
+</details>
+
+<details class="run" id="run-lp">
+  <summary><span class="badge done">done</span> Run: LP instead of KPC — Stage 1, DFO-LS t19 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>AV, 2026-12-18: run the same DY fit with the LP formula after the sech run (t18), in the context of the normalization discussion (the mismatch was also present in earlier LP fits).</p>
+    <h4>INI check (2026-12-18)</h4>
+    <p><code>INI/ART25_main.atmde</code> (LP) vs <code>INI/ART25_DY_KPC.atmde</code>. Identical physics settings: MSHT20_REP (PDF and α<sub>s</sub>), TMDR N4LO with NP length 4 (so x3 = D<sub>∞</sub> is passed), uTMDPDF N3LO with large-x resummation N3LO and NP length 12, TMDX-DY N4LO, π² resummation off, exact x<sub>1,2</sub> and ζ (q<sub>T</sub>/Q) on. Differences:</p>
+    <ul>
+      <li>TMDX-DY "Utilize KPC formula": F (LP) vs T; TMDF-KPC module off; uTMDPDF k<sub>T</sub>-grid off (needed only by KPC). These are the intended changes.</li>
+      <li>LP file also initializes uTMDFF (MAPFF10NNLOPIp/KAp, non-extended; the LHAPDF sets exist) and TMDX-SIDIS (LP). Not needed for DY only; it costs initialization time, not per-call time. As a side effect, <code>setNPparameters_uTMDFF</code> (script line 50) no longer gives the ERROR line.</li>
+      <li>Cosmetic: leading space in the LHAPDF path line (as in all artemide-written string lines).</li>
+    </ul>
+    <p>Script: switch at <code>DY_only_fit.py</code> lines 27–28 (<code>RUN_CONFIGURATION</code>). It uses the artemide build in place at the time, currently the sech-switch CS kernel.</p>
+    <h4>Result (t19, LP, sech kernel)</h4>
+    <p>DFO-LS, 152 calls, 344 s, exit 0; scale check 2026-12-18 12:29. Start and scales as t18. The LP evaluation is about 5× faster (main table 2.2 s vs 10.7 s).</p>
+    <table>
+      <tr><th></th><th>N</th><th>χ² t19 (LP)</th><th>χ²/N</th><th>vs t18 (KPC, same kernel type)</th><th>vs t17 (KPC, same sea type)</th></tr>
+      <tr><td>Main list</td><td class="num">691</td><td class="num">657.48</td><td class="num">0.951</td><td class="num">−12.4</td><td class="num">−28.4</td></tr>
+      <tr><td>Candidates</td><td class="num">165</td><td class="num">435.0</td><td class="num">2.636</td><td class="num">−176.6</td><td class="num">−22.0</td></tr>
+    </table>
+    <p>Raw: <code>[1.5, 0.052166, 0.019244, 0.252285, 0.74305, 0.347977, 0.403924, 6.8657, 1.0, 38.3189, 1.0, 1.2117, 1.0031, 0.0001, 0.0, 0.04]</code>.
+      D<sub>∞</sub> = 0.252 ± 0.017, c<sub>0</sub> = 0.0522, c<sub>1</sub> = 0.0192, κ = 0.64 GeV; kernel within 0.03 of t18 for b ≤ 6. Sea λ<sub>9</sub> = 1.00, <b>λ<sub>10</sub> on its lower limit</b> (t6/t17-type sea). λ<sub>2</sub> 0.35, λ<sub>3</sub> 0.40, λ<sub>4</sub> 6.9, λ<sub>6</sub> 38.3, λ<sub>8</sub> 1.21. Scale check spread 2.85, consistent; x3 scale should be about 0.30.</p>
+    <p>Per set vs t18: A8_full_dy −33.0, E288-400 −16.1, E288-300 −3.2; worse CDF2 +19.5, LHCb8 +3.7, CMS13-16y24 +3.4, D02 +3.0, CDF1 +2.7. Candidates vs t18: A13-norm −126.1, A8-04y08 −22.3, A8-00y04 −18.4, A7-00y10 −12.4.</p>
+    <p><b>Normalization shifts, LP minus KPC (t18):</b> collider sets +2.5 to +5 points (CMS13 y-bins +2.5–3.8, CMS13_dQ_106to170 +2.4, A8_full_dy +2.6, A8-46Q66 +5.2, LHCb +1.3–1.7, PHE200 +13.4). Fixed target E288 +4.2 / +5.0 / +4.6, E605 +1.4, E537-dQ +9.8, E772 +0.5. In LP several collider shifts are 2–3.6σ of their normErr (LHCb13 5.6% / 2%, LHCb5 7.1% / 2%, A8_full_dy 3.9% / 1.8%, CMS13_dQ_106to170 2.35% / 1.2%).</p>
+    <h4>Reading</h4>
+    <ul>
+      <li><b>KPC raises the theory by about 3% at LHC and about 5% (E288) to 10% (E537) at fixed target, compared with LP.</b> It reduces the fixed-target deficit only marginally (about 1.75 → 1.65 in data/theory). The 40% problem is the same in LP and KPC, as AV noted for earlier LP fits.</li>
+      <li>LP is better on χ² (−12 main), mostly through A8_full_dy and E288-400, and worse for CDF2. It ends in the t17-type sea (λ<sub>10</sub> on the limit) with the large kernel.</li>
+      <li>The candidate improvement (−177 vs t18) is mostly the sea configuration: against t17 (same sea type, KPC) LP gains only −22 on the candidates. It is not an LP-vs-KPC effect as such; see the small-b discussion in the log.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="run" id="run-qdep">
+  <summary><span class="badge done">done</span> Check: Q- and x<sub>F</sub>-dependence of the fixed-target normalization deficit (1 evaluation, no fit) <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Question</h4>
+    <p>Does the deficit fall with Q at fixed √s (Λ²/Q²-type power correction), or rise with τ = Q²/s (large-x enhanced)? Suggested by AV and by me.</p>
+    <h4>Setup</h4>
+    <p>t17 point (sech build, as running for t18). Fit cuts. For each (set, Q bin, y/x<sub>F</sub> bin): n = data/theory, the best factor with the theory shape fixed, using uncorrelated errors only. Here n ≈ 1.7 corresponds to a profiled shift of about 40%. Script and output: <code>/tmp/claude-1000/s/008679141455/scratchpad/qdep/qdep_norm.py</code>, <code>…/qdep_norm.out</code> (scratchpad, not durable).</p>
+    <h4>Result: n = data/theory per Q bin (± from the uncorrelated errors)</h4>
+    <table>
+      <tr><th>set (√s)</th><th>Q bins → n</th></tr>
+      <tr><td>E288-200 (19.4), Cu</td><td>4.5: 1.69 ± .04 · 5.5: 1.62 ± .04 · 6.5: 1.67 ± .05 · 7.5: 1.56 ± .09 · 8.5: 1.35 ± .13</td></tr>
+      <tr><td>E288-300 (23.8), Cu</td><td>4.5: 1.77 ± .04 · 5.5: 1.72 ± .04 · 6.5: 1.71 ± .04 · 7.5: 1.78 ± .06 · 8.5: 1.77 ± .10 · 11.5: 1.20 ± .32</td></tr>
+      <tr><td>E288-400 (27.4), Cu</td><td>5.5: 1.73 ± .02 · 6.5: 1.75 ± .01 · 7.5: 1.78 ± .02 · 8.5: 1.86 ± .03 · 11.5: 2.21 ± .10 · 12.5: 2.25 ± .16 · 13.5: 2.15 ± .25</td></tr>
+      <tr><td>E605 (38.8), Cu</td><td>7.5: 1.81 ± .12 · 8.5: 1.63 ± .09 · 12.5: 1.81 ± .09 · 15.75: 1.84 ± .11</td></tr>
+      <tr><td>E772 (38.8), D</td><td>11.5: 1.43 ± .10 · 12.5: 1.32 ± .15 · 13.5: 0.75 ± .17 · 14.5: 1.88 ± .55</td></tr>
+      <tr><td>E537-dQ (15.3), p̄ W</td><td>4.25: 1.81 ± .16 · 4.75: 1.54 ± .20 · 5.25: 2.01 ± .31 · 5.75: 1.40 ± .37 · higher Q: errors &gt; 0.4</td></tr>
+      <tr><td>E537-dxF (15.3), p̄ W, Q 4–9</td><td>x<sub>F</sub> −0.05 … 0.55: 1.80, 1.46, 1.31, 1.53, 1.49, 1.50, 1.24 (± 0.17–0.35); higher x<sub>F</sub>: errors &gt; 0.7</td></tr>
+      <tr><td>PHE200 (200), pp, Q 4.8–8.2</td><td>0.94 ± .13</td></tr>
+    </table>
+    <h4>Reading</h4>
+    <ul>
+      <li><b>No 1/Q² fall-off.</b> At fixed √s the deficit is flat (E288-300, E605) or rises (E288-400) from Q ≈ 4.5 to 16 GeV. A Λ²/Q² term giving n = 1.7 at Q = 4.5 would give n ≈ 1.06 at Q = 15; E605 (1.84 ± 0.11 at 13.5–18) and E288-400 (2.2 ± 0.1 at 11–14) exclude that.</li>
+      <li><b>No clear τ or x dependence either.</b> At τ ≈ 0.05 and τ ≈ 0.1 all E288 energies and E605 agree (1.63–1.86). At the highest τ they disagree (E288-200 falls to 1.35, E288-400 rises to 2.2). E537 is flat in x<sub>F</sub> (x<sub>p̄</sub> 0.4–0.8).</li>
+      <li>Effectively a <b>constant factor ≈ 1.7 for all heavy-target sets</b> (Cu, W), about 1.35 for E772 (deuterium), and about 0.94 for PHENIX (pp collider) at the same Q.</li>
+      <li>Caveat: the theory shape comes from a fit in which each set had one free normalization. A Q-dependent deficit could partly have been absorbed into the widths and the kernel, which would flatten it. With D<sub>∞</sub> ≈ 0.06 in t17, the kernel has little room for that.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="run" id="run-csSech">
+  <summary><span class="badge done">done</span> Run: CS kernel sech switch (exponential approach to constant) — Stage 1, DFO-LS t17, t18 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>Second constant-at-large-b CS kernel (AV's "sinh" = the sech switch, 2026-12-18). Same small-b form as <a href="#run-csC">model C</a>, but D<sub>∞</sub> is approached exponentially (as in 2611.09297) instead of as 1/b². Large-x resummation on, MSHT20.</p>
+    \[
+    \mathcal{D}_{\rm NP}(b)=D_\infty\big[1-{\rm sech}(\kappa b)\big]+c_1\,b^2\ln\frac{b^2}{b^2+B_{\rm NP}^2}\,{\rm sech}(\kappa b),\qquad \kappa=\sqrt{2c_0/D_\infty}.
+    \]
+    <ul>
+      <li>Small b: c<sub>0</sub>b² + c<sub>1</sub>b² ln(…) + O(b⁴), identical to model C, so the parameters mean the same. Large b: D<sub>∞</sub>(1 − 2e<sup>−κb</sup>), and the log term is damped exponentially.</li>
+      <li>Slots as model C: x0 = B<sub>NP</sub> (fixed 1.5), x1 = c<sub>0</sub>, x2 = c<sub>1</sub>, x3 = D<sub>∞</sub>. Constraints c<sub>0</sub> &gt; 0, D<sub>∞</sub> &gt; 0.</li>
+      <li>At the t16 parameters (κ = 0.76 GeV) the kernel is at 50 / 75 / 88 / 97% of D<sub>∞</sub> at b = 2 / 3 / 4 / 6 (model C: 45 / 66 / 78 / 89%); within 0.002 of model C below b = 1.</li>
+    </ul>
+    <h4>Setup</h4>
+    <p>Code (AV, 2026-12-18): <code>artemide/src/Model/TMDR_model.f90</code>, <code>sech=1._dp/cosh(sqrt(2*NPparam(2)/NPparam(4))*b)</code>, <code>DNP=NPparam(4)*(1-sech)+bSS*NPparam(3)*Log(bSS/(NPparam(1)**2+bSS))*sech</code> with <code>bSS=b*b</code>; uncommitted in artemide (base 26af912; model C kept as a comment). Checked: it matches the formula. Copy in <code>Models/ART25-csSech/</code>; uTMDPDF unchanged from ART25.</p>
+    <p>Script (<code>DY_only_fit.py</code>, updated by AV 2026-12-18): start <code>inARRAY_TMDR=[1.500, 0.066, 0.025, 0.23]</code> (t16 values), symmetric λ start, D<sub>∞</sub> free, limits as t16. Scales: c<sub>0</sub> 0.02, c<sub>1</sub> 0.01, D<sub>∞</sub> 0.18, λ<sub>9</sub> 0.07, others as t16 (as the t16 scale check suggested; c<sub>0</sub>/c<sub>1</sub> swap corrected by AV before the run).</p>
+    <p>Run started by AV 2026-12-18 (DFO-LS t17).</p>
+    <h4>Result (t17)</h4>
+    <p>DFO-LS, 94 calls, 1107 s, exit 0 (rho reached rhoend); scale check 2026-12-18 11:21. Start: t16 kernel values, symmetric λ start. 11 free parameters, same as t16.</p>
+    <table>
+      <tr><th></th><th>N</th><th>χ² t17</th><th>χ²/N</th><th>vs t16 (model C)</th><th>vs t6 (ART25)</th></tr>
+      <tr><td>Main list</td><td class="num">691</td><td class="num">685.88</td><td class="num">0.993</td><td class="num">+20.0</td><td class="num">−37.9</td></tr>
+      <tr><td>Candidates</td><td class="num">165</td><td class="num">457.1</td><td class="num">2.770</td><td class="num"><b>−170.6</b></td><td class="num">−54.5</td></tr>
+    </table>
+    <p>Per set vs t16 (main): A8_full_dy −30.8; worse A8-46Q66 +20.2, CDF2 +14.8, STAR510 +3.4, LHCb13_dy +3.3, CMS13-08y12 +2.6, D02 +2.3. Candidates vs t16: A13-norm −107.5, A8-04y08 −21.8, A7-00y10 −20.3, A8-08y12 −12.8, A7-10y20 −11.5, A8-00y04 −8.6; E537-dxF +6.0.
+      Shifts: E288 39.6 / 42.9 / 43.9%, E605 43.2%, E772 27.1%, E537-dQ 39.3% (2–8 points above t16).</p>
+    <table>
+      <tr><th>param</th><th>t16 (model C)</th><th>t17 (sech)</th><th>σ at min (t17)</th></tr>
+      <tr><td>c<sub>0</sub></td><td class="num">0.0662</td><td class="num">0.0643</td><td class="num">0.0012</td></tr>
+      <tr><td>c<sub>1</sub></td><td class="num">0.0248</td><td class="num">0.0373</td><td class="num">0.0006</td></tr>
+      <tr><td><b>D<sub>∞</sub></b></td><td class="num">0.2295</td><td class="num"><b>0.0568</b> (limit 0.05)</td><td class="num">0.0054</td></tr>
+      <tr><td>λ<sub>1</sub> / λ<sub>2</sub></td><td class="num">0.662 / 0.344</td><td class="num">0.756 / 0.590</td><td class="num">0.014 / 0.041</td></tr>
+      <tr><td>λ<sub>3</sub> / λ<sub>4</sub></td><td class="num">0.613 / 5.53</td><td class="num">0.641 / 7.49</td><td class="num">0.015 / 0.41</td></tr>
+      <tr><td>λ<sub>6</sub> / λ<sub>8</sub></td><td class="num">44.9 / 0.821</td><td class="num">44.2 / 1.129</td><td class="num">2.2 (cap) / 0.063</td></tr>
+      <tr><td><b>λ<sub>9</sub> / λ<sub>10</sub></b></td><td class="num">0.034 / 6.70</td><td class="num"><b>1.026 / 0.0001 (limit)</b></td><td class="num">0.030 / 1.67 (cap)</td></tr>
+    </table>
+    <p>Raw: <code>[1.5, 0.064298, 0.037347, 0.05678, 0.756193, 0.590059, 0.641298, 7.4856, 1.0, 44.2307, 1.0, 1.1294, 1.0264, 0.0001, 0.0, 0.04]</code></p>
+    <p>Kernel (NP part) at b = 0.5 / 1 / 1.5 / 2 / 3 / 4 GeV<sup>−1</sup>: t17 −0.004 / 0.014 / 0.033 / 0.045 / 0.054 / 0.056; t16 0.002 / 0.029 / 0.067 / 0.102 / 0.152 / 0.179. κ = 1.50 GeV (t16 values gave 0.76): 90% of D<sub>∞</sub> at b ≈ 2.2. Minimum −0.005 at b ≈ 0.36 (t16: −0.001).</p>
+    <p><b>Scale check:</b> spread 14, "consistent". <b>λ<sub>10</sub> (x13) on its lower limit; D<sub>∞</sub> 1.3σ above its lower limit 0.05</b> (set as a guard for model C; the sech form only needs D<sub>∞</sub> &gt; 0). x12 (λ<sub>9</sub>) ratio 8.44: my 0.07 suggestion was for t16's sea, which this fit left; next scale about 0.59. x3 (D<sub>∞</sub>) about 0.11.</p>
+    <h4>Reading</h4>
+    <ul>
+      <li><b>A different configuration, not a refined t16.</b> The NP kernel nearly vanishes (D<sub>∞</sub> = 0.057, flat by b ≈ 2), and the sea returns to the t6-like form (λ<sub>9</sub> ≈ 1, λ<sub>10</sub> on the limit). t16 had a large, slowly saturating kernel with an almost undamped small-x sea. So the kernel and the small-x sea width trade against each other (both damp large b at LHC energies), and the two forms land on opposite sides.</li>
+      <li>With a fast exponential approach the fit cannot reproduce t16's rise up to b ≈ 4, so it makes the kernel small instead. Main list +20 vs t16; still −38 vs t6.</li>
+      <li><b>Candidates much better (−171 vs t16, −55 vs t6):</b> A13-norm and the ATLAS A7/A8 y-bins prefer the t17 configuration. The fitted list (A8-46Q66, CDF2) prefers t16.</li>
+      <li>Open: does the sech form also have a t16-like minimum (start from the full t16 point)? Does D<sub>∞</sub> want to go below 0.05 (lower the limit)? Not run.</li>
+    </ul>
+    <h4>t18: rerun with a lower D<sub>∞</sub> limit</h4>
+    <p>Started by AV 2026-12-18 (~15 min). Same start as t17 (t16 kernel values, symmetric λ). Changes: D<sub>∞</sub> limit (0.005, 3) (was 0.05); scales from the t17 scale check (D<sub>∞</sub> 0.11, λ<sub>9</sub> 0.59; c<sub>0</sub> 0.02, c<sub>1</sub> 0.01). Tests open question 2 (does D<sub>∞</sub> go below 0.05?), not question 1.</p>
+    <p>DFO-LS, 263 calls, 3085 s, exit 0; scale check 2026-12-18 12:20.</p>
+    <table>
+      <tr><th></th><th>N</th><th>χ² t18</th><th>χ²/N</th><th>vs t16 (model C)</th><th>vs t17 (sech)</th></tr>
+      <tr><td>Main list</td><td class="num">691</td><td class="num">669.91</td><td class="num">0.969</td><td class="num">+4.1</td><td class="num"><b>−16.0</b></td></tr>
+      <tr><td>Candidates</td><td class="num">165</td><td class="num">611.7</td><td class="num">3.707</td><td class="num">−15.9</td><td class="num">+154.6</td></tr>
+    </table>
+    <p>Raw: <code>[1.5, 0.06311, 0.023511, 0.215817, 0.655425, 0.309129, 0.601681, 5.596, 1.0, 44.6743, 1.0, 0.795884, 0.035469, 6.855, 0.0, 0.04]</code>.
+      D<sub>∞</sub> = 0.216 ± 0.008, c<sub>0</sub> = 0.0631 ± 0.0010, c<sub>1</sub> = 0.0235 ± 0.0005, κ = 0.76 GeV; λ<sub>9</sub> = 0.035, λ<sub>10</sub> = 6.86; quark λ's within 1–2σ of t16. <b>No parameter on a limit.</b> Scale check spread 12.6; x12 (λ<sub>9</sub>) ratio 0.115 (back to about 0.07, as at t16).</p>
+    <p>Kernel (NP part) at b = 1 / 2 / 3 / 4 / 6: t18 0.029 / 0.109 / 0.163 / 0.191 / 0.210; t16 (model C) 0.029 / 0.102 / 0.152 / 0.179 / 0.205. Within 0.012 everywhere.</p>
+    <p>Per set vs t16: only A8_full_dy +2.7, A13-norm −12.2 (candidate). Fixed-target shifts as t16 (E288 33.7 / 38.5 / 40.6%, E605 41.9%, E772 24.6%, E537-dQ 31.4%).</p>
+    <h4>Reading (t17 + t18)</h4>
+    <ul>
+      <li><b>t18 is the t16 configuration in the sech form</b>: same kernel to 0.01, same t16-type sea, χ² +4. The data do not distinguish the 1/b² approach (model C) from the exponential approach (sech) once D<sub>∞</sub> ≈ 0.22.</li>
+      <li><b>D<sub>∞</sub> does not go to zero</b>: with the limit at 0.005 the fit found D<sub>∞</sub> = 0.216 ± 0.008. t17's small D<sub>∞</sub> was a secondary minimum, +16 worse on the main list.</li>
+      <li>Both runs had the same start; only the scales differed (t17: λ<sub>9</sub> scale 0.07 with λ<sub>9</sub> starting at 1.1). DFO-LS ended in different minima, so with this model the minimizer depends on the path.</li>
+      <li><b>Tension with the candidates:</b> the secondary minimum (t17: small kernel, t6-like sea) is better by 155 on the candidates (A13-norm −95, ATLAS A7/A8 y-bins). The main list prefers t18 by 16 (A8-46Q66, CDF2 vs A8_full_dy). If A13-norm and the y-bins enter the fit, the t17-type configuration may win.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="run" id="run-csC">
+  <summary><span class="badge done">done</span> Run: CS kernel model C (constant at large b) — Stage 1, DFO-LS t16 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>First test of a CS kernel that is constant at large b (AV, 2026-12-18), with large-x resummation on and MSHT20. Model C is tried first, then a sinh-type form (AV's words; candidate forms are in the log of 2026-12-18).</p>
+    <h4>Model C (AV)</h4>
+    \[
+    \mathcal{D}_{\rm NP}(b)=\frac{b^2\big[c_0+c_1\ln\frac{b^2}{b^2+B_{\rm NP}^2}\big]}{1+c_0\,b^2/D_\infty},\qquad
+    \mathcal{D}_{\rm NP}\xrightarrow{b\to\infty}D_\infty .
+    \]
+    <ul>
+      <li>Λ = B<sub>NP</sub> (AV), so the log is exactly 2·ln(b*/B<sub>NP</sub>) of ART25. The b<sub>SS</sub> truncation is dropped. b* stays in D<sub>pert</sub>.</li>
+      <li>Slots: x0 = B<sub>NP</sub> (fixed 1.5), x1 = c<sub>0</sub>, x2 = c<sub>1</sub>, x3 = D<sub>∞</sub> (previously unused).</li>
+      <li>Constraints: c<sub>0</sub> &gt; 0 and D<sub>∞</sub> &gt; 0 (otherwise the denominator has a pole); D<sub>∞</sub> ≲ 3.5 (evolution guard, see <a href="#run-preliminary">Run: preliminary</a>).</li>
+      <li>Starting values matched to the t6 kernel (my suggestion; b &lt; 4 match, within 0.005): c<sub>0</sub> ≈ 0.05, c<sub>1</sub> ≈ 0.012, D<sub>∞</sub> ≈ 0.75. With a b &lt; 3 match: 0.057 / 0.017 / 0.62.</li>
+      <li>Approach to D<sub>∞</sub> is a power law (1/b²), slower than the exponential approach of 2611.09297.</li>
+    </ul>
+    <h4>Setup / Results</h4>
+    <p>Code (AV, 2026-12-18): <code>artemide/src/Model/TMDR_model.f90</code>, <code>DNP=bSS*(NPparam(2)+NPparam(3)*Log(bSS/(NPparam(1)**2+bSS)))/(1+bSS*NPparam(2)/NPparam(4))</code> with <code>bSS=b*b</code>; uncommitted in artemide (base 26af912). Checked: it matches the formula above. Copy in <code>Models/ART25-csC/</code>; uTMDPDF unchanged from ART25.</p>
+    <p>Script (<code>DY_only_fit.py</code>, as of 2026-12-18 ~10:00): start <code>inARRAY_TMDR=[1.500, 0.049, 0.01, 0.77]</code>; limits c<sub>0</sub> (0.005, 0.3), c<sub>1</sub> (−0.05, 0.2), D<sub>∞</sub> (0.05, 3); scales c<sub>0</sub> 0.02, D<sub>∞</sub> 0.1; λ tie removed; symmetric λ start.</p>
+    <h4>Result (t16, model C, D<sub>∞</sub> free)</h4>
+    <p>DFO-LS, 211 calls, 2465 s, exit 0 (rho reached rhoend); scale check 2026-12-18 10:45. Symmetric λ start, 11 free parameters (t6: 10).</p>
+    <table>
+      <tr><th></th><th>N</th><th>χ² t16</th><th>χ²/N</th><th>χ² t6</th><th>Δ</th></tr>
+      <tr><td>Main list</td><td class="num">691</td><td class="num">665.97</td><td class="num">0.964</td><td class="num">723.79</td><td class="num"><b>−57.8</b> (+1 parameter)</td></tr>
+      <tr><td>Candidates</td><td class="num">165</td><td class="num">627.6</td><td class="num">3.803</td><td class="num">511.6</td><td class="num">+116.0</td></tr>
+    </table>
+    <p>Per set (main, vs t6): A8-46Q66 −11.9, E288-400 −10.0, CMS13-00y04 −9.4, LHCb13_dy −7.0, CDF2 −6.1, E288-200 −5.8, CMS13-08y12 −4.6, E605 −3.6, E288-300 −3.4, CMS13-04y08 −3.1; worse: A8_full_dy +12.4, CMS13_dQ_106to170 +3.2. Candidates: A13-norm +57.1 (344 vs 287), A7-00y10 +17.1, A7-10y20 +12.2, A8-04y08 +11.8, A8-00y04 +11.1, A8-12y16 +8.4; E537-dxF −5.6.
+      Shifts: E288 34.5 / 39.1 / 41.0%, E605 42.1%, E772 25.0%, E537-dQ 31.7% (all 3–4 points above t6), PHE200 −5.8%, STAR510 11.8%.</p>
+
+    <h4>Parameters</h4>
+    <table>
+      <tr><th>param</th><th>t6 (ART25 kernel)</th><th>t16 (model C)</th><th>σ at min (t16)</th></tr>
+      <tr><td>c<sub>0</sub></td><td class="num">0.0713</td><td class="num">0.0662</td><td class="num">0.0010</td></tr>
+      <tr><td>c<sub>1</sub></td><td class="num">0.0517</td><td class="num">0.0248</td><td class="num">0.0005</td></tr>
+      <tr><td><b>D<sub>∞</sub></b></td><td class="num">(≈2.1, at b ≳ 20)</td><td class="num"><b>0.2295</b></td><td class="num">0.0089</td></tr>
+      <tr><td>λ<sub>1</sub></td><td class="num">0.504</td><td class="num">0.662</td><td class="num">0.015</td></tr>
+      <tr><td>λ<sub>2</sub></td><td class="num">0.0001 (limit)</td><td class="num">0.344</td><td class="num">0.044</td></tr>
+      <tr><td>λ<sub>3</sub></td><td class="num">0.586</td><td class="num">0.613</td><td class="num">0.015</td></tr>
+      <tr><td>λ<sub>4</sub></td><td class="num">7.04</td><td class="num">5.53</td><td class="num">0.43</td></tr>
+      <tr><td>λ<sub>6</sub></td><td class="num">40.4</td><td class="num">44.9</td><td class="num">2.3 (cap)</td></tr>
+      <tr><td>λ<sub>8</sub></td><td class="num">0.755</td><td class="num">0.821</td><td class="num">0.064</td></tr>
+      <tr><td><b>λ<sub>9</sub></b> (sea, (1−x))</td><td class="num">0.723</td><td class="num"><b>0.0336</b></td><td class="num">0.0035</td></tr>
+      <tr><td><b>λ<sub>10</sub></b> (sea, x)</td><td class="num">0.0001 (limit)</td><td class="num"><b>6.70</b></td><td class="num">0.73 (cap)</td></tr>
+    </table>
+    <p>Raw: <code>[1.5, 0.066185, 0.024778, 0.229547, 0.661712, 0.343736, 0.613405, 5.5319, 1.0, 44.8818, 1.0, 0.820943, 0.033629, 6.7043, 0.0, 0.04]</code></p>
+    <p><b>Scale check:</b> spread 16.4. The script still reports "consistent": x12 (λ<sub>9</sub>) has ratio 0.108, just inside the 10× band around the median. For the next fit, use a λ<sub>9</sub> scale of about 0.07 (not 0.65) and a c<sub>1</sub> scale of about 0.0094. Caps on x9 and x13 only. <b>No parameter is on a limit</b>, the first fit since t5 with none.</p>
+    <p>Kernel (NP part only) at b = 1 / 2 / 3 / 4 / 6 / 10 GeV<sup>−1</sup>: t16 0.029 / 0.102 / 0.152 / 0.179 / 0.205 / 0.220; t6 0.034 / 0.143 / 0.264 / 0.382 / 0.609 / 1.05. Saturation scale √(D<sub>∞</sub>/c<sub>0</sub>) = 1.86 GeV<sup>−1</sup>.</p>
+
+    <h4>Reading</h4>
+    <ul>
+      <li><b>The data prefer a saturating kernel:</b> −58 for one extra parameter. D<sub>∞</sub> = 0.230 ± 0.009 is well determined, and the saturation scale (1.9 GeV<sup>−1</sup>) agrees with the ChPT expectation (flat from b ≈ 2–2.5, 2611.09297). The improvement is spread over many sets (A8-46Q66, E288, CMS13 central, LHCb13, CDF2). Only A8_full_dy is worse.</li>
+      <li>The log term survives (c<sub>1</sub> = 0.025, small σ), at half its ART25 value, as expected from the start-value matching.</li>
+      <li>The model-C approach is a power law: at b = 3 the kernel is at 66% of D<sub>∞</sub>, at 4 at 78%, at 6 at 89%. The planned sinh/sech-type form would saturate faster.</li>
+      <li><b>The sea changed strongly:</b> λ<sub>9</sub> = 0.034, so the sea width is almost zero at small x, while λ<sub>10</sub> = 6.7 makes it wide at x → 1. With a flat kernel the large-b damping must come from f<sub>NP</sub>, and for the small-x sea it now hardly does: at x = 0.01, w<sub>sea</sub> ≈ 0.1, a damping length of about 10 GeV<sup>−1</sup>. Worth checking that the b-integrals stay stable for small-x sea (LHC sets). Not checked.</li>
+      <li>The u/d asymmetry is still there (λ<sub>2</sub> = 0.34 vs λ<sub>4</sub> = 5.5), now with no parameter on a limit. The fixed-target normalization is not improved (+3–4 points).</li>
+      <li>Candidates are worse (+116): A13-norm and the ATLAS A7/A8 y-bins, i.e. the precise fiducial Z data. Not fitted, but a warning sign for these sets.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="run" id="run-tied">
+  <summary><span class="badge done">done</span> Run: tied large-x widths (λ<sub>2</sub> = λ<sub>4</sub>, λ<sub>6</sub> = λ<sub>8</sub>) — Stage 1, DFO-LS t15 <span class="date">2026-12-18</span></summary>
+  <div class="body">
+    <h4>Goal</h4>
+    <p>The t6 ↔ t8 barrier is low (<a href="#path-t6-t8">+13.6</a>), so physically it is a valley, and the large-x flavour structure depends on the PDF (<a href="#run-pdfs">t10–t14</a>). AV's test: remove the separate x → 1 widths of u and d (λ<sub>2</sub> = λ<sub>4</sub>) and of ū and d̄ (λ<sub>6</sub> = λ<sub>8</sub>) inside ART25, before the CS-kernel change. This measures the cost of dropping the large-x flavour dependence on its own.</p>
+
+    <h4>Setup</h4>
+    <table class="kv">
+      <tr><th>Script</th><td><code>DY_only_fit.py</code> (DFO-LS), run by AV. Tie in <code>to_full</code>: <code>x[7]=x[5]</code>, <code>x[11]=x[9]</code>; x7, x11 removed from <code>paramToMin</code> (checked: residuals, call log, best point and scale check all go through <code>to_full</code>)</td></tr>
+      <tr><th>INI</th><td><code>INI/ART25_DY_KPC.atmde</code> (MSHT20_REP, large-x on) = t6 / t8</td></tr>
+      <tr><th>Data / cuts</th><td>main list, 33 files, 691 pts</td></tr>
+      <tr><th>Free parameters</th><td>8: c<sub>0</sub>, c<sub>1</sub>, λ<sub>1</sub>, λ<sub>2</sub> (= λ<sub>4</sub>), λ<sub>3</sub>, λ<sub>6</sub> (= λ<sub>8</sub>), λ<sub>9</sub>, λ<sub>10</sub>; same limits</td></tr>
+      <tr><th>Scales</th><td>as t6, except x9 (λ<sub>6</sub> = λ<sub>8</sub>): 10 → 1.2 (old λ<sub>8</sub> scale; λ<sub>6</sub> alone was unconstrained/capped)</td></tr>
+      <tr><th>Starting values</th><td>symmetric start (λ<sub>2</sub> = λ<sub>4</sub> = λ<sub>6</sub> = λ<sub>8</sub> = 3.5), as <a href="#run-symstart">t8</a>, so it already satisfies the tie</td></tr>
+      <tr><th>Compare with</th><td>t6 (723.79) and t8 (724.26), 10 free parameters</td></tr>
+    </table>
+
+    <h4>Results</h4>
+    <p>DFO-LS, 77 calls, 892 s, exit 0 (rho reached rhoend); scale check 2026-12-18 09:42.</p>
+    <table>
+      <tr><th></th><th>N</th><th>χ² t15</th><th>χ²/N t15</th><th>χ² t6</th><th>Δ</th></tr>
+      <tr><td>Main list (8 free)</td><td class="num">691</td><td class="num">906.08</td><td class="num">1.311</td><td class="num">723.79 (10 free)</td><td class="num"><b>+182.3</b></td></tr>
+      <tr><td>Candidates</td><td class="num">165</td><td class="num">475.5</td><td class="num">2.882</td><td class="num">511.6</td><td class="num">−36.1</td></tr>
+    </table>
+
+    <h4>Parameters</h4>
+    <table>
+      <tr><th>param</th><th>t6</th><th>t8</th><th>t15 (tied)</th><th>σ at min (t15)</th></tr>
+      <tr><td>c<sub>0</sub></td><td class="num">0.0713</td><td class="num">0.0685</td><td class="num">0.0843</td><td class="num">0.0010 (cap)</td></tr>
+      <tr><td>c<sub>1</sub></td><td class="num">0.0517</td><td class="num">0.0597</td><td class="num">0.0626</td><td class="num">0.0009</td></tr>
+      <tr><td><b>λ<sub>1</sub></b> (u, ū: (1−x) term)</td><td class="num">0.504</td><td class="num">0.741</td><td class="num"><b>0.0001 (limit)</b></td><td class="num">0.046</td></tr>
+      <tr><td>λ<sub>2</sub> = λ<sub>4</sub> (u, d at x → 1)</td><td class="num">0.0001 / 7.04</td><td class="num">0.683 / 8.10</td><td class="num">4.007</td><td class="num">0.13</td></tr>
+      <tr><td><b>λ<sub>3</sub></b> (d, d̄: (1−x) term)</td><td class="num">0.586</td><td class="num">0.265</td><td class="num"><b>0.0001 (limit)</b></td><td class="num">0.056</td></tr>
+      <tr><td>λ<sub>6</sub> = λ<sub>8</sub> (ū, d̄ at x → 1)</td><td class="num">40.4 / 0.755</td><td class="num">39.7 / 0.0001</td><td class="num">37.83</td><td class="num">1.06 (cap)</td></tr>
+      <tr><td>λ<sub>9</sub></td><td class="num">0.723</td><td class="num">1.064</td><td class="num">1.311</td><td class="num">0.030</td></tr>
+      <tr><td>λ<sub>10</sub></td><td class="num">0.0001 (limit)</td><td class="num">0.0001 (limit)</td><td class="num">0.0001 (limit)</td><td class="num">1.8 (cap)</td></tr>
+    </table>
+    <p>Raw: <code>[1.5004, 0.08431, 0.062585, 0.0, 0.0001, 4.0068, 0.0001, 4.0068, 1.0, 37.8311, 1.0, 37.8311, 1.3114, 0.0001, 0.0, 0.04]</code></p>
+    <p><b>Scale check: warnings.</b> The spread is 8.93; the script reports "consistent", but x9 is excluded from that test because it is capped. Three parameters sit on the lower limit: λ<sub>1</sub>, λ<sub>3</sub> and λ<sub>10</sub>. For x9 (λ<sub>6</sub> = λ<sub>8</sub>) the new scale is 10 against 1.2 used (ratio 8.3), so the old scale of 10 was the right one; the 1.2 was my suggestion. λ<sub>6</sub> = λ<sub>8</sub> is now constrained (σ = 1.06), whereas ū alone was unconstrained. x4–x6 ratios are 3.2–3.6.</p>
+
+    <h4>Per-set changes (t15 − t6) and normalization</h4>
+    <p>Main list: STAR510 +53.3, E288-400 +44.6, E772 +33.3, E605 +23.9, A8_full_dy +9.0, LHCb13_dy +7.9, LHCb8 +7.8, E288-200 +7.1, LHCb7 +6.8, E537-dQ +3.7; lower: CMS13-00y04 −7.8, A8-46Q66 −5.3, E288-300 −4.7.</p>
+    <table>
+      <tr><th>sys. shift %</th><th>E288-200</th><th>E288-300</th><th>E288-400</th><th>E772</th><th>E605</th><th>E537-dQ</th><th>STAR510</th><th>PHE200</th></tr>
+      <tr><td>t6</td><td class="num">30.2</td><td class="num">35.3</td><td class="num">37.9</td><td class="num">22.8</td><td class="num">41.2</td><td class="num">27.5</td><td class="num">10.8</td><td class="num">−11.3</td></tr>
+      <tr><td><b>t15</b></td><td class="num"><b>90.3</b></td><td class="num"><b>93.7</b></td><td class="num"><b>96.1</b></td><td class="num"><b>74.7</b></td><td class="num"><b>93.6</b></td><td class="num"><b>54.3</b></td><td class="num">12.2</td><td class="num">−14.2</td></tr>
+      <tr><td>normErr</td><td class="num">0.25</td><td class="num">0.25</td><td class="num">0.25</td><td class="num">0.10</td><td class="num">0.15</td><td class="num">0.08, 0.11</td><td class="num">0.085</td><td class="num"></td></tr>
+    </table>
+    <p>Rough estimate of the normalization penalty, taken as (shift/normErr)²; this is not a χ² decomposition. The increase over t6 is about +36 for the E288 sets together, +31 for E605, +51 for E772 and +12 for E537, so about <b>+130 of the +182 is normalization penalty</b>. The shapes of the fixed-target sets fit about as well as in t6. STAR510 (+53) is a shape cost: its shift barely changes. The exact split needs <code>decompose_chi2</code> at t15 (one evaluation, not done).</p>
+    <p>Candidates: A13-norm −139.7 (147 vs 287); E537-dxF +56.7, A7-20y24 +17.1, A8-20y24 +11.9, A8-00y04 +9.1, A8-04y08 +8.0.</p>
+
+    <h4>Reading</h4>
+    <ul>
+      <li><b>The tie costs +182 for 2 parameters.</b> With ART25 and MSHT20, the data clearly reject λ<sub>2</sub> = λ<sub>4</sub>, λ<sub>6</sub> = λ<sub>8</sub>, at least at this minimum.</li>
+      <li><b>The fit did not find a compromise; it reorganized the model.</b> λ<sub>1</sub> and λ<sub>3</sub> go to 0, so every quark width becomes purely proportional to x: w<sub>u</sub> = w<sub>d</sub> = 4.0·x and w<sub>ū</sub> = w<sub>d̄</sub> = 37.8·x. The NP factor of the quarks vanishes at small x, and the sea (λ<sub>9</sub> = 1.31) takes over. This is a degenerate corner, with three parameters on the limit, so it may be a local minimum of the tied model reached from the symmetric start. A tied fit started from a t6-like point (λ<sub>1</sub> ≈ 0.5, λ<sub>3</sub> ≈ 0.6) would show whether a cheaper tied solution exists.</li>
+      <li><b>Normalization and width are linked after all.</b> At fixed-target x (0.2–0.5) the quarks are now much wider (w ≈ 0.8–2 against ≈ 0.25–0.4 in t6). In the low-q<sub>T</sub> region the theory then drops and the fixed-target shifts double (75–96%). This revises the <a href="#norm-corr">earlier check</a>: the normalization did not follow the parameters between t6, t7 and t8 because those minima have similar widths at moderate x, but it does follow the moderate-x width. The 25% normErr of E288 makes such large shifts cheap (about 15 χ² units per set), which is why the fit can trade width for normalization.</li>
+      <li>The pattern of costs matches the <a href="#lam2-scan">λ<sub>2</sub> scan</a>: E288-400, E772, E605 and forward LHCb are the sets that want a narrow u at large x. STAR510 is new in the list.</li>
+      <li>A13-norm improves by 140, the largest change yet. Wide u/d at moderate x is what A13-norm wanted, as already seen in t3/t5.</li>
     </ul>
   </div>
 </details>
@@ -1573,6 +2148,63 @@ Total           |   242 |      2.489 |            |</pre></div>
     <tr><td><a href="#run-d02m">+ E537-dxF, D02m (FSR)</a></td><td>DFO-LS</td><td class="num">742</td><td class="num">0.984</td><td>t5: t4 set − E537-dQ + E537-dxF + D02m; revised LHCb5, A7_W, E537, D02m CSVs; 88 calls from ART25; λ<sub>2</sub> 0.0001 → 0.147 ± 0.049, λ<sub>10</sub> still on lower limit; E537-dxF 0.254 but theory still negative at x<sub>F</sub> ≥ 0.7</td></tr>
     <tr><td><a href="#run-largex">large-x off</a> (DFO-LS t7)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.030</td><td>INI _1 (large-x resummation off), ART25 start; χ² 711.62 vs 723.79 (t6, on); 109 calls; c<sub>0</sub> −9σ, λ<sub>8</sub> 0.76 → 0.26; λ<sub>2</sub>, λ<sub>10</sub> on lower limit; normalization shifts unchanged</td></tr>
     <tr><td><a href="#run-main1">main list (E537-dQ)</a> (DFO-LS t6)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.047</td><td>new main script; 82 calls from ART25; χ² 723.79 vs 725.65 at t5 parameters; minimum = t4 again; λ<sub>2</sub>, λ<sub>10</sub> on lower limit; candidates 3.100 (165 pts)</td></tr>
+    <tr><td><a href="#run-symstart">symmetric start</a> (DFO-LS t8)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.048</td><td>t6 setup, start λ<sub>2</sub>=λ<sub>4</sub>=λ<sub>6</sub>=λ<sub>8</sub>=3.5; χ² 724.26 (t6 +0.47) at a <b>different point</b>: λ<sub>2</sub> 0 → 0.68, λ<sub>8</sub> 0.76 → limit, λ<sub>1</sub>, λ<sub>3</sub>, λ<sub>9</sub>, c<sub>1</sub> shift 9–17σ; λ<sub>4</sub> = 8.1 (asymmetry stays); E537-dQ shift 41%; reference for t9–t14</td></tr>
+    <tr><td><a href="#run-largex">large-x off, symmetric start</a> (DFO-LS t9)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.030</td><td>INI _1; χ² 711.62 = t7: same minimum from both starts</td></tr>
+    <tr><td><a href="#run-pdfs">PDF: MSHT20qed_nnlo</a> (t10)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.156</td><td>INI _2, symmetric start; +74.3 vs t8; λ<sub>4</sub>, λ<sub>8</sub> on limit, λ<sub>10</sub> = 12.7</td></tr>
+    <tr><td><a href="#run-pdfs">PDF: NNPDF40_nnlo_as_01180_1000</a> (t11)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.574</td><td>INI _3; +363.6 vs t8 (E288-400 +167, CDF2 +67); λ<sub>4</sub>, λ<sub>8</sub> on limit</td></tr>
+    <tr><td><a href="#run-pdfs">PDF: MSHT20xNNPDF40_NNLO</a> (t12)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.198</td><td>INI _4; +103.7 vs t8; λ<sub>4</sub>, λ<sub>8</sub> on limit</td></tr>
+    <tr><td><a href="#run-pdfs">PDF: CT18NNLO</a> (t13)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.216</td><td>INI _5; +116.0 vs t8; degenerate: λ<sub>3</sub>, λ<sub>4</sub>, λ<sub>8</sub>, λ<sub>9</sub> on limit (d NP switched off), spread 32.7</td></tr>
+    <tr><td><a href="#run-pdfs">PDF: HERAPDF20_NNLO_REP</a> (t14)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.299</td><td>INI _6; +173.2 vs t8; fixed-target shifts 60–80%; λ<sub>4</sub>, λ<sub>8</sub>, λ<sub>9</sub> on limit</td></tr>
+    <tr><td><a href="#run-tied">tied: λ<sub>2</sub>=λ<sub>4</sub>, λ<sub>6</sub>=λ<sub>8</sub></a> (DFO-LS t15)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.311</td><td>8 free, symmetric start; χ² 906.08 (+182 vs t6); λ<sub>1</sub>, λ<sub>3</sub>, λ<sub>10</sub> on limit (quark widths ∝ x); fixed-target shifts 75–96%; candidates 2.882 (A13-norm −140)</td></tr>
+    <tr><td><a href="#run-csC">CS kernel model C</a> (DFO-LS t16)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.964</td><td>ART25-csC, 11 free, symmetric start, 211 calls; χ² 665.97 (−57.8 vs t6); D<sub>∞</sub> = 0.230 ± 0.009, saturation ≈ 1.9 GeV<sup>−1</sup>; no parameter on a limit; sea λ<sub>9</sub> = 0.034, λ<sub>10</sub> = 6.7; candidates 3.803 (A13-norm, A7/A8 y-bins worse)</td></tr>
+    <tr><td><a href="#run-csSech">CS kernel sech switch</a> (DFO-LS t17)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.993</td><td>ART25-csSech, 11 free, 94 calls; χ² 685.88 (+20.0 vs t16, −37.9 vs t6); D<sub>∞</sub> = 0.057 (1.3σ above limit 0.05), κ = 1.5 GeV; λ<sub>10</sub> on limit, sea back to t6-like; candidates 2.770 (−171 vs t16)</td></tr>
+    <tr><td><a href="#run-csSech">CS kernel sech switch</a> (DFO-LS t18)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.969</td><td>ART25-csSech, D<sub>∞</sub> limit 0.005, 263 calls; χ² 669.91 (+4.1 vs t16, −16.0 vs t17); D<sub>∞</sub> = 0.216 ± 0.008, kernel = t16's to 0.01; no parameter on a limit; candidates 3.707</td></tr>
+    <tr><td><a href="#run-lp">LP instead of KPC</a> (DFO-LS t19)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.951</td><td>LP, sech kernel, 152 calls; χ² 657.48 (−12.4 vs t18); D<sub>∞</sub> = 0.252; λ<sub>10</sub> on limit (t17-type sea); collider shifts +2.5–5 points vs KPC; candidates 2.636</td></tr>
+    <tr><td><a href="#smallb-bstar">OPE b* a = 0.02</a> (DFO-LS t20)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.011</td><td>sech kernel, KPC, a = 0.02; χ² 698.95 (+13.0 vs t17 in the same small-kernel valley, +29 vs t18); D<sub>∞</sub> = 0.040; λ<sub>10</sub> on limit; candidates 2.836</td></tr>
+    <tr><td><a href="#smallb-bstar">OPE b* a = 0.08</a> (DFO-LS t21)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.973</td><td>sech kernel, KPC, a = 0.08, start t18; χ² 672.59 (+2.7 vs t18, same valley); D<sub>∞</sub> = 0.181; no parameter on a limit; candidates 2.960 (−123 vs t18, A13-norm 66.4 → 44.4 /pt)</td></tr>
+    <tr><td><a href="#run-fnpKPC27">KPC27 f<sub>NP</sub>, p = 1</a> (DFO-LS t22)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending: Bernstein x-form, sech b-shape, sech kernel, 12 free, start matched to t18</td></tr>
+    <tr><td><a href="#wk-t23">pfree</a> (t23)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t24">bnpfree</a> (t24)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t25">LP</a> (t25)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t26">pbnp</a> (t26)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t27">ud_mid</a> (t27)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t28">ubdb_mid</a> (t28)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t29">qqbar_mid</a> (t29)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t30">ud_small</a> (t30)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t31">univ_small</a> (t31)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t32">flavourblind</a> (t32)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t33">nolargex</a> (t33)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t34">c1zero</a> (t34)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t35">dinf006</a> (t35)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t36">dinf012</a> (t36)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t37">start_t17</a> (t37)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t38">collider</a> (t38)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t39">plusA13</a> (t39)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t40">pluscand</a> (t40)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t63">cut_pure025</a> (t63)</td><td>DFO-LS</td><td class="num">—</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t64">cut_d020</a> (t64)</td><td>DFO-LS</td><td class="num">—</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t41">nolargexres</a> (t41)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t42">pdf_qed</a> (t42)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t43">pdf_nnpdf</a> (t43)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t44">pdf_msht_nnpdf</a> (t44)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t45">pdf_ct18</a> (t45)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t46">pdf_hera</a> (t46)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t47">p05</a> (t47)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t48">p3</a> (t48)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t49">p10</a> (t49)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t50">LP_pfree</a> (t50)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t51">LP_flavourblind</a> (t51)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t52">rep01</a> (t52)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t53">rep02</a> (t53)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t54">rep03</a> (t54)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t55">rep04</a> (t55)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t56">rep05</a> (t56)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t57">rep06</a> (t57)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t58">rep07</a> (t58)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t59">rep08</a> (t59)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t60">rep09</a> (t60)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t61">rep10</a> (t61)</td><td>DFO-LS</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
+    <tr><td><a href="#wk-t62">iminuit</a> (t62)</td><td>DFO-LS + iMinuit</td><td class="num">691</td><td class="num">—</td><td>pending</td></tr>
   </tbody>
 </table>
 
@@ -1587,6 +2219,7 @@ Total           |   242 |      2.489 |            |</pre></div>
   \(e^{-0.25b^2}\) instead of \(e^{-0.5b^2}\)).
   The fit vector is \(x_0\ldots x_{15}\): \(x_{0\text{–}3}\) go to <code>setNPparameters_TMDR</code>,
   \(x_{4\text{–}15}=\lambda_{1\text{–}12}\) go to <code>setNPparameters_uTMDPDF</code>.</p>
+<p>Copies for tracking: <code>AV_notes/Models/&lt;model&gt;/</code>, one subfolder per model with its <code>TMDR_model.f90</code> and <code>uTMDPDF_model.f90</code>. <code>Models/ART25/</code> = the files used for t1–t14 (copied 2026-12-18 from artemide commit 26af912; see its README).</p>
 
 <h4>Collins–Soper kernel (TMDR)</h4>
 \[
@@ -1741,8 +2374,65 @@ f^{\rm NP}_g=e^{-0.25b^2}.
 <div class="log-entry"><span class="date">2026-12-17</span>Queue script <code>FittingPrograms/KPC27/run_fits.sh</code> written (AV request): INI _1–_6 one after another, own call log and output per run in <code>Logs/</code>, 2 h limit per run. AV also changed the <b>starting point</b> in <code>DY_only_fit.py</code>: symmetric start λ<sub>2</sub> = λ<sub>4</sub> = λ<sub>6</sub> = λ<sub>8</sub> = 3.5 (u, d, ū, d̄ widths at x→1); λ<sub>1</sub>, λ<sub>3</sub>, λ<sub>9</sub>, λ<sub>10</sub> and TMDR as ART25; same limits, free set and hard-coded scales as t6. So the overnight runs start from a different point than t6 (ART25 start).</div>
 <div class="log-entry"><span class="date">2026-12-17</span>Base INI <code>ART25_DY_KPC.atmde</code> added first in the queue (AV): reference run MSHT20, large-x on, symmetric start. It tells whether the symmetric start returns to t6 or finds another minimum; the PDF and large-x runs are compared against it. Queue: 7 fits.</div>
 <div class="log-entry"><span class="date">2026-12-17</span><a href="#run-largex">Run: large-x off (t7)</a>, ART25 start, run by AV separately: 691 pts, χ² = 711.62, χ²/N = 1.030 (t6 with large-x on: 723.79; Δ = −12.2 spread over many sets). Compensated by the CS kernel (c<sub>0</sub> 0.0713 → 0.0640) and λ<sub>8</sub> (0.76 → 0.26). λ<sub>2</sub>, λ<sub>10</sub> on lower limit; scale check OK (1.68). Fixed-target normalization shifts unchanged.</div>
+<div class="log-entry"><span class="date">2026-12-17</span>End of day 3. Overnight queue started by AV (<code>nohup bash run_fits.sh</code>, 7 fits: base INI from the symmetric start, then _1–_6). Progress in <code>Logs/run_fits.out</code>. To do tomorrow: check that every run finished (DFO-LS results and χ² tables in each <code>Logs/DY_only_out_*.txt</code>); first the reference run (does the symmetric start return to t6?), then the PDF runs and the large-x part 2 against it.</div>
 <div class="log-entry"><span class="date">2026-12-17</span>Pion parser <code>piDY/E537.py</code> corrected (AV's go) and re-run: dQ x<sub>F</sub> window 0–1, normErr [0.08, 0.11], raw-table typo corrected in the parser (one dxF point), beam-energy comment, PRD 38.</div>
 <div class="log-entry"><span class="date">2026-12-17</span>AV (again): no asking before reading/searching in Cerynia, writing memory or editing this notebook. The prompts came from my piped shell commands; I now use plain read/search tools.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Overnight queue checked: all 7 fits finished (exit code 0, 17:18–19:56; every log has the DFO-LS result "rho has reached rhoend", both χ² tables and the scale check). The one ERROR line per log ("attempt to set NP-parameters for uTMDFF … NOTHING IS DONE") is harmless: it comes from <code>harpy.setNPparameters_uTMDFF(inARRAY_FF)</code> (line 50 of <code>DY_only_fit.py</code>), and the DY setup has no FF module. Labels: t8 = base INI, t9 = _1, t10–t14 = _2–_6.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-symstart">Run: symmetric start (t8)</a>: χ² 724.26, only +0.47 above t6, but at a <b>different point</b> (λ<sub>2</sub> 0 → 0.68, λ<sub>8</sub> 0.76 → limit, λ<sub>1</sub>/λ<sub>3</sub>/λ<sub>9</sub>/c<sub>1</sub> shift 9–17σ). At least two equivalent minima (or a flat valley). The u/d asymmetry stays (λ<sub>4</sub> = 8.1). E537-dQ shift 41% vs 27%.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-largex">Large-x off, part 2 (t9)</a>: the symmetric start gives exactly t7 (711.62). The large-x-off minimum does not depend on the start.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-pdfs">Run: different PDF sets</a> (t10–t14, symmetric start, vs t8): MSHT20qed +74, NNPDF4.0 +364, MSHT20xNNPDF40 +104, CT18 +116, HERAPDF2.0 +173. Fixed-target normalization shifts are not reduced (20–41%; HERAPDF 60–80%), so the PDF hypothesis is not supported. In all five, λ<sub>4</sub> and λ<sub>8</sub> go to the limit and λ<sub>10</sub> becomes large: the u/d large-x structure depends on the PDF. Warnings: CT18 is a degenerate corner (4 parameters on the limit, d NP switched off, spread 32.7); HERAPDF spread 11.3.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Notebook repair: the tail of <a href="#run-revised">Run: revised data set (t4)</a> (scale check, DFO-LS output, χ² tables, comments) had ended up after t6, so the t5 and t6 sections were nested inside t4. Moved back into t4; no content changed.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV question: does the low-energy normalization correlate with any parameter? <a href="#norm-corr">Check from the 8 minima</a> (no new runs): E288/E605/E772 shifts stay within about 1 point while the parameters move 5–17σ (t6 ↔ t8, t6 ↔ t7), and change only with the PDF set (CT18 38%, HERAPDF 77%). The apparent correlations come from single outlier fits. Exceptions: E537-dQ and PHE200 move with the λ<sub>2</sub>/λ<sub>8</sub> direction.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV starts work on a new model, beginning with the CS kernel (constant at large b; large-x resummation and MSHT20 kept). Model files are now tracked in <code>AV_notes/Models/</code> (AV request): <code>Models/ART25/</code> holds <code>TMDR_model.f90</code> and <code>uTMDPDF_model.f90</code> as compiled for t1–t14 (artemide 26af912, byte-identical copies) plus a README. See <a href="#np-model">NP model (ART25)</a>.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#path-t6-t8">Straight path t6 → t8</a> (AV's go; 13 theory evaluations, no refit): barrier +13.6 at the midpoint on the main list (E288-400, E288-200, E605 and CDF2 make it), +55 on the candidates (not fitted; mostly A13-norm). The minima are probably separate, but a curved valley is not excluded. Decisive test, if wanted: one refit at the midpoint with λ<sub>8</sub> (or λ<sub>2</sub>) fixed.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV: the barrier is low, so physically it is a valley; plan to drop the separate large-x flavour widths. First test inside ART25: <a href="#run-tied">Run: tied large-x widths (t15)</a>, λ<sub>2</sub> = λ<sub>4</sub> and λ<sub>6</sub> = λ<sub>8</sub>, tie set by AV in <code>DY_only_fit.py</code> (checked: correct), x9 scale 1.2, symmetric start, 8 free parameters. Started by AV.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-tied">t15 result</a>: χ² = 906.08, +182 vs t6 for 2 fewer parameters. λ<sub>1</sub> and λ<sub>3</sub> go to the limit, so the quark widths become ∝ x (u = d: 4.0·x; ū = d̄: 37.8·x). Fixed-target shifts double to 75–96%; about +130 of the +182 is normalization penalty (rough estimate). STAR510 +53 (shape). A13-norm −140. The normalization does follow the width at moderate x, which revises the <a href="#norm-corr">earlier check</a>. Scale check: λ<sub>1</sub>, λ<sub>3</sub>, λ<sub>10</sub> on limit; x9 scale should have stayed 10.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV: the t15 result points to an ART25 x-dependence that is not flexible enough (the linear form λ<sub>s</sub>(1−x) + λ<sub>l</sub>·x does not separate small and large x). Options discussed, nothing decided: powers (1−x)<sup>p</sup>, x<sup>q</sup>; a quadratic Bernstein form with λ<sub>l</sub> common to all flavours; freeing λ<sub>5</sub> = λ<sub>7</sub> as a quick Python-side test.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>CS kernel discussion (AV). 2611.09297 (ChPT): D is flat from b ≈ 2–2.5 GeV<sup>−1</sup>, approached exponentially; the tail is below 0.025 for b &gt; 2. Candidate forms looked at: model C (power-law approach); an exponentiated version of C (Gaussian approach); sech, tanh², shifted exponential; Bessel. <b>Bessel rejected by AV</b>: the pure 1 − bmK<sub>1</sub>(bm) has the opposite log sign to ART25 and cannot follow the t6 kernel, and the K<sub>2</sub>-switch version saturates only at b ≈ 6. <b>Decision (AV): try <a href="#run-csC">model C</a> first, then a sinh-type form.</b></div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV implemented model C in artemide (TMDR_model.f90, uncommitted; copy in <code>Models/ART25-csC/</code>). Checked: the code matches the formula. Flagged in the script: x3 not free in <code>paramToMin</code>, D<sub>∞</sub> = 0 in the early <code>inARRAY_TMDR</code>, x9 scale 1.2. The t16 scale check shows that x3 was free and x9 was back at 10 in the run.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-csC">t16 (model C)</a>: χ² = 665.97, χ²/N = 0.964, <b>−57.8 vs t6</b> for one extra parameter. D<sub>∞</sub> = 0.230 ± 0.009, saturation ≈ 1.9 GeV<sup>−1</sup> (consistent with the ChPT expectation). No parameter on a limit. Sea: λ<sub>9</sub> → 0.034, λ<sub>10</sub> = 6.7. u/d asymmetry and fixed-target shifts unchanged. Candidates +116 (A13-norm, A7/A8 y-bins). Next scales: λ<sub>9</sub> ≈ 0.07, c<sub>1</sub> ≈ 0.0094.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV implemented the <a href="#run-csSech">sech switch</a> CS kernel in artemide (TMDR_model.f90, uncommitted; copy in <code>Models/ART25-csSech/</code>). Checked: the code matches the formula; same slots as model C. Flagged: the script still starts from model C's start values and t16-run scales (suggested t16 values and the t16 scale-check scales); line-43 <code>inARRAY_TMDR</code> still has D<sub>∞</sub> = 0.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV set the t16 start and the scale-check scales (c<sub>0</sub> 0.02, c<sub>1</sub> 0.01, D<sub>∞</sub> 0.18, λ<sub>9</sub> 0.07) and started <a href="#run-csSech">t17 (sech switch)</a>.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV observation: at the start points the fixed-target shifts are very different (E288 even negative, with large χ²), yet every fit ends at E288 30–41%, E605 ≈ 40%, E772 ≈ 22–25%. This holds across CS kernels (t6, t16), starts (t6/t8), large-x resummation on or off (t7), and MSHT/NNPDF/CT PDFs. Exceptions: HERAPDF2 (77%) and the tied model t15 (75–96%). My reading, not tested: the shift is profiled at each call, so at a bad start it only absorbs a wrong shape. Once the q<sub>T</sub> shape is fitted, the width at fixed-target kinematics is fixed, and so is the fraction of the q<sub>T</sub>-integrated (collinear) cross section inside the window. The shift is then set by collinear input (PDF, perturbative order) and not by the NP model.
+<br><b>Correction (same day):</b> my proposed check (integrated theory vs integrated data in the window) only reproduces the profiled shift by construction, as AV pointed out. t15 also contradicts "the shape fixes the normalization": there the shift went to 75–96% while the fixed-target shapes cost little. So the width ↔ normalization direction is cheap towards <i>larger</i> shifts. The open question is what stops every fit at about 30–40% from <i>below</i>: (a) a ceiling, where even the narrowest allowed TMD does not reach the data normalization (collinear + perturbative evolution bound); or (b) a steeply rising shape cost on the narrow side. Discriminating tests: a few evaluations at minimal widths, or a fit with the fixed-target shifts forced to 0. Not run.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV asked for the minimal-width test; <a href="#run-minwidth">done</a> (12 evaluations on the fixed-target sets, during t17). Result: no ceiling. Half widths already give zero E288 shift, but at a shape cost of 15–38 per E288 point. So the ~30–40% shift is the lowest normalization compatible with the measured q<sub>T</sub> width (option (b), steep on the narrow side; t15 shows the wide side is cheap).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV's reading of the <a href="#run-minwidth">minimal-width test</a>: the fixed-target normalization problem is in the PDFs. My caveat (from memory, not checked): E605, and E866 which constrains the same x, are in the global fits of MSHT20, NNPDF4.0 and CT18, so their collinear rate should already match E605. A 42% E605 shift then also points at the TMD-side rate in the q<sub>T</sub> window (perturbative order, KPC/power corrections, the missing Y-term near q<sub>T</sub> ≈ 0.25Q), or at nuclear corrections for the Cu/Pt targets. Possible separating checks, not run: LP vs KPC configuration at the same point; the TMD q<sub>T</sub>-integral compared with a collinear NNLO rate for E605 kinematics.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-csSech">t17 (sech switch)</a>: χ² = 685.88 (0.993/pt), +20 vs t16, −38 vs t6. The NP kernel nearly vanishes (D<sub>∞</sub> = 0.057, 1.3σ above the 0.05 limit, κ = 1.5 GeV) and the sea returns to t6-like (λ<sub>10</sub> on limit). Kernel and small-x sea width trade against each other. Candidates −171 vs t16 (A13-norm −108, A7/A8 y-bins). Open, not run: sech from the full t16 point; D<sub>∞</sub> lower limit below 0.05.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV started <a href="#run-csSech">t18</a>: sech rerun with D<sub>∞</sub> limit 0.005 and the t17 scale-check scales (D<sub>∞</sub> 0.11, λ<sub>9</sub> 0.59), same start as t17.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Normalization discussion. AV: the mismatch was always present in LP fits too, and one hope for KPC was that it would fix it. AV thinks a significant piece of power corrections is missing, but sees no good small-q<sub>T</sub> candidates except KPC. Observations from the set headers and the fit shifts:
+(1) E537 is p̄+W (valence×valence) and has the same 30–40% as the pp sets (valence×sea), so this is not a sea-antiquark effect.
+(2) PHE200 (pp, Q 4.8–8.2, same Q as fixed target, but τ ≈ 0.001) has a shift of about −3%, so this is not a pure Λ²/Q² correction. The deficit seems to grow with τ = Q²/s, i.e. with x (caveat: only 3 PHENIX points).
+(3) E772 (p+D) at 25% vs E605 (p+Cu) at 42%, at the same √s and Q range: an experiment-specific part of about 15 points, within the quoted normErr.
+Proposed diagnostic, not run: at one minimum, the best normalization per (experiment, Q bin) with the shape fixed, to see whether the deficit grows with Q at fixed √s (large-x / τ enhanced) or falls (1/Q²).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV asked to run the Q-dependence test (also AV's own suggestion); <a href="#run-qdep">done</a> at the t17 point. No 1/Q² fall-off: data/theory ≈ 1.6–1.9 flat from Q = 4.5 to 16 GeV for E288 and E605, also flat in x<sub>F</sub> for E537. About 1.35 for E772 (D), 0.94 for PHENIX. A pure Λ²/Q² power correction is excluded. The deficit is close to a constant factor for the heavy-target fixed-target data.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV plans an <a href="#run-lp">LP run</a> after t18. Checked <code>ART25_main.atmde</code> against the KPC INI: the physics settings are identical, only the KPC switches and the k<sub>T</sub>-grid differ. The LP file also initializes uTMDFF and SIDIS, which is harmless.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-csSech">t18</a>: χ² = 669.91 (0.969/pt), +4.1 vs t16, −16.0 vs t17. D<sub>∞</sub> = 0.216 ± 0.008, so it does not go to zero. The kernel and sea match t16 to 0.01: in this configuration, model C and sech are indistinguishable. t17 was a secondary minimum reached from the same start with different scales. The candidates prefer t17 by 155 (A13-norm, ATLAS y-bins). No parameter on a limit.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV: the high-energy data cannot distinguish large-b models, but they are very sensitive to tiny small-b corrections. Arithmetic check (t17 vs t18, no evaluations), at b = 0.2 / 0.5 / 0.7 / 1 GeV<sup>−1</sup>:
+ΔD<sub>NP</sub> = −0.002 / −0.006 / −0.008 / −0.015, which is about +2 / +9 / +15 / +31% in the evolution factor at Q = 91 (rough, (Q²b²/b<sub>0</sub>²)<sup>−2ΔD</sup>);
+sea f<sub>NP</sub> at x = 0.01 is 0.98 / 0.88 / 0.79 / 0.64 (t17) vs ≈ 1.0 (t18).
+So the two minima differ at small b by compensating kernel and sea factors, and the flavour mix changes with y, which the A7/A8 y-bins and A13-norm see. <b>Correction to my earlier note:</b> the candidates do not select D<sub>∞</sub>. In the sech form, κ = √(2c<sub>0</sub>/D<sub>∞</sub>) ties the b ≈ 0.5–1 shape to D<sub>∞</sub>, so "D<sub>∞</sub> ≈ 0.06 if candidates enter" would be a model artifact. The same sensitivity applies to the small-b prescriptions (b* in D<sub>pert</sub>, μ<sub>OPE</sub> = C<sub>0</sub>/b + 5 GeV, b* in the OPE).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV added to the plans (<a href="#run-smallb">Runs: small-b prescriptions</a>, Stage rows 13–15): (a) OPE b* without the damping term (not necessary for a constant CS kernel); (b) variations of μ<sub>OPE</sub>; (c) B<sub>NP</sub> in different places. Values and details to be set by AV.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#run-lp">t19 (LP, sech kernel)</a>: χ² = 657.48 (0.951/pt), −12.4 vs t18 (KPC). The kernel is the same (D<sub>∞</sub> 0.25), the sea is t17-type (λ<sub>10</sub> on limit). LP vs KPC shifts: KPC raises the theory by about 3% at LHC, by 4–5% for E288 and by 10% for E537. The fixed-target deficit is essentially the same in LP and KPC. In LP several collider shifts sit at 2–3.6σ of their normErr. Candidates 435 (−177 vs t18, but only −22 vs t17 with the same sea type).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV: back to KPC; check LP only from time to time. AV asked whether 2501.17274 sec. 4.1 (the b* interpolation) has limitations with a constant CS kernel. Answer: the interpolation is needed by the large-x resummation (α<sub>f</sub> = 2D<sub>p.t.</sub>(b*; μ<sub>OPE</sub>) &lt; 1 for all b), independent of the evolution CS model, so a constant CS does not lift it. Details and the LO estimate are in <a href="#smallb-bstar">plan (a)</a>.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><b>Decision (AV):</b> keep the large-x resummation; plan (a) becomes a variation of the damping parameter a in the OPE b* (ART25 a = 0.04 GeV²). LO table of max α<sub>f</sub> and b*/b for a = 0.005–0.16 in <a href="#smallb-bstar">plan (a)</a>.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Checked AV's artemide change for plan (a) (uTMDPDF_model.f90, uncommitted, not yet rebuilt): <code>ee=exp(-lambdaNP(12)*bT**2)</code> in <code>bSTAR</code>. Two problems found:
+(1) <code>lambdaNP</code> is not declared in the module (implicit none; the module array is <code>NPparam</code>), so this does not compile.
+(2) Even as <code>NPparam(12)</code>, the OPE grid is built once at initialization (uTMDPDF.f90: ModelInitialization at l. 229, then uTMDPDF_OPE_Initialize → MakeGrid at l. 247/322). It is not rebuilt by SetLambdaNP (only the k<sub>T</sub> grid is). The grid would therefore use the ModelInitialization default NPparam(12) = 0.1, not the value set from Python. Options: keep a as a constant per build; or set the default in ModelInitialization; or trigger <code>uTMDPDF_OPE_resetGrid</code> when λ<sub>12</sub> changes. AV's call. Slot 12 itself is free for the proton (FNP uses λ<sub>1–10</sub>; the non-proton branch uses λ<sub>7–9</sub>). The script already has x15 = 0.04, fixed, with limits (0.04, 100).
+<br><b>Decision (AV):</b> force the OPE-grid rebuild by calling the PDF-replica reset at each call. Caveats I flagged: <code>uTMDPDF_OPE_SetPDFreplica</code> rebuilds only if the replica differs from the current one ("Nothing is done!" otherwise); the order relative to SetLambdaNP matters for the k<sub>T</sub> grid; the line must read <code>NPparam(12)</code>.
+<br><b>Update (AV):</b> not possible without significant modification of artemide, because b* is protected there. a as a fit parameter is dropped. If plan (a) is run, it would be one fixed a per build (not decided).
+<br><b>Decision (AV):</b> run a few fixed values in the t18 configuration. My suggestion: a = 0.01, 0.02 and 0.08 (t18 = 0.04 as reference). Start with 0.01 and 0.08 to bracket, then 0.02 if there is a trend. 0.005 only if smaller a is preferred (LO max α<sub>f</sub> 0.57, higher at N3LO). 0.16 not suggested: it changes b* by 12% at b = 1 and 42% at b = 2. Start from the full t18 point with the t18 scales, to avoid the t17-type path dependence.
+<br><b>First small-a attempt (AV):</b> stopped at initialization with <code>ERROR STOP: uTMDPDF_OPE: The powerQ of large-X resummation is bigger than 0.9</code> (x = 10<sup>−3</sup>, bT = 8.0, power = 0.947). artemide's own guard is 0.9, stricter than the formal limit 1. My LO table underestimates the full-order α<sub>f</sub> by roughly a factor 2 (the run was a = 0.01, confirmed by AV: LO 0.51 vs 0.947, factor ≈ 1.85). Rescaled, the max α<sub>f</sub> estimates are about 0.85 (a = 0.02, marginal), 0.74 (0.04), 0.65 (0.08). Small a below about 0.02–0.03 is therefore not usable with the large-x resummation at μ<sub>OPE</sub> = C<sub>0</sub>/b + 5 GeV.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#smallb-bstar">t20 (a = 0.02)</a>: χ² = 698.95 (1.011/pt). It ended in the t17-type valley (D<sub>∞</sub> = 0.040, λ<sub>10</sub> on limit). Against t17 (same valley, a = 0.04) it is +13.0, almost all fixed target (E288-400 +6.3); collider sets unchanged. a acts through b ≈ 2–5 (low-Q data), not through the precision Z data. The old scales were used (x12 = 0.59).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>New uTMDPDF x-form (AV, "KPC27", uncommitted in artemide; b* back to a = 0.04; TMDR still sech): w<sub>f</sub> = λ<sub>s</sub>(1−x)² + λ<sub>m</sub>x(1−x) + λ<sub>9</sub>x², with λ<sub>9</sub> a common large-x coefficient. u: λ1/λ2; d: λ3/λ4; ū: λ1/λ5; d̄: λ3/λ6; sea: λ7/λ8. Check found <b>a bug</b>: <code>x**2**lambdaNP(9)</code> is right-associative in Fortran, i.e. x**(2**λ9), so λ9 becomes an exponent. It must be <code>x**2*lambdaNP(9)</code>. Not yet built (.so 13:33, model file 13:46). Starting values from a relative-error least-squares match to the t18 widths for x = 0.005–0.6 (within ~10% for x ≤ 0.3): <code>[0.653, 0.6278, 0.5841, 7.9534, 53.5472, 1.4571, 0.0216, 8.241, 0.8059, 0.0, 0.0, 0.04]</code>.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><a href="#smallb-bstar">t21 (a = 0.08)</a>, started from t18 with the t18 scales: χ² = 672.59 (0.973/pt), +2.7 vs t18 in the same large-kernel valley (D<sub>∞</sub> = 0.181). Main list indifferent to a between 0.04 and 0.08. Candidates −123, almost all A13-norm (66.4 → 44.4 /pt): the precision Z normalization reacts to b* at b ≲ 1. No parameter on a limit, scales consistent.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><b>Decision (AV):</b> keep a = 0.04 in the OPE b*; the a-variations happen at relatively large b and can be absorbed into f<sub>NP</sub>. <a href="#smallb-bstar">Plan (a)</a> closed. The new uTMDPDF build uses a = 0.04.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Discussion of f<sub>NP</sub> b-shapes (sech, Gauss, cosh<sup>−p</sup>, SV19-like, power law, bK<sub>1</sub>, two-width mix). AV implemented the cosh<sup>−p</sup> family in uTMDPDF (KPC27 x-form, a = 0.04; not yet built at check time: .so 13:33, model file 13:58): F<sub>f</sub> = cosh(w<sub>f</sub>b/q)<sup>−2q</sup>, q = λ<sub>10</sub> common. The <code>x**2*lambdaNP(9)</code> fix is in. Properties of this parametrization: curvature w²/q, asymptotic slope 2w; q = 1/2 gives sech(2wb), so the λ's are half of the sech-model widths; q → 0 gives e<sup>−2wb</sup>; the Gaussian limit (q → ∞) needs w ∝ √q. No guard for q ≤ 0. Alternative suggested: cosh(wb/√(2q))<sup>−2q</sup>, which keeps the curvature w²/2 for every q, gives sech(wb) at q = 1/2 and the Gaussian exp(−w²b²/2) for q → ∞. Same function family, different meaning of w.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV corrected the f<sub>NP</sub> (model file 14:00, not yet built): F<sub>f</sub> = cosh(w<sub>f</sub>b/√p)<sup>−p</sup>, p = λ<sub>10</sub>. Checked: curvature w²/2 for every p, asymptotic slope √p·w; <b>p = 1 is exactly sech(wb)</b> (the t18-based starting values apply unchanged with λ<sub>10</sub> = 1), p → ∞ is the Gaussian exp(−w²b²/2), p &lt; 1 gives a longer tail. Operator precedence is right (1/(cosh<sup>p</sup>)). Suggested λ<sub>10</sub> limits (0.25, 30), scale ~1; no guard for p ≤ 0. λ<sub>11</sub>, λ<sub>12</sub> unused for the proton; b* a = 0.04.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>AV proposed a b²·ln² term in the CS kernel to modify the small-b part. In the sech model: D<sub>NP</sub> = D<sub>∞</sub>(1−S) + b²(c<sub>1</sub>L + c<sub>2</sub>L²)S, L = ln(b²/(b²+B<sub>NP</sub>²)), c<sub>2</sub> in a new TMDR slot x4 (length 4 → 5), c<sub>2</sub> = 0 gives the current model. Shape (B<sub>NP</sub> = 1.5): b²L² is a bump peaking at b ≈ 1 (0.82, 1.33, 1.39, 1.08, 0.80 at b = 0.25, 0.5, 1, 1.5, 2), falling as B⁴/b² at large b, so it acts in the b ≲ 1 region that A13-norm reacts to. Independence from c<sub>0</sub>b², c<sub>1</sub>b²L: on b ≤ 1 only 10% of it is not reproducible by them (24% on b ≤ 2), so c<sub>2</sub> will correlate strongly with c<sub>0</sub>, c<sub>1</sub>. Not decided.</div>
+<div class="log-entry"><span class="date">2026-12-18</span><b>Decision (AV):</b> no b²ln² term (too correlated). Mid-b alternatives checked by projecting each candidate term on the t18 kernel derivatives ∂D/∂c<sub>0</sub>, ∂D/∂c<sub>1</sub>, ∂D/∂D<sub>∞</sub> (relative residual = fraction not reproducible by them, on b = 0.5–5 / 0–8): switch shape cosh(κb/√p)<sup>−p</sup> 0.09 / 0.15; b⁴ sech 0.02 / 0.14; b² e<sup>−b²/4</sup> 0.06 / 0.18; (κb)² sech² 0.06 / 0.12; bump b⁴e<sup>−b²/4.5</sup> (peak b ≈ 3) 0.23 / 0.28. All smooth mid-b terms are as degenerate as ln²; only a bump at b ≈ 3 is less so, and there the data have little sensitivity. Reading: three kernel parameters already span what smooth shapes can do; remaining handle without a new term is B<sub>NP</sub> free (enters D<sub>pert</sub>(b*), not only the NP shape).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>artemide rebuilt 14:07 with the KPC27 uTMDPDF model (Bernstein x-form, cosh<sup>−p</sup>; sech kernel; a = 0.04). AV starts <a href="#run-fnpKPC27">t22</a>: p = 1 fixed, start matched to t18.</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Weekend queue prepared (<a href="#run-weekend">t23–t62</a>, 40 runs, est. ~30–35 h sequential): b-shape/B<sub>NP</sub>, flavour ties, kernel profiles and a t17-valley start, data sets, PDFs, p profile, LP, MSHT20_REP replicas 1–10 (AV) and a final iMinuit check (AV). Runner <code>run_variants.py</code>; waits for the t22 minimum (START_T22).</div>
+<div class="log-entry"><span class="date">2026-12-18</span>Added to the queue (AV): <a href="#wk-t63">t63</a> pure δ &lt; 0.25 cut (AV confirmed: no other condition, looser), <a href="#wk-t64">t64</a> δ &lt; 0.2 with the rest of the rule kept. Both run after t40 in the data-set block.</div>
 
 </main>
 

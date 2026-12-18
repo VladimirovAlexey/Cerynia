@@ -154,7 +154,13 @@ Cerynia.harpyInterface.print_chi2_table(setDY_candidates,sys_shift=True)
 
 #%%
 #---- start from ART25 (= inARRAY_TMDR + inARRAY_PDF)
+inARRAY_TMDR=[1.500, 0.066, 0.025, 0.23]
 inARRAY_PDF=[0.521462, 3.5, 0.402948, 3.5, 1.0, 3.5, 1.0, 3.5, 1.1037, 0.660734, 0.0, 0.04]
+initialValues=(inARRAY_TMDR+inARRAY_PDF)
+
+#---- start from t18 (sech kernel, KPC, chi2 = 669.91)
+inARRAY_TMDR=[1.5, 0.06311, 0.023511, 0.215817]
+inARRAY_PDF=[0.655425, 0.309129, 0.601681, 5.596, 1.0, 44.6743, 1.0, 0.795884, 0.035469, 6.855, 0.0, 0.04]
 initialValues=(inARRAY_TMDR+inARRAY_PDF)
 
 initialErrors=(0.1,0.1,0.1,0.1,
@@ -162,16 +168,39 @@ initialErrors=(0.1,0.1,0.1,0.1,
                 0.1,  1.0, 0.1,  1.0,
                 0.1,  1.0, 10.,  1.)
 
-searchLimits=((1.0,2.5),(0.005,0.11) ,(0.0,.2), (-5.,5.),
+#searchLimits=((1.0,2.5),(0.005,0.11) ,(0.0,.2), (-5.,5.),
+#              (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
+#              (-100.,100.), (0.0001,100.),(-100.,100.),(0.0001,100.),
+#              (0.0001,100.), (0.0001,100.),(0.,100.),(0.04,100.))
+searchLimits=((1.0,2.5),(0.005,0.3) ,(-0.05,0.2), (0.005,3.),
               (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
               (-100.,100.), (0.0001,100.),(-100.,100.),(0.0001,100.),
               (0.0001,100.), (0.0001,100.),(0.,100.),(0.04,100.))
 
 # True= FIT; False=FIX  (as in ART25 DYonly-fit)
-paramToMin=numpy.array((False, True, True, False,
+paramToMin=numpy.array((False, True, True, True,
                       True, True, True,True,
                       False, True, False, True,
                       True, True, False, False))
+
+#%%
+#---- start for KPC27 fNP (p=1), matched to t18
+inARRAY_TMDR=[1.5, 0.06311, 0.023511, 0.215817]
+inARRAY_PDF=[0.653, 0.6278, 0.5841, 7.9534, 53.5472, 1.4571, 0.0216, 8.241, 0.8059, 1.0, 0.0, 0.04]
+initialValues=(inARRAY_TMDR+inARRAY_PDF)
+
+searchLimits=((1.0,2.5),(0.005,0.3) ,(-0.05,0.2), (0.005,3.),
+              (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
+              (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
+              (0.0001,100.), (0.25,30.),(0.,100.),(0.04,100.))
+
+paramToMin=numpy.array((False, True, True, True,
+                      True, True, True, True,
+                      True, True, True, True,
+                      True, False, False, False))
+
+scale=numpy.array([1, 0.02, 0.0094, 0.16, 0.33, 0.31, 0.29, 4.0, 10, 0.73, 0.05, 4.1, 0.4, 1, 1, 1])[paramToMin]
+
 #%%
 #### This function estimates the possible initial scale of the paramter variation.
 #### Basiacally,  varyies the parameter and looks for the modification of the chi2, and then select
@@ -226,9 +255,9 @@ hi_full = numpy.array([u for (l, u) in searchLimits])
 
 ### scale of each free parameter: max(|x0|, initialErrors)
 ### (relative steps for large parameters, absolute steps for parameters starting near 0)
-scale = numpy.maximum(numpy.abs(x0_full), numpy.array(initialErrors))[paramToMin]
+#scale = numpy.maximum(numpy.abs(x0_full), numpy.array(initialErrors))[paramToMin]
 ### Scale computed with 
-scale=numpy.array([1, 0.0105, 0.019, 1, 0.29, 0.75, 0.31, 8.78, 1, 10, 1, 1.23, 0.65, 10, 1, 1])[paramToMin]
+#scale=numpy.array([1, 0.02, 0.0094, 0.16, 0.308, 0.88, 0.31, 8.5, 1, 10, 1, 1.29, 0.068, 10, 1, 1])[paramToMin]
 
 
 ### scale of each free parameter = its starting size (initialErrors if it starts at 0)
