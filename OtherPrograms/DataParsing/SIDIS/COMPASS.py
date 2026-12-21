@@ -38,6 +38,22 @@ explicitly and correctly-spelled here.
 Datasets (1709.07374):
     compass.d.h+
     compass.d.h-
+
+Result of inspection 21.12.2026: content of the DIS normalization column
+("xSec(DIS)", used in thFactor). The column is the full inclusive DIS cross
+section integrated over the bin, by definition of the multiplicity
+(M = dsigma_SIDIS / dsigma_DIS), so it contains F_L. Checked in the programs
+that produced it, /data/arTeMiDe_Repository/DIS_xSec/RefactorCOMPASS.f90
+(AV, 2020, APFEL; xSec_point at line 123):
+    xSec = hc2*2*pi*alpha_em^2/(x*Q^4)
+           * [ (1 + (1-y)^2 - 2*x^2*y^2*M^2/Q^2)*F2 - y^2*FL ]
+with target-mass corrections on, target "isoscalar", integrated over the
+(x, Q2) bin with the experiment's cuts (0.1 < y < 0.9, W^2 > 25).
+Consequence for KPC: the theory numerator with proc_id 2001 is F_UU,T only;
+to match the denominator it should be F_UU,T + eps*F_UU,L (artemide
+proc_id 2041). Caveat: the 2020 sources use NNPDF31_nnlo_as_0118; the
+present tables (Multiplicity_norm_byVMoos, 07.2026, "MSHT20nnlo" per the
+comment above) were recomputed by V. Moos, and that code is not on disk.
 """
 
 import sys

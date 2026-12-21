@@ -1,0 +1,5 @@
+FF-ART25: unpolarized TMDFF model used from Stage 3 (SIDIS), KPC27.
+uTMDFF_model.f90 = byte copy of artemide/src/Model/uTMDFF_model.f90 at artemide commit 46804ac
+(file unchanged since 2026-06-24, clean in git on 2026-12-21). Copied 2026-12-21.
+Header in the file says "SV19 [1912.06532]"; the FNP body is labelled "ART25".
+See AV_notes/KPC27_notebook.html, section "NP model for FF (FF-ART25)".

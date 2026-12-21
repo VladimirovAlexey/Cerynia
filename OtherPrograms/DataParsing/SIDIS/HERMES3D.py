@@ -44,6 +44,23 @@ Datasets (1212.5407), 16 total = 2 targets x 2 (vmsub/no-vmsub) x 4 hadrons:
     hermes3D.p.pi+.no-vmsub, hermes3D.p.pi-.no-vmsub, hermes3D.p.k+.no-vmsub, hermes3D.p.k-.no-vmsub
     hermes3D.d.pi+, hermes3D.d.pi-, hermes3D.d.k+, hermes3D.d.k-
     hermes3D.d.pi+.no-vmsub, hermes3D.d.pi-.no-vmsub, hermes3D.d.k+.no-vmsub, hermes3D.d.k-.no-vmsub
+
+Result of inspection 21.12.2026: content of the DIS normalization column
+("xSec(DIS)", used in thFactor). The column is the full inclusive DIS cross
+section integrated over the bin, by definition of the multiplicity
+(M = dsigma_SIDIS / dsigma_DIS), so it contains F_L. Checked in the programs
+that produced it, /data/arTeMiDe_Repository/DIS_xSec/RefactorHERMES.f90
+(AV, 2020, APFEL; xSec_point at line 410; the file shows the proton
+setup, the deuteron run is not in the file):
+    xSec = hc2*2*pi*alpha_em^2/(x*Q^4)
+           * [ (1 + (1-y)^2 - 2*x^2*y^2*M^2/Q^2)*F2 - y^2*FL ]
+with target-mass corrections on, target "proton", integrated over the
+(x, Q2) bin with the experiment's cuts (0.1 < y < 0.85, W^2 > 10).
+Consequence for KPC: the theory numerator with proc_id 2001 is F_UU,T only;
+to match the denominator it should be F_UU,T + eps*F_UU,L (artemide
+proc_id 2041). Caveat: the 2020 sources use NNPDF31_nnlo_as_0118; the
+present tables (Multiplicity_norm_byVMoos, 07.2026, "MSHT20nnlo" per the
+comment above) were recomputed by V. Moos, and that code is not on disk.
 """
 
 import sys
