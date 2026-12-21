@@ -171,7 +171,8 @@ theData_A=loadData([
 #### Set to check in the end
 theData_A_candidates=loadData([
                 'A13_Wp-A0','A13_Wm-A0',
-                'A13_Wp-A2','A13_Wm-A2'
+                'A13_Wp-A2','A13_Wm-A2',
+                'A8-A4-00y10_reg','A8-A4-10y20_reg','A8-A4-20y35_reg',
                 ],    
                 ["DataLib/DY/","DataLib/DY_W/","DataLib/DY_angular/"])
 
