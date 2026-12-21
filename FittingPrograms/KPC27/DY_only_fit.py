@@ -40,8 +40,8 @@ else:
 
 harpy.initialize(path_to_constants)
 
-inARRAY_TMDR=[1.5004, 0.073018, 0.038048, 0.0]
-inARRAY_PDF=[0.521462, 0.000206, 0.402948, 7.0219, 1.0, 20.4051, 1.0, 0.000123, 1.1037, 0.660734, 0.0, 0.04]
+inARRAY_TMDR=[1.2, 0.0776185, 0.0286204, 0.228418]
+inARRAY_PDF=[0.658882, 0.342487, 0.615768, 5.48631, 45.3501, 0.861241, 0.0396983, 7.65184, 0.0, 1.0, 0.0, 0.04]
 inARRAY_FF=[0.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0,0.0,0.0,0.0,0.0]
 
 
@@ -99,6 +99,14 @@ def cutFuncDY(p):
     return ((delta<0.25 and p["qT_avg"]<10.) or (delta<0.25 and par/err*delta**2<1)) , p
 
 #%%
+def makeWeight(p):
+    p["ps_def"]=p["ps_def_weight"]
+    p["h_1"]=p["h_1_weight"]
+    p["h_2"]=p["h_2_weight"]
+    p["proc_id"]=p["proc_id_weight"]
+    return True, p
+
+#%%
 ### Main set to fit
 theData=loadData([
                 'CDF1', 'CDF2', 'D01', 'D02','D02m',
@@ -107,14 +115,15 @@ theData=loadData([
                 'CMS13-00y04','CMS13-04y08','CMS13-08y12','CMS13-12y16','CMS13-16y24',                
                 'CMS13_dQ_106to170','CMS13_dQ_170to350','CMS13_dQ_350to1000',
                 'LHCb7', 'LHCb8', 'LHCb13_dy', 'LHCb5',
+                'A7_W-combined','CMS8_W-electron', 'CMS8_W-muon',
                 'PHE200', 'STAR510', 
                 'E288-200', 'E288-300', 'E288-400', 
                 'E772',
                 'E605',
-                'E537-dQ',
-                'A7_W-combined','CMS8_W-electron', 'CMS8_W-muon',                
+                'E537-dQ'                
                 ],    
                 ["DataLib/DY/","DataLib/DY_W/","DataLib/DY_angular/"])
+
 #### Set to check in the end
 theData_candidates=loadData([                
                 "A7-00y10", "A7-10y20", "A7-20y24",
@@ -149,57 +158,68 @@ print(setDY_candidates)
 print(setDY_excluded)
 
 #%%
+import copy
+### Main set to fit A4
+theData_A=loadData([
+                'A8-A4-00y10','A8-A4-10y20','A8-A4-20y35',
+                'CMS13-A4',
+                'CMS8-A4-00y10', 'CMS8-A4-10y21',
+                'A13_Wp-A4','A13_Wm-A4'
+                ],    
+                ["DataLib/DY/","DataLib/DY_W/","DataLib/DY_angular/"])
+
+#### Set to check in the end
+theData_A_candidates=loadData([
+                'A13_Wp-A0','A13_Wm-A0',
+                'A13_Wp-A2','A13_Wm-A2'
+                ],    
+                ["DataLib/DY/","DataLib/DY_W/","DataLib/DY_angular/"])
+
+
+setDYA=theData_A.cut(cutFuncDY) 
+setDYA.prepare()
+
+setDYA_w=copy.deepcopy(setDYA)
+setDYA_w=setDYA_w.cut(makeWeight) 
+setDYA_w.prepare()
+
+setDYA_candidates=theData_A_candidates.cut(cutFuncDY) 
+setDYA_candidates.prepare()
+
+
+print(setDYA)
+print(setDYA_candidates)
+
+#%%
+harpy.setNPparameters_TMDR(inARRAY_TMDR)
+harpy.setNPparameters_uTMDPDF(inARRAY_PDF)
+
 Cerynia.harpyInterface.print_chi2_table(setDY,sys_shift=True)
 Cerynia.harpyInterface.print_chi2_table(setDY_candidates,sys_shift=True)
+#%%
+weightA=Cerynia.harpyInterface.compute_weight(setDYA)
+weightA_c=Cerynia.harpyInterface.compute_weight(setDYA_candidates)
+
+Cerynia.harpyInterface.print_chi2_table(setDYA,sys_shift=True,weights=weightA)
+Cerynia.harpyInterface.print_chi2_table(setDYA_candidates,sys_shift=True,weights=weightA_c)
 
 #%%
-#---- start from ART25 (= inARRAY_TMDR + inARRAY_PDF)
-inARRAY_TMDR=[1.500, 0.066, 0.025, 0.23]
-inARRAY_PDF=[0.521462, 3.5, 0.402948, 3.5, 1.0, 3.5, 1.0, 3.5, 1.1037, 0.660734, 0.0, 0.04]
-initialValues=(inARRAY_TMDR+inARRAY_PDF)
-
-#---- start from t18 (sech kernel, KPC, chi2 = 669.91)
-inARRAY_TMDR=[1.5, 0.06311, 0.023511, 0.215817]
-inARRAY_PDF=[0.655425, 0.309129, 0.601681, 5.596, 1.0, 44.6743, 1.0, 0.795884, 0.035469, 6.855, 0.0, 0.04]
-initialValues=(inARRAY_TMDR+inARRAY_PDF)
-
-initialErrors=(0.1,0.1,0.1,0.1,
-                0.1,  1.0, 0.1,  1.0,
-                0.1,  1.0, 0.1,  1.0,
-                0.1,  1.0, 10.,  1.)
-
-#searchLimits=((1.0,2.5),(0.005,0.11) ,(0.0,.2), (-5.,5.),
-#              (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
-#              (-100.,100.), (0.0001,100.),(-100.,100.),(0.0001,100.),
-#              (0.0001,100.), (0.0001,100.),(0.,100.),(0.04,100.))
-searchLimits=((1.0,2.5),(0.005,0.3) ,(-0.05,0.2), (0.005,3.),
-              (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
-              (-100.,100.), (0.0001,100.),(-100.,100.),(0.0001,100.),
-              (0.0001,100.), (0.0001,100.),(0.,100.),(0.04,100.))
-
-# True= FIT; False=FIX  (as in ART25 DYonly-fit)
-paramToMin=numpy.array((False, True, True, True,
-                      True, True, True,True,
-                      False, True, False, True,
-                      True, True, False, False))
-
-#%%
-#---- start for KPC27 fNP (p=1), matched to t18
-inARRAY_TMDR=[1.5, 0.06311, 0.023511, 0.215817]
-inARRAY_PDF=[0.653, 0.6278, 0.5841, 7.9534, 53.5472, 1.4571, 0.0216, 8.241, 0.8059, 1.0, 0.0, 0.04]
+inARRAY_TMDR=[1.2, 0.0776185, 0.0286204, 0.228418]
+inARRAY_PDF=[0.658882, 0.342487, 0.615768, 5.48631, 45.3501, 0.861241, 0.0396983, 7.65184, 0.0, 1.0, 0.0, 0.04]
 initialValues=(inARRAY_TMDR+inARRAY_PDF)
 
 searchLimits=((1.0,2.5),(0.005,0.3) ,(-0.05,0.2), (0.005,3.),
               (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
               (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
-              (0.0001,100.), (0.25,30.),(0.,100.),(0.04,100.))
+              (0.,100.), (0.25,30.),(0.,1.),(0.04,100.))
 
+# True=Fit; False=FIX 
 paramToMin=numpy.array((False, True, True, True,
                       True, True, True, True,
                       True, True, True, True,
-                      True, False, False, False))
+                      False, False, False, False))
 
-scale=numpy.array([1, 0.02, 0.0094, 0.16, 0.33, 0.31, 0.29, 4.0, 10, 0.73, 0.05, 4.1, 0.4, 1, 1, 1])[paramToMin]
+scale=numpy.array([1, 0.02062, 0.01133, 0.1566, 0.3076, 0.8814, 0.3085, 8.594, 10, 1.288, 0.07402, 10, 1, 1, 1, 1])[paramToMin]
 
 #%%
 #### This function estimates the possible initial scale of the paramter variation.
@@ -286,7 +306,7 @@ def start_run():
     with open(logFile,"a") as f:
         f.write(f"# --- new run {time.strftime('%Y-%m-%d %H:%M:%S')} ---\n")
         f.write(",".join(["call","chi2","time"]
-                         +[f"{s.name}(N={s.numberOfPoints})" for s in setFIT]
+                         +[f"{s.name}(N={s.numberOfPoints})" for s in list(setFIT)+list(setA)]
                          +[f"p{i}" for i in range(len(x0_full))])+"\n")
         
 ### end of a run: DFO-LS exit status, number of calls, best chi2, total time
@@ -301,8 +321,14 @@ def end_run(soln, totalTime):
 #######################################
 
 ### data set used in the fit
-setFIT=setDY
-totN=setFIT.numberOfPoints
+setFIT  = setDY
+setA    = setDYA
+### expensive A/weight tasks FIRST: artemide runs the list with OpenMP SCHEDULE(DYNAMIC) in order,
+### so they start first and the cheap DY partitions fill the tail
+setCALC = setA + setDYA_w + setFIT
+N_fit   = setFIT.numberOfPoints
+N_A     = setA.numberOfPoints
+totN    = N_fit + N_A
 
 def resid_DY(u):
     """scaled free parameters u -> residual vector (chi2 = sum(r**2))"""
@@ -314,9 +340,20 @@ def resid_DY(u):
     harpy.setNPparameters_TMDR(list(x[0:4]))
     harpy.setNPparameters_uTMDPDF(list(x[4:16]))
 
-    YY=Cerynia.harpyInterface.xsec(setFIT)
-    r=setFIT.residuals(YY)
-    ch2, ch2_list = setFIT.chi2(YY)
+    ### just DY
+    #YY=Cerynia.harpyInterface.xsec(setFIT)
+    #r=setFIT.residuals(YY)
+    #ch2, ch2_list = setFIT.chi2(YY)
+    
+    ### DY+A
+    YY  = Cerynia.harpyInterface.xsec(setCALC)
+    YA  = YY[:N_A] / YY[N_A:2*N_A]
+    YDY = YY[2*N_A:]
+    r = numpy.concatenate([setFIT.residuals(YDY), setA.residuals(YA)])
+    ch2_dy, ch2_list_dy = setFIT.chi2(YDY)
+    ch2_a,  ch2_list_a  = setA.chi2(YA)
+    ch2      = ch2_dy + ch2_a
+    ch2_list = ch2_list_dy + ch2_list_a
 
     endT=time.time()
     
@@ -364,6 +401,7 @@ print([round(v,1 if v >100 else 4 if v>1 else 6) for v in x_best])
 harpy.setNPparameters_TMDR(list(x_best[0:4]))
 harpy.setNPparameters_uTMDPDF(list(x_best[4:16]))
 Cerynia.harpyInterface.print_chi2_table(setFIT,sys_shift=True)
+Cerynia.harpyInterface.print_chi2_table(setA,sys_shift=True,weights=Cerynia.harpyInterface.compute_weight(setA))
 
 ### candidates at the best point: printed as usual, and the same table is also
 ### written into this run's block of the log (lines start with "#", as the other comment lines)
@@ -371,6 +409,8 @@ import io, contextlib
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     Cerynia.harpyInterface.print_chi2_table(setDY_candidates,sys_shift=True)
+    Cerynia.harpyInterface.print_chi2_table(setDYA_candidates,sys_shift=True,
+                                            weights=Cerynia.harpyInterface.compute_weight(setDYA_candidates))
 print(buf.getvalue(), end="")
 with open(logFile, "a") as f:
     f.write(f"# --- candidates at the best point {time.strftime('%Y-%m-%d %H:%M:%S')} ---\n")

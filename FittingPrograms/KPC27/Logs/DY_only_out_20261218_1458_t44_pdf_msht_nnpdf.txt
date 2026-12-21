@@ -1,0 +1,1886 @@
+ aTMDe_setup: Reading setup file ...
+        path:[33m/data/arTeMiDe_Repository/Cerynia/FittingPrograms/KPC27/INI/ART25_DY_KPC_4.atmde[0m
+ [32;1maTMDe_setup: constants-file loaded sucessfully.[0m
+ aTMDe_setup: Creating setup file ...
+ aTMDe_setup: Constans file is made.
+ artemide.control: initialization file is read. Initialization of modules ... 
+ --------------------------------------------- 
+ artemide.QCDinput: initialization started ... 
+[33m----- Loading Alpha_s from MSHT20xNNPDF40_NNLO[0m
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ AlphaS_Qs values parsed succesfully
+ AlphaS_Vals values parsed succesfully
+AlphaS prepared with Effective LambdaQCD =   0.329125
+[33m----- Alpha_s from MSHT20xNNPDF40_NNLO loaded. [0m[34m[ 10.5281/zenodo.13730691][0m
+[33m----- Loading PDF from MSHT20xNNPDF40_NNLO[0m
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :[0m ... ignore
+ Info-file for MSHT20xNNPDF40_NNLO parsed successfully
+ MSHT20xNN.reader: replica    0 of MSHT20xNNPDF40_NNLO loaded.
+[33m----- PDF MSHT20xNNPDF40_NNLO loaded. [0m[34m[ 10.5281/zenodo.13730691][0m
+[33m----- Loading PDF from MAPFF10NNLOPIp_extended[0m
+ [31mUnknown entry in LHAPDF-info file :SetType[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :ThresholdUp[0m ... ignore
+ Info-file for MAPFF10NNLOPIp_extended parsed successfully
+ MAPFF10NN.reader: replica    0 of MAPFF10NNLOPIp_extended loaded.
+[33m----- PDF MAPFF10NNLOPIp_extended loaded. [0m[34m[ arXiv:xxxx.xxxxx][0m
+[33m----- Loading PDF from MAPFF10NNLOKAp_extended[0m
+ [31mUnknown entry in LHAPDF-info file :SetType[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :ThresholdUp[0m ... ignore
+ Info-file for MAPFF10NNLOKAp_extended parsed successfully
+ MAPFF10NN.reader: replica    0 of MAPFF10NNLOKAp_extended loaded.
+[33m----- PDF MAPFF10NNLOKAp_extended loaded. [0m[34m[ arXiv:xxxx.xxxxx][0m
+ [32m----- arTeMiDe.QCDinput v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.EWinput: initialization started ... 
+ [32m----- arTeMiDe.EWinput v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDPDFv3.06: initialization started ... 
+ Initialization of tables for Hankel transform over grid is done for uTMDPDF
+ [36m>>>  The model for uTMDPDF for ART23   <<<[0m
+ [32m----- arTeMiDe.uTMDPDF_model : .... initialized[0m
+ uTMDPDF: Ogata tables (transformation order    0) are prepared
+ TMDR Order set: N4LO
+ [36m>>>  The model for TMD evolution is ART23. Please, cite [1907.10356]&[2305.????]   <<<[0m
+ [32m----- arTeMiDe.TMDR v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDPDF_OPE v3.00: initialization started ... 
+ uTMDPDF_OPE Order set: N3LO
+ uTMDPDF_OPE Large-X order set: N3LO
+ uTMDPDF_OPE: optGrid is built  (  4 x  8)x(  6 x  8)  calc.time=  0.14s. 
+ [32m----- arTeMiDe.uTMDPDF_OPE v3.00: .... initialized[0m
+  
+ [32m----- arTeMiDe.uTMDPDF v3.06: .... initialized[0m
+DataMultiSet.cut: all points removed from set 'CMS8_full_dy' -- dropped.
+<DataMultiSet: 33 sets, DY, 691 points, prepared>
+<DataMultiSet: 13 sets, DY, 165 points, prepared>
+<DataMultiSet: 6 sets, DY, 36 points, prepared>
+name               |     N |    chi^2/N | sys.shift% |
+-------------------+-------+------------+------------+
+CDF1               |    33 |      1.679 |      5.704 |
+CDF2               |    45 |      9.628 |     -0.172 |
+D01                |    16 |      2.084 |     -2.696 |
+D02                |     9 |      2.918 |      0.000 |
+D02m               |     4 |      2.979 |      0.773 |
+A8-46Q66           |     5 |     12.087 |     -4.714 |
+A8-116Q150         |     9 |      1.426 |     -2.260 |
+A8_full_dy         |    39 |     18.944 |     -0.374 |
+CMS7               |     8 |      2.465 |      0.000 |
+CMS8               |     8 |      0.743 |      0.000 |
+CMS13-00y04        |    10 |      6.138 |      0.008 |
+CMS13-04y08        |    12 |      2.358 |     -0.636 |
+CMS13-08y12        |    13 |      1.902 |     -0.796 |
+CMS13-12y16        |    14 |      0.651 |     -0.436 |
+CMS13-16y24        |    15 |      0.407 |     -0.674 |
+CMS13_dQ_106to170  |    10 |      4.290 |     -1.714 |
+CMS13_dQ_170to350  |    11 |      1.004 |     -1.400 |
+CMS13_dQ_350to1000 |    12 |      0.849 |     -1.228 |
+LHCb7              |    10 |      2.410 |      0.172 |
+LHCb8              |     9 |      3.100 |      0.269 |
+LHCb13_dy          |    49 |      2.185 |      2.150 |
+LHCb5              |    10 |      1.110 |      3.662 |
+PHE200             |     3 |      9.420 |    -38.910 |
+STAR510            |    11 |      2.367 |      8.400 |
+E288-200           |    43 |     11.044 |     17.252 |
+E288-300           |    53 |     15.901 |      9.717 |
+E288-400           |    79 |     84.434 |      2.555 |
+E772               |    35 |      2.573 |     18.666 |
+E605               |    53 |      4.490 |     15.355 |
+E537-dQ            |    57 |      1.929 |     14.304 |
+A7_W-combined      |     2 |      3.927 |      0.000 |
+CMS8_W-electron    |     2 |      4.807 |      0.000 |
+CMS8_W-muon        |     2 |      1.536 |      0.000 |
+-------------------+-------+------------+------------+
+Total              |   691 |     14.852 |            |
+Computation time: 10.7623 s
+name          |     N |    chi^2/N | sys.shift% |
+--------------+-------+------------+------------+
+A7-00y10      |     5 |     98.976 |     -0.073 |
+A7-10y20      |     5 |     80.692 |      0.117 |
+A7-20y24      |     8 |     10.033 |      0.085 |
+A8-00y04      |     5 |     99.234 |     -0.661 |
+A8-04y08      |     5 |    133.298 |     -0.706 |
+A8-08y12      |     5 |    114.358 |     -0.217 |
+A8-12y16      |     5 |     93.768 |     -0.526 |
+A8-16y20      |     5 |     61.704 |      0.610 |
+A8-20y24      |     5 |     16.004 |      1.167 |
+A7_W-electron |     2 |      4.153 |      0.000 |
+A7_W-muon     |     2 |      2.256 |      0.000 |
+A13-norm      |     5 |    743.544 |     -0.017 |
+E537-dxF      |   108 |      1.416 |     32.736 |
+--------------+-------+------------+------------+
+Total         |   165 |     45.175 |            |
+Computation time: 3.0031 s
+run_variants: initialValues = [1.5, 0.0564226, 0.0244435, 0.238069, 0.790568, 0.0001, 0.664768, 8.55229, 44.4651, 1.35011, 0.0322029, 5.57384, 1.01559, 1, 0, 0.04]
+run_variants: free = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+call    1   chi2/N = 1.1018   time = 11.6 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    2   chi2/N = 1.1031   time = 11.6 s
+    np set =[     1.5,   0.0583,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    3   chi2/N = 1.1166   time = 11.8 s
+    np set =[     1.5,  0.05642,  0.02537,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    4   chi2/N = 1.1060   time = 11.8 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2548,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    5   chi2/N = 1.1032   time = 11.7 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.8248,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    6   chi2/N = 1.1098   time = 11.6 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.1426,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    7   chi2/N = 1.1049   time = 11.7 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6984,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    8   chi2/N = 1.1098   time = 11.9 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    9.552,    44.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call    9   chi2/N = 1.1012   time = 11.8 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    45.47,     1.35,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call   10   chi2/N = 1.1090   time = 12.1 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,    1.516,   0.0322,    5.574,    1.016,        1,        0,     0.04]
+call   11   chi2/N = 1.1034   time = 11.8 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,  0.03824,    5.574,    1.016,        1,        0,     0.04]
+call   12   chi2/N = 1.1004   time = 11.6 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    6.574,    1.016,        1,        0,     0.04]
+call   13   chi2/N = 1.1063   time = 11.8 s
+    np set =[     1.5,  0.05642,  0.02444,   0.2381,   0.7906,   0.0001,   0.6648,    8.552,    44.47,     1.35,   0.0322,    5.574,    1.172,        1,        0,     0.04]
+ Run  Iter     Obj       Grad     Delta      rho     Evals 
+  1     1    7.60e+02  1.12e+02  1.00e-01  1.00e-01   13   
+  
+ TMDF   : Ogata tables (transformation order    0) are prepared
+ [32m----- arTeMiDe.TMDF v3.04: .... initialized[0m
+  
+     artemide.TMDX_DY: parallel evaluation of cross-sections is to be used
+     artemide.TMDX_DY: number of threads for parallel evaluation is set to           16
+ .. initializing TMDX_DY_bin (from TMDX-DY)
+ .. initializing TMDX_DY_point (from TMDX-DY-bin)
+     artemide.TMDX_DY: the used order is N4LO
+ [36m    artemide.TMDX_DY: using TMD factorization with KPC[0m
+ [36m                      Please, cite [2307.13054][0m
+ .. initializing TMDF (from TMDX-DY-1pt)
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+ [31m--   TMDF_KPC is in the approximate integration mode  --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m--   INTEGRATION_MODE in TMDF_KPC.f90, and recompile  --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMDF-KPC v3.06: .... initialized[0m
+  
+ [32m----- arTeMiDe.TMD_DY_1pt v3.05: .... initialized[0m
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+ [31m--   TMDX_DY is in the approximate integration mode   --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m-- INTEGRATION_MODE in TMDX_DY_bin.f90, and recompile --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMD_DY_bin v3.05: .... initialized[0m
+ [32m----- arTeMiDe.TMD_DY v3.05: .... initialized[0m
+  artemide.control: Total number of NP parameters:          16
+artemide.control: set scale variations (c1,c2,c3,c4)= ( 1.00 1.00 1.00 1.00)
+ [33muTMDPDF: c4-variation is ignored. c4= 1.000000000    [0m
+ [33mTMDR: c1-variation is ignored. c1= 1.000000000    [0m
+ TMDX_DY: c2 scale reset:   1.0000000000000000     
+ [32;1m artemide.control: initialization done.[0m
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ [31;1mERROR: artemide.aTMDe-control: attempt to set NP-parameters for uTMDFF, while uTMDFF module is not included in the current setup[0m
+ [31mNOTHING IS DONE[0m
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+call   14   chi2/N = 1.0919   time = 11.6 s
+    np set =[     1.5,  0.05678,  0.02388,   0.2351,   0.7931,   0.0001,   0.6643,    7.951,    44.47,    1.302,  0.03111,    6.751,    1.048,        1,        0,     0.04]
+  1     2    7.54e+02  3.96e+01  4.00e-01  1.00e-01   14   
+call   15   chi2/N = 1.0855   time = 11.7 s
+    np set =[     1.5,  0.05551,  0.02202,   0.2478,   0.7934,   0.0001,   0.6537,     6.76,    43.62,    1.097,  0.01996,    8.228,    1.247,        1,        0,     0.04]
+  1     3    7.50e+02  2.77e+01  4.00e-01  1.00e-01   15   
+call   16   chi2/N = 1.0863   time = 11.6 s
+    np set =[     1.5,  0.05562,  0.02251,    0.253,   0.7953,   0.0001,   0.6803,    6.803,    43.35,   0.8803,  0.01793,    8.738,    1.327,        1,        0,     0.04]
+  1     4    7.50e+02  2.59e+01  1.85e-01  1.00e-01   16   
+call   17   chi2/N = 1.0858   time = 11.7 s
+    np set =[     1.5,  0.05511,  0.02119,    0.253,   0.7946,   0.0001,   0.6306,    6.823,    42.75,    1.221,  0.01717,    8.535,     1.15,        1,        0,     0.04]
+  1     5    7.50e+02  2.83e+01  1.00e-01  1.00e-01   17   
+call   18   chi2/N = 1.0867   time = 11.7 s
+    np set =[     1.5,   0.0551,  0.02187,   0.2509,   0.7926,   0.0001,   0.6507,     6.92,    44.43,    1.117,    0.018,    8.461,    1.225,        1,        0,     0.04]
+  1     6    7.50e+02  4.77e+01  5.00e-02  1.00e-02   18   
+call   19   chi2/N = 1.0845   time = 11.8 s
+    np set =[     1.5,  0.05531,  0.02183,   0.2469,   0.7921,   0.0001,   0.6533,    6.737,    43.46,    1.071,  0.02197,    8.062,    1.249,        1,        0,     0.04]
+  1     7    7.49e+02  1.50e+01  5.00e-02  1.00e-02   19   
+call   20   chi2/N = 1.0842   time = 11.7 s
+    np set =[     1.5,  0.05514,  0.02176,   0.2455,   0.7931,   0.0001,   0.6563,    6.617,    43.11,    1.072,  0.02348,    7.904,    1.253,        1,        0,     0.04]
+  1     8    7.49e+02  1.04e+01  5.00e-02  1.00e-02   20   
+call   21   chi2/N = 1.0839   time = 11.7 s
+    np set =[     1.5,  0.05545,  0.02174,   0.2457,   0.7883,   0.0001,   0.6542,    6.726,    42.73,    1.064,   0.0242,     7.75,    1.261,        1,        0,     0.04]
+  1     9    7.49e+02  1.06e+01  2.00e-01  1.00e-02   21   
+call   22   chi2/N = 1.0840   time = 11.7 s
+    np set =[     1.5,  0.05674,   0.0216,   0.2563,   0.7796,   0.0001,   0.6522,    6.557,    41.08,    1.034,   0.0242,    7.381,    1.207,        1,        0,     0.04]
+call   23   chi2/N = 1.0918   time = 11.8 s
+    np set =[     1.5,  0.05595,  0.02157,   0.2474,   0.7948,  0.02694,   0.6605,    6.833,    42.77,    1.087,  0.02538,    7.938,    1.277,        1,        0,     0.04]
+  1    10    7.49e+02  1.22e+01  1.00e-01  1.00e-02   23   
+call   24   chi2/N = 1.0836   time = 11.7 s
+    np set =[     1.5,   0.0553,  0.02178,   0.2364,   0.7909,   0.0001,   0.6618,    6.611,    42.04,     1.09,  0.02558,    7.981,    1.248,        1,        0,     0.04]
+  1    11    7.49e+02  1.41e+01  1.00e-01  1.00e-02   24   
+call   25   chi2/N = 1.0831   time = 11.6 s
+    np set =[     1.5,  0.05491,  0.02184,    0.237,   0.8128,   0.0001,   0.6487,    6.682,    41.56,    1.054,  0.02598,    7.767,    1.284,        1,        0,     0.04]
+  1    12    7.48e+02  5.01e+00  4.00e-01  1.00e-02   25   
+call   26   chi2/N = 1.0822   time = 11.9 s
+    np set =[     1.5,  0.05339,  0.02131,   0.2373,   0.8218,   0.0001,   0.6617,    6.564,    39.43,   0.9675,  0.02603,    7.604,     1.33,        1,        0,     0.04]
+  1    13    7.48e+02  1.26e+01  9.91e-01  1.00e-02   26   
+call   27   chi2/N = 1.0819   time = 11.6 s
+    np set =[     1.5,  0.05219,  0.02093,   0.2387,   0.8102,   0.0001,   0.6871,     6.59,    38.76,   0.8905,   0.0263,    7.299,    1.368,        1,        0,     0.04]
+  1    14    7.48e+02  9.48e+00  1.98e+00  1.00e-02   27   
+call   28   chi2/N = 1.0818   time = 11.6 s
+    np set =[     1.5,  0.05206,  0.02086,   0.2395,   0.8037,   0.0001,   0.6944,    6.609,     38.7,   0.8803,  0.02642,    7.229,    1.371,        1,        0,     0.04]
+  1    15    7.48e+02  9.88e+00  9.91e-01  1.00e-02   28   
+call   29   chi2/N = 1.0837   time = 11.9 s
+    np set =[     1.5,  0.05195,  0.02089,   0.2371,    0.801,   0.1144,   0.6908,     6.58,    38.71,   0.8526,  0.02582,     7.15,    1.345,        1,        0,     0.04]
+  1    16    7.48e+02  7.69e+00  9.91e-02  1.00e-02   29   
+call   30   chi2/N = 1.0822   time = 11.8 s
+    np set =[     1.5,  0.05197,  0.02091,   0.2405,   0.8021, 0.004072,   0.6937,    6.569,    38.69,   0.8887,  0.02665,     7.27,     1.38,        1,        0,     0.04]
+  1    17    7.48e+02  8.29e+00  1.50e-02  1.00e-02   30   
+call   31   chi2/N = 1.0818   time = 11.7 s
+    np set =[     1.5,  0.05205,  0.02088,   0.2394,   0.8065,   0.0001,   0.6923,    6.616,    38.71,   0.8797,  0.02646,    7.187,    1.371,        1,        0,     0.04]
+  1    18    7.48e+02  1.22e+01  4.57e-02  1.00e-02   31   
+call   32   chi2/N = 1.0820   time = 11.6 s
+    np set =[     1.5,  0.05199,  0.02097,   0.2373,   0.8106,   0.0001,   0.6913,    6.592,    38.81,   0.8893,  0.02694,    7.094,     1.38,        1,        0,     0.04]
+call   33   chi2/N = 1.0819   time = 11.8 s
+    np set =[     1.5,  0.05206,  0.02093,    0.239,   0.8048, 0.001186,   0.6917,    6.814,    38.67,   0.8862,  0.02629,    7.171,    1.379,        1,        0,     0.04]
+  1    19    7.48e+02  1.89e+01  2.29e-02  1.00e-02   33   
+call   34   chi2/N = 1.0818   time = 11.7 s
+    np set =[     1.5,  0.05195,  0.02094,   0.2403,   0.8079,   0.0001,    0.694,    6.745,     38.7,   0.8825,  0.02679,    7.192,    1.351,        1,        0,     0.04]
+call   35   chi2/N = 1.0819   time = 11.6 s
+    np set =[     1.5,  0.05202,  0.02087,   0.2396,   0.8071, 0.001143,   0.6932,    6.604,     38.7,   0.8898,  0.02607,    7.167,     1.37,        1,        0,     0.04]
+  1    20    7.48e+02  1.36e+01  1.00e-02  1.00e-02   35   
+call   36   chi2/N = 1.0817   time = 11.8 s
+    np set =[     1.5,  0.05195,  0.02085,   0.2398,   0.8065,   0.0001,   0.6916,    6.653,    38.72,   0.8851,  0.02623,    7.189,    1.366,        1,        0,     0.04]
+  1    21    7.47e+02  9.95e+00  1.00e-02  1.00e-02   36   
+call   37   chi2/N = 1.0817   time = 11.7 s
+    np set =[     1.5,  0.05191,  0.02082,   0.2408,   0.8074,   0.0001,   0.6912,    6.688,    38.71,   0.8885,  0.02598,    7.199,    1.361,        1,        0,     0.04]
+  1    22    7.47e+02  1.05e+01  4.00e-02  1.00e-02   37   
+call   38   chi2/N = 1.0815   time = 12.1 s
+    np set =[     1.5,  0.05175,  0.02072,   0.2443,   0.8097,   0.0001,   0.6883,    6.732,    38.61,   0.9003,  0.02466,    7.231,    1.338,        1,        0,     0.04]
+  1    23    7.47e+02  1.01e+01  1.60e-01  1.00e-02   38   
+call   39   chi2/N = 1.0816   time = 11.9 s
+    np set =[     1.5,  0.05162,  0.01986,   0.2513,   0.8056,   0.0001,   0.6638,    6.673,    38.06,   0.9897,  0.02251,    7.172,    1.286,        1,        0,     0.04]
+call   40   chi2/N = 1.0819   time = 11.7 s
+    np set =[     1.5,   0.0516,  0.02067,   0.2407,   0.8145, 0.001824,   0.6895,    6.748,    38.46,   0.9063,  0.02465,    7.513,     1.34,        1,        0,     0.04]
+  1    24    7.47e+02  1.14e+01  8.00e-02  1.00e-02   40   
+call   41   chi2/N = 1.0813   time = 11.7 s
+    np set =[     1.5,  0.05182,  0.02052,   0.2523,   0.8064,   0.0001,   0.6846,    6.659,    38.97,   0.8578,   0.0225,    7.224,    1.354,        1,        0,     0.04]
+  1    25    7.47e+02  8.99e+00  8.00e-02  1.00e-02   41   
+call   42   chi2/N = 1.0814   time = 11.8 s
+    np set =[     1.5,  0.05227,  0.02053,   0.2552,   0.8018,   0.0001,   0.6823,    6.664,    38.89,   0.8685,  0.02171,    7.299,    1.333,        1,        0,     0.04]
+call   43   chi2/N = 1.0816   time = 11.7 s
+    np set =[     1.5,  0.05186,  0.02058,   0.2529,   0.8092, 0.006709,    0.681,    6.645,    39.03,   0.8702,  0.02274,     7.26,    1.361,        1,        0,     0.04]
+  1    26    7.47e+02  8.58e+00  4.00e-02  1.00e-02   43   
+call   44   chi2/N = 1.0812   time = 11.5 s
+    np set =[     1.5,  0.05145,  0.02048,   0.2539,   0.8083,   0.0001,   0.6878,    6.712,    38.76,   0.8347,  0.02238,    7.057,    1.365,        1,        0,     0.04]
+  1    27    7.47e+02  9.68e+00  1.60e-01  1.00e-02   44   
+call   45   chi2/N = 1.0811   time = 11.8 s
+    np set =[     1.5,  0.05038,  0.02015,   0.2558,    0.814,   0.0001,   0.7016,    6.576,    37.62,     0.73,  0.02252,    6.859,    1.424,        1,        0,     0.04]
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+call   46   chi2/N = 1.0815   time = 11.7 s
+    np set =[     1.5,  0.05032,  0.02017,   0.2548,   0.8125,  0.02808,   0.6999,    6.555,    37.62,   0.7187,  0.02232,    6.842,    1.414,        1,        0,     0.04]
+  1    28    7.47e+02  2.09e+01  8.00e-02  1.00e-02   46   
+call   47   chi2/N = 1.0815   time = 11.7 s
+    np set =[     1.5,  0.05001,  0.02001,   0.2572,   0.7991,   0.0001,   0.7173,    6.763,    37.76,   0.7716,  0.02284,    6.799,    1.393,        1,        0,     0.04]
+call   48   chi2/N = 1.0815   time = 11.6 s
+    np set =[     1.5,  0.05042,  0.02026,    0.256,   0.8159, 0.006089,   0.7062,    6.593,    37.65,   0.7255,  0.02193,     6.93,    1.432,        1,        0,     0.04]
+  1    29    7.47e+02  1.66e+01  4.00e-02  1.00e-02   48   
+call   49   chi2/N = 1.0812   time = 11.7 s
+    np set =[     1.5,  0.05022,  0.02028,   0.2522,   0.8167,   0.0001,    0.702,    6.651,     37.7,   0.7634,  0.02254,    6.981,    1.404,        1,        0,     0.04]
+call   50   chi2/N = 1.0814   time = 11.7 s
+    np set =[     1.5,  0.05044,  0.02012,   0.2562,   0.8175, 0.002836,   0.7038,    6.484,    37.63,   0.7329,  0.02264,    6.809,    1.409,        1,        0,     0.04]
+  1    30    7.47e+02  1.40e+01  2.00e-02  1.00e-02   50   
+call   51   chi2/N = 1.0811   time = 11.7 s
+    np set =[     1.5,  0.05045,  0.02014,   0.2557,   0.8143,   0.0001,   0.6985,    6.693,     37.6,   0.7356,   0.0227,    6.747,     1.42,        1,        0,     0.04]
+  1    31    7.47e+02  1.14e+01  2.00e-02  1.00e-02   51   
+call   52   chi2/N = 1.0811   time = 11.7 s
+    np set =[     1.5,  0.05044,  0.02012,   0.2552,   0.8144,   0.0001,    0.697,    6.672,    37.79,    0.737,  0.02282,    6.768,    1.423,        1,        0,     0.04]
+call   53   chi2/N = 1.0811   time = 12.2 s
+    np set =[     1.5,  0.05048,  0.02011,   0.2551,    0.814, 0.0002383,   0.6985,    6.667,     37.6,   0.7422,  0.02234,     6.72,    1.425,        1,        0,     0.04]
+  1    32    7.47e+02  1.29e+01  1.00e-02  1.00e-02   53   
+call   54   chi2/N = 1.0811   time = 12.1 s
+    np set =[     1.5,  0.05047,  0.02009,   0.2553,   0.8131,   0.0001,   0.6974,    6.648,     37.6,   0.7419,  0.02254,    6.754,     1.42,        1,        0,     0.04]
+call   55   chi2/N = 1.0811   time = 11.7 s
+    np set =[     1.5,  0.05035,  0.02015,   0.2567,   0.8149, 0.002479,   0.6976,    6.684,    37.61,   0.7422,  0.02259,    6.738,    1.422,        1,        0,     0.04]
+  1    33    7.47e+02  2.90e+01  1.00e-02  1.00e-02   55   
+call   56   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,  0.05045,  0.02018,   0.2553,   0.8137,   0.0001,   0.6987,    6.653,    37.61,   0.7388,   0.0229,    6.688,    1.424,        1,        0,     0.04]
+  1    34    7.47e+02  4.90e+01  1.00e-02  1.00e-02   56   
+call   57   chi2/N = 1.0810   time = 11.8 s
+    np set =[     1.5,   0.0504,   0.0202,   0.2555,   0.8139,   0.0001,   0.6989,    6.648,    37.63,   0.7338,  0.02258,    6.638,    1.418,        1,        0,     0.04]
+  1    35    7.47e+02  1.79e+01  5.00e-03  1.00e-03   57   
+call   58   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,  0.05039,  0.02017,   0.2551,   0.8142,   0.0001,    0.699,    6.649,    37.61,   0.7377,  0.02292,    6.659,    1.426,        1,        0,     0.04]
+call   59   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,  0.05039,  0.02017,   0.2552,   0.8138, 0.0007529,   0.6995,    6.657,    37.61,   0.7389,  0.02293,    6.656,    1.425,        1,        0,     0.04]
+  1    36    7.47e+02  1.27e+01  2.50e-03  1.00e-03   59   
+call   60   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,  0.05041,  0.02019,   0.2551,   0.8143,   0.0001,   0.6991,    6.648,    37.62,   0.7381,  0.02289,    6.645,    1.426,        1,        0,     0.04]
+  1    37    7.47e+02  3.05e+01  2.50e-03  1.00e-03   60   
+call   61   chi2/N = 1.0810   time = 11.6 s
+    np set =[     1.5,   0.0504,  0.02019,   0.2551,   0.8138,   0.0001,    0.699,    6.657,    37.62,   0.7374,  0.02285,    6.646,    1.428,        1,        0,     0.04]
+call   62   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,  0.05041,  0.02018,   0.2551,   0.8143, 0.001428,   0.6991,    6.647,    37.62,   0.7377,  0.02289,    6.644,    1.426,        1,        0,     0.04]
+  1    38    7.47e+02  5.51e+01  1.00e-03  1.00e-03   62   
+call   63   chi2/N = 1.0810   time = 11.8 s
+    np set =[     1.5,   0.0504,  0.02019,   0.2551,   0.8144, 0.0001851,   0.6991,    6.649,    37.62,   0.7389,  0.02288,    6.647,    1.425,        1,        0,     0.04]
+call   64   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,   0.0504,  0.02019,   0.2552,   0.8143, 0.0001102,   0.6993,    6.643,    37.62,   0.7378,  0.02287,     6.65,    1.426,        1,        0,     0.04]
+  1    39    7.47e+02  1.67e+01  1.00e-03  1.00e-03   64   
+call   65   chi2/N = 1.0810   time = 11.6 s
+    np set =[     1.5,  0.05041,  0.02018,   0.2552,   0.8142,   0.0001,    0.699,    6.641,    37.62,   0.7381,  0.02289,    6.642,    1.425,        1,        0,     0.04]
+  1    40    7.47e+02  1.47e+01  1.00e-03  1.00e-03   65   
+call   66   chi2/N = 1.0810   time = 11.7 s
+    np set =[     1.5,  0.05041,  0.02018,   0.2552,   0.8142,   0.0001,   0.6991,    6.643,    37.62,   0.7371,   0.0229,    6.638,    1.424,        1,        0,     0.04]
+  1    41    7.47e+02  1.24e+01  1.00e-03  1.00e-03   66   
+call   67   chi2/N = 1.0809   time = 11.6 s
+    np set =[     1.5,  0.05041,  0.02018,   0.2553,   0.8142,   0.0001,   0.6991,    6.645,    37.62,   0.7367,  0.02291,    6.635,    1.424,        1,        0,     0.04]
+  1    42    7.47e+02  1.20e+01  4.00e-03  1.00e-03   67   
+call   68   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05041,  0.02018,   0.2558,   0.8144,   0.0001,   0.6991,    6.649,    37.62,   0.7353,  0.02288,    6.616,    1.421,        1,        0,     0.04]
+  1    43    7.47e+02  1.14e+01  1.60e-02  1.00e-03   68   
+call   69   chi2/N = 1.0809   time = 11.6 s
+    np set =[     1.5,  0.05042,  0.02016,   0.2578,   0.8148,   0.0001,    0.699,    6.661,    37.59,   0.7305,  0.02272,    6.534,    1.415,        1,        0,     0.04]
+  1    44    7.47e+02  2.50e+01  1.60e-02  1.00e-03   69   
+call   70   chi2/N = 1.0810   time = 11.9 s
+    np set =[     1.5,  0.05033,  0.02024,   0.2582,   0.8157,   0.0001,   0.7007,    6.638,    37.63,   0.7258,  0.02326,    6.518,     1.41,        1,        0,     0.04]
+call   71   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05043,  0.02017,   0.2577,   0.8145, 0.0001601,   0.6994,    6.657,    37.56,   0.7293,  0.02273,    6.527,    1.414,        1,        0,     0.04]
+  1    45    7.47e+02  2.50e+01  8.00e-03  1.00e-03   71   
+call   72   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05048,  0.02015,   0.2577,   0.8145,   0.0001,   0.6991,    6.681,    37.64,   0.7229,  0.02284,    6.523,    1.415,        1,        0,     0.04]
+call   73   chi2/N = 1.0809   time = 11.8 s
+    np set =[     1.5,  0.05044,  0.02017,    0.258,   0.8146, 0.0001047,   0.6989,    6.664,    37.59,   0.7312,  0.02275,    6.547,    1.415,        1,        0,     0.04]
+  1    46    7.47e+02  3.18e+01  4.00e-03  1.00e-03   73   
+call   74   chi2/N = 1.0809   time = 11.6 s
+    np set =[     1.5,  0.05043,  0.02015,   0.2579,   0.8141,   0.0001,   0.6987,    6.635,     37.6,   0.7316,  0.02276,    6.524,    1.415,        1,        0,     0.04]
+call   75   chi2/N = 1.0809   time = 11.9 s
+    np set =[     1.5,  0.05041,  0.02016,   0.2579,   0.8148, 0.0003008,   0.6988,    6.656,    37.59,   0.7283,  0.02273,    6.542,    1.416,        1,        0,     0.04]
+  1    47    7.47e+02  2.28e+01  2.00e-03  1.00e-03   75   
+call   76   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05042,  0.02016,   0.2578,    0.815,   0.0001,   0.6986,    6.665,    37.59,   0.7306,  0.02276,    6.531,    1.414,        1,        0,     0.04]
+call   77   chi2/N = 1.0809   time = 11.6 s
+    np set =[     1.5,  0.05042,  0.02016,   0.2578,   0.8151, 0.0009138,   0.6987,    6.662,    37.59,   0.7307,  0.02276,    6.533,    1.413,        1,        0,     0.04]
+  1    48    7.47e+02  2.66e+01  1.00e-03  1.00e-03   77   
+call   78   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05042,  0.02016,   0.2578,   0.8152,   0.0001,   0.6987,    6.659,    37.59,   0.7305,  0.02276,    6.533,    1.413,        1,        0,     0.04]
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+call   79   chi2/N = 1.0809   time = 11.8 s
+    np set =[     1.5,  0.05042,  0.02016,   0.2578,   0.8151, 0.0008294,   0.6985,    6.663,    37.59,   0.7306,  0.02275,    6.528,    1.414,        1,        0,     0.04]
+  1    49    7.47e+02  9.86e+00  1.00e-03  1.00e-03   79   
+call   80   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05041,  0.02016,   0.2578,    0.815,   0.0001,   0.6985,    6.664,     37.6,   0.7308,  0.02277,    6.527,    1.414,        1,        0,     0.04]
+  1    50    7.47e+02  1.01e+01  4.00e-03  1.00e-03   80   
+call   81   chi2/N = 1.0809   time = 11.9 s
+    np set =[     1.5,   0.0504,  0.02015,   0.2579,   0.8152,   0.0001,   0.6981,    6.663,    37.63,   0.7306,  0.02279,     6.51,    1.416,        1,        0,     0.04]
+  1    51    7.47e+02  1.04e+01  1.60e-02  1.00e-03   81   
+call   82   chi2/N = 1.0808   time = 11.9 s
+    np set =[     1.5,  0.05034,  0.02011,    0.258,   0.8155,   0.0001,   0.6965,    6.661,    37.72,   0.7286,  0.02308,    6.432,    1.424,        1,        0,     0.04]
+  1    52    7.47e+02  9.81e+00  6.40e-02  1.00e-03   82   
+call   83   chi2/N = 1.0807   time = 12.1 s
+    np set =[     1.5,  0.05024,  0.02015,   0.2582,   0.8203,   0.0001,   0.6906,    6.681,     38.3,   0.7494,  0.02303,    6.351,    1.421,        1,        0,     0.04]
+  1    53    7.47e+02  1.03e+01  2.56e-01  1.00e-03   83   
+call   84   chi2/N = 1.0809   time = 12.1 s
+    np set =[     1.5,   0.0505,  0.02036,   0.2569,   0.8155,   0.0001,   0.6906,    6.743,    39.25,   0.7899,  0.02257,     6.54,    1.407,        1,        0,     0.04]
+  1    54    7.47e+02  2.28e+01  1.05e-01  1.00e-03   84   
+call   85   chi2/N = 1.0811   time = 11.7 s
+    np set =[     1.5,  0.05081,  0.02052,   0.2584,   0.8438,   0.0001,   0.6767,    6.426,    38.26,   0.6983,  0.02262,    6.497,    1.451,        1,        0,     0.04]
+  1    55    7.47e+02  5.50e+01  5.26e-02  1.00e-03   85   
+call   86   chi2/N = 1.0811   time = 11.7 s
+    np set =[     1.5,  0.04966,     0.02,   0.2586,   0.8249,   0.0001,   0.6985,    6.446,    38.36,   0.7495,  0.02247,    6.446,    1.416,        1,        0,     0.04]
+call   87   chi2/N = 1.0809   time = 11.7 s
+    np set =[     1.5,  0.05025,  0.02016,   0.2583,   0.8201,  0.01461,    0.691,    6.676,     38.3,   0.7497,  0.02299,    6.349,    1.424,        1,        0,     0.04]
+  1    56    7.47e+02  1.06e+01  2.63e-02  1.00e-03   87   
+call   88   chi2/N = 1.0807   time = 11.9 s
+    np set =[     1.5,  0.05033,  0.02021,   0.2578,   0.8182,   0.0001,   0.6892,    6.773,    38.47,   0.7681,   0.0228,    6.393,    1.411,        1,        0,     0.04]
+call   89   chi2/N = 1.0809   time = 11.9 s
+    np set =[     1.5,  0.05015,  0.02018,   0.2582,   0.8194, 0.0006179,    0.689,    6.683,     38.3,   0.7406,  0.02281,    6.371,     1.42,        1,        0,     0.04]
+  1    57    7.47e+02  1.12e+01  1.32e-02  1.00e-03   89   
+call   90   chi2/N = 1.0807   time = 12.2 s
+    np set =[     1.5,  0.05035,  0.02021,   0.2581,   0.8222,   0.0001,   0.6886,    6.653,    38.31,   0.7442,  0.02291,    6.363,    1.425,        1,        0,     0.04]
+call   91   chi2/N = 1.0808   time = 11.8 s
+    np set =[     1.5,  0.05025,  0.02013,   0.2586,   0.8203, 0.0009612,     0.69,    6.675,     38.3,   0.7488,  0.02324,    6.391,     1.42,        1,        0,     0.04]
+  1    58    7.47e+02  2.59e+01  6.58e-03  1.00e-03   91   
+call   92   chi2/N = 1.0807   time = 11.8 s
+    np set =[     1.5,  0.05025,  0.02016,   0.2575,   0.8204,   0.0001,   0.6905,    6.667,    38.29,   0.7498,  0.02308,    6.316,    1.416,        1,        0,     0.04]
+call   93   chi2/N = 1.0807   time = 11.6 s
+    np set =[     1.5,  0.05023,  0.02015,   0.2578,   0.8206, 0.0003257,   0.6906,    6.694,     38.3,   0.7494,  0.02308,    6.363,    1.423,        1,        0,     0.04]
+  1    59    7.47e+02  2.18e+01  3.29e-03  1.00e-03   93   
+call   94   chi2/N = 1.0807   time = 11.7 s
+    np set =[     1.5,  0.05024,  0.02016,   0.2584,   0.8207,   0.0001,   0.6907,    6.697,    38.29,   0.7486,  0.02295,    6.335,     1.42,        1,        0,     0.04]
+  1    60    7.47e+02  2.07e+01  3.29e-03  1.00e-03   94   
+call   95   chi2/N = 1.0806   time = 12.0 s
+    np set =[     1.5,  0.05024,  0.02017,   0.2584,   0.8202,   0.0001,   0.6911,    6.697,     38.3,   0.7463,  0.02293,    6.322,    1.422,        1,        0,     0.04]
+call   96   chi2/N = 1.0807   time = 11.8 s
+    np set =[     1.5,  0.05025,  0.02016,   0.2583,   0.8202, 0.0001753,   0.6911,    6.699,    38.31,   0.7453,  0.02289,    6.323,    1.422,        1,        0,     0.04]
+  1    61    7.47e+02  2.09e+01  1.65e-03  1.00e-03   96   
+call   97   chi2/N = 1.0806   time = 11.7 s
+    np set =[     1.5,  0.05023,  0.02017,   0.2584,   0.8201,   0.0001,   0.6909,    6.696,     38.3,   0.7474,  0.02288,    6.315,    1.423,        1,        0,     0.04]
+call   98   chi2/N = 1.0806   time = 11.7 s
+    np set =[     1.5,  0.05023,  0.02017,   0.2584,   0.8203, 0.0001014,    0.691,    6.692,    38.31,   0.7474,  0.02288,    6.314,    1.423,        1,        0,     0.04]
+  1    62    7.47e+02  2.02e+01  1.00e-03  1.00e-03   98   
+call   99   chi2/N = 1.0806   time = 11.7 s
+    np set =[     1.5,  0.05022,  0.02017,   0.2584,   0.8203,   0.0001,   0.6911,     6.69,    38.31,   0.7476,  0.02284,    6.317,    1.423,        1,        0,     0.04]
+call  100   chi2/N = 1.0806   time = 11.7 s
+    np set =[     1.5,  0.05022,  0.02016,   0.2584,   0.8204, 0.0001055,    0.691,    6.689,     38.3,   0.7467,  0.02289,    6.313,    1.424,        1,        0,     0.04]
+  1    63    7.47e+02  1.15e+01  1.00e-03  1.00e-03   100  
+call  101   chi2/N = 1.0806   time = 11.7 s
+    np set =[     1.5,  0.05022,  0.02016,   0.2586,   0.8204,   0.0001,   0.6909,     6.69,     38.3,   0.7462,  0.02288,     6.31,    1.423,        1,        0,     0.04]
+  1    64    7.47e+02  1.12e+01  4.00e-03  1.00e-03   101  
+call  102   chi2/N = 1.0806   time = 11.8 s
+    np set =[     1.5,  0.05023,  0.02016,   0.2591,   0.8203,   0.0001,   0.6908,    6.694,     38.3,   0.7449,  0.02282,    6.298,    1.421,        1,        0,     0.04]
+  1    65    7.47e+02  1.06e+01  1.60e-02  1.00e-03   102  
+call  103   chi2/N = 1.0806   time = 11.7 s
+    np set =[     1.5,  0.05026,  0.02013,   0.2613,   0.8202,   0.0001,   0.6902,    6.707,    38.29,   0.7407,  0.02255,    6.243,    1.416,        1,        0,     0.04]
+  1    66    7.47e+02  1.02e+01  1.60e-02  1.00e-03   103  
+call  104   chi2/N = 1.0805   time = 11.7 s
+    np set =[     1.5,  0.05019,   0.0201,   0.2626,   0.8212,   0.0001,   0.6892,    6.743,    38.26,   0.7285,  0.02222,    6.208,    1.424,        1,        0,     0.04]
+  1    67    7.47e+02  1.11e+01  6.40e-02  1.00e-03   104  
+call  105   chi2/N = 1.0804   time = 11.7 s
+    np set =[     1.5,  0.04984,  0.01999,   0.2648,   0.8271,   0.0001,     0.69,    6.637,    37.86,   0.6751,  0.02204,    6.117,    1.454,        1,        0,     0.04]
+  1    68    7.47e+02  1.17e+01  6.40e-02  1.00e-03   105  
+call  106   chi2/N = 1.0805   time = 11.8 s
+    np set =[     1.5,  0.04919,  0.01992,    0.264,   0.8392,   0.0001,   0.6837,    6.689,    38.14,   0.6724,  0.02208,    5.954,    1.475,        1,        0,     0.04]
+call  107   chi2/N = 1.0804   time = 11.7 s
+    np set =[     1.5,  0.04987,  0.01996,   0.2641,   0.8269, 0.001032,    0.689,    6.622,    37.85,   0.6772,  0.02178,    6.085,    1.451,        1,        0,     0.04]
+  1    69    7.47e+02  1.29e+01  3.20e-02  1.00e-03   107  
+call  108   chi2/N = 1.0804   time = 11.7 s
+    np set =[     1.5,  0.04975,  0.01982,   0.2655,   0.8279,   0.0001,   0.6851,    6.653,    37.75,   0.6866,   0.0212,    6.161,    1.451,        1,        0,     0.04]
+  1    70    7.47e+02  1.32e+01  3.20e-02  1.00e-03   108  
+call  109   chi2/N = 1.0804   time = 11.7 s
+    np set =[     1.5,  0.04985,  0.01979,   0.2652,   0.8262,   0.0001,   0.6812,    6.743,    37.66,    0.693,  0.02221,    5.976,    1.457,        1,        0,     0.04]
+call  110   chi2/N = 1.0804   time = 11.9 s
+    np set =[     1.5,  0.04967,  0.01977,   0.2653,   0.8266,  0.00113,   0.6865,    6.682,    37.76,   0.6831,   0.0213,    6.154,    1.446,        1,        0,     0.04]
+  1    71    7.47e+02  1.01e+01  1.60e-02  1.00e-03   110  
+call  111   chi2/N = 1.0804   time = 11.7 s
+    np set =[     1.5,   0.0499,  0.01982,    0.266,   0.8288,   0.0001,   0.6826,     6.65,    37.75,   0.6749,  0.02145,    6.103,    1.457,        1,        0,     0.04]
+  1    72    7.47e+02  8.38e+00  1.60e-02  1.00e-03   111  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+call  112   chi2/N = 1.0803   time = 11.7 s
+    np set =[     1.5,  0.04993,   0.0199,   0.2664,   0.8314,   0.0001,   0.6821,    6.679,    37.67,   0.6737,  0.02152,    6.051,     1.45,        1,        0,     0.04]
+  1    73    7.47e+02  7.65e+00  6.40e-02  1.00e-03   112  
+call  113   chi2/N = 1.0805   time = 11.7 s
+    np set =[     1.5,  0.04992,  0.02001,   0.2656,   0.8431,   0.0001,   0.6773,    6.671,     37.2,   0.6494,  0.02194,    5.979,    1.458,        1,        0,     0.04]
+call  114   chi2/N = 1.0806   time = 11.8 s
+    np set =[     1.5,  0.04992,   0.0199,   0.2666,   0.8314,  0.01635,    0.682,    6.675,    37.67,   0.6749,  0.02155,    6.055,    1.451,        1,        0,     0.04]
+  1    74    7.47e+02  1.78e+01  3.20e-02  1.00e-03   114  
+call  115   chi2/N = 1.0801   time = 12.0 s
+    np set =[     1.5,  0.04995,  0.01985,   0.2698,   0.8311,   0.0001,   0.6797,    6.603,    37.71,   0.6817,  0.02145,    5.883,    1.431,        1,        0,     0.04]
+  1    75    7.46e+02  5.81e+00  1.28e-01  1.00e-03   115  
+call  116   chi2/N = 1.0796   time = 11.7 s
+    np set =[     1.5,  0.05051,  0.01937,   0.2809,   0.8237,   0.0001,   0.6582,    6.632,    37.78,   0.7432,   0.0196,    5.657,    1.381,        1,        0,     0.04]
+  1    76    7.46e+02  7.65e+00  5.12e-01  1.00e-03   116  
+call  117   chi2/N = 1.0797   time = 11.8 s
+    np set =[     1.5,  0.05072,  0.01914,    0.283,    0.823,   0.0001,   0.6415,    6.638,       38,   0.8225,  0.01899,    5.639,    1.337,        1,        0,     0.04]
+call  118   chi2/N = 1.0807   time = 11.9 s
+    np set =[     1.5,  0.05067,  0.01928,   0.2812,   0.8273, 0.0009896,   0.6619,    6.634,    37.78,   0.7552,  0.01977,    5.645,    1.386,        1,        0,     0.04]
+  1    77    7.46e+02  9.57e+00  8.35e-02  1.00e-03   118  
+call  119   chi2/N = 1.0793   time = 11.8 s
+    np set =[     1.5,  0.05058,  0.01919,   0.2871,   0.8148,   0.0001,   0.6623,    6.671,    37.69,    0.739,   0.0188,    5.504,    1.366,        1,        0,     0.04]
+  1    78    7.46e+02  1.17e+01  2.24e-01  1.00e-03   119  
+call  120   chi2/N = 1.0794   time = 11.8 s
+    np set =[     1.5,  0.05076,  0.01934,   0.2929,   0.8092,   0.0001,   0.6737,    6.711,    37.76,   0.6588,  0.01758,    5.504,    1.392,        1,        0,     0.04]
+call  121   chi2/N = 1.0798   time = 11.9 s
+    np set =[     1.5,  0.05078,  0.01914,   0.2868,   0.8126, 0.0009219,   0.6612,    6.588,    37.65,    0.728,  0.01932,    5.618,    1.361,        1,        0,     0.04]
+  1    79    7.46e+02  1.27e+01  7.78e-02  1.00e-03   121  
+call  122   chi2/N = 1.0790   time = 11.7 s
+    np set =[     1.5,  0.04947,  0.01908,   0.2868,   0.8159,   0.0001,   0.6751,    6.787,    37.56,   0.7361,  0.01916,    5.249,    1.369,        1,        0,     0.04]
+  1    80    7.46e+02  1.13e+01  3.11e-01  1.00e-03   122  
+call  123   chi2/N = 1.0790   time = 11.7 s
+    np set =[     1.5,  0.04917,    0.019,   0.2873,   0.8157,   0.0001,   0.6793,    6.787,    37.29,   0.7254,  0.01917,    5.205,    1.374,        1,        0,     0.04]
+  1    81    7.46e+02  1.30e+01  6.22e-01  1.00e-03   123  
+call  124   chi2/N = 1.0792   time = 11.6 s
+    np set =[     1.5,  0.04913,  0.01881,   0.2891,   0.8097,   0.0001,    0.682,    6.751,    36.79,   0.7344,  0.01825,    5.319,    1.363,        1,        0,     0.04]
+call  125   chi2/N = 1.0794   time = 11.8 s
+    np set =[     1.5,  0.04929,    0.019,   0.2866,   0.8164, 0.002174,    0.681,    6.962,    37.28,   0.7222,  0.01923,    5.202,    1.351,        1,        0,     0.04]
+  1    82    7.46e+02  1.28e+01  6.23e-02  1.00e-03   125  
+call  126   chi2/N = 1.0788   time = 11.6 s
+    np set =[     1.5,   0.0487,  0.01901,   0.2867,   0.8266,   0.0001,   0.6768,    6.749,    37.51,    0.692,  0.01955,    5.059,    1.409,        1,        0,     0.04]
+  1    83    7.45e+02  1.09e+01  2.33e-01  1.00e-03   126  
+call  127   chi2/N = 1.0787   time = 11.5 s
+    np set =[     1.5,  0.04837,  0.01896,   0.2868,   0.8317,   0.0001,   0.6768,    6.707,     37.5,   0.6724,   0.0195,    5.016,    1.427,        1,        0,     0.04]
+  1    84    7.45e+02  1.08e+01  4.66e-01  1.00e-03   127  
+call  128   chi2/N = 1.0787   time = 11.7 s
+    np set =[     1.5,  0.04828,  0.01894,   0.2868,   0.8332,   0.0001,   0.6768,    6.695,     37.5,   0.6665,  0.01949,    5.006,    1.433,        1,        0,     0.04]
+  1    85    7.45e+02  1.08e+01  9.31e-01  1.00e-03   128  
+call  129   chi2/N = 1.0787   time = 11.6 s
+    np set =[     1.5,  0.04826,  0.01894,   0.2868,   0.8335,   0.0001,   0.6768,    6.692,     37.5,   0.6652,  0.01948,    5.003,    1.434,        1,        0,     0.04]
+  1    86    7.45e+02  1.08e+01  1.86e+00  1.00e-03   129  
+call  130   chi2/N = 1.0789   time = 12.1 s
+    np set =[     1.5,  0.04835,  0.01888,   0.2845,   0.8329, 0.007508,   0.6763,    6.676,    37.49,   0.6548,  0.01877,     4.91,    1.432,        1,        0,     0.04]
+  1    87    7.45e+02  1.78e+01  1.17e-01  1.00e-03   130  
+call  131   chi2/N = 1.0783   time = 11.7 s
+    np set =[     1.5,   0.0479,  0.01838,   0.2891,   0.8332,   0.0001,    0.671,    6.566,     36.6,   0.6317,  0.01844,    4.956,    1.458,        1,        0,     0.04]
+  1    88    7.45e+02  3.17e+00  4.68e-01  1.00e-03   131  
+call  132   chi2/N = 1.0783   time = 11.8 s
+    np set =[     1.5,  0.04771,  0.01828,   0.2905,   0.8357,   0.0001,   0.6706,    6.551,    36.36,   0.6123,  0.01776,    4.964,     1.47,        1,        0,     0.04]
+  1    89    7.45e+02  2.02e+00  9.35e-01  1.00e-03   132  
+call  133   chi2/N = 1.0783   time = 11.7 s
+    np set =[     1.5,  0.04764,  0.01823,   0.2911,   0.8366,   0.0001,   0.6695,    6.544,    36.28,   0.6085,  0.01747,    4.989,    1.473,        1,        0,     0.04]
+call  134   chi2/N = 1.0785   time = 11.7 s
+    np set =[     1.5,   0.0477,   0.0183,   0.2914,   0.8354,  0.01053,   0.6699,    6.598,    36.34,   0.6169,   0.0181,    4.979,    1.478,        1,        0,     0.04]
+  1    90    7.45e+02  7.89e+00  1.35e-02  1.00e-03   134  
+call  135   chi2/N = 1.0782   time = 11.6 s
+    np set =[     1.5,  0.04778,  0.01829,     0.29,   0.8345, 0.008291,   0.6699,    6.521,    36.34,   0.6092,  0.01808,    4.882,     1.47,        1,        0,     0.04]
+  1    91    7.45e+02  8.78e+00  1.35e-02  1.00e-03   135  
+call  136   chi2/N = 1.0781   time = 11.8 s
+    np set =[     1.5,  0.04785,   0.0183,   0.2902,    0.834,   0.0001,   0.6693,    6.563,    36.31,   0.6122,  0.01847,     4.82,    1.476,        1,        0,     0.04]
+  1    92    7.45e+02  9.37e+00  5.41e-02  1.00e-03   136  
+call  137   chi2/N = 1.0778   time = 11.8 s
+    np set =[     1.5,  0.04816,  0.01838,   0.2899,    0.833,   0.0001,   0.6634,    6.687,    36.17,   0.6187,  0.02019,    4.492,    1.475,        1,        0,     0.04]
+  1    93    7.45e+02  7.81e+00  2.16e-01  1.00e-03   137  
+call  138   chi2/N = 1.0780   time = 11.6 s
+    np set =[     1.5,  0.04835,  0.01826,   0.2876,   0.8454,   0.0001,   0.6354,    6.714,    36.18,   0.7288,  0.02057,    4.487,    1.426,        1,        0,     0.04]
+call  139   chi2/N = 1.0782   time = 11.7 s
+    np set =[     1.5,  0.04825,   0.0184,   0.2923,   0.8387, 0.0008388,   0.6665,    6.572,    36.12,   0.6163,  0.02086,    4.511,    1.455,        1,        0,     0.04]
+  1    94    7.45e+02  1.13e+01  1.08e-01  1.00e-03   139  
+call  140   chi2/N = 1.0781   time = 11.6 s
+    np set =[     1.5,  0.04799,  0.01842,   0.2879,   0.8309,   0.0001,   0.6759,    6.637,    35.63,   0.5845,  0.02199,    4.324,    1.486,        1,        0,     0.04]
+call  141   chi2/N = 1.0785   time = 11.6 s
+    np set =[     1.5,  0.04809,   0.0186,   0.2903,   0.8339,  0.01047,    0.661,    6.683,    36.09,   0.6096,  0.01939,    4.458,    1.467,        1,        0,     0.04]
+  1    95    7.45e+02  1.37e+01  5.41e-02  1.00e-03   141  
+call  142   chi2/N = 1.0772   time = 11.8 s
+    np set =[     1.5,  0.04849,  0.01853,   0.2963,   0.8384,   0.0001,   0.6631,    6.632,    36.15,   0.6051,  0.01936,    4.341,    1.456,        1,        0,     0.04]
+  1    96    7.44e+02  1.60e+01  2.16e-01  1.00e-03   142  
+call  143   chi2/N = 1.0771   time = 11.7 s
+    np set =[     1.5,  0.05004,  0.01857,   0.3165,    0.847,   0.0001,   0.6401,    6.463,    35.98,   0.4995,  0.01476,    4.434,    1.459,        1,        0,     0.04]
+call  144   chi2/N = 1.0803   time = 11.6 s
+    np set =[     1.5,  0.05035,  0.01857,   0.3147,    0.851, 0.006635,   0.6435,    6.499,    35.94,   0.5185,  0.01386,    4.382,    1.488,        1,        0,     0.04]
+  1    97    7.44e+02  2.06e+01  1.08e-01  1.00e-03   144  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+call  145   chi2/N = 1.0755   time = 11.8 s
+    np set =[     1.5,   0.0489,  0.01812,   0.3195,   0.8375,   0.0001,   0.6477,    6.608,    36.11,    0.564,   0.0152,        4,    1.433,        1,        0,     0.04]
+  1    98    7.43e+02  1.52e+01  4.32e-01  1.00e-03   145  
+call  146   chi2/N = 1.0739   time = 11.7 s
+    np set =[     1.5,  0.04639,  0.01632,    0.326,   0.8152,   0.0001,   0.6435,    6.661,    35.72,   0.7974,  0.01338,    3.684,     1.33,        1,        0,     0.04]
+  1    99    7.42e+02  1.09e+01  1.19e+00  1.00e-03   146  
+call  147   chi2/N = 1.0741   time = 11.7 s
+    np set =[     1.5,  0.04626,   0.0163,   0.3269,   0.8157,   0.0001,   0.6445,    6.643,    35.74,   0.7964,  0.01272,    3.749,    1.328,        1,        0,     0.04]
+call  148   chi2/N = 1.0742   time = 11.8 s
+    np set =[     1.5,  0.04641,  0.01629,   0.3256,   0.8166,  0.00553,   0.6441,    6.768,    35.72,   0.7886,   0.0133,    3.682,    1.318,        1,        0,     0.04]
+  1    100   7.42e+02  3.55e+01  1.59e-02  1.00e-03   148  
+call  149   chi2/N = 1.0743   time = 11.6 s
+    np set =[     1.5,  0.04641,   0.0163,   0.3261,   0.8139,  0.01798,   0.6426,    6.613,    35.75,   0.7925,  0.01369,    3.687,    1.327,        1,        0,     0.04]
+call  150   chi2/N = 1.0739   time = 11.7 s
+    np set =[     1.5,  0.04637,  0.01634,   0.3264,   0.8167, 0.0008227,   0.6445,    6.645,    35.75,   0.7997,  0.01349,    3.659,    1.327,        1,        0,     0.04]
+  1    101   7.42e+02  3.11e+01  7.97e-03  1.00e-03   150  
+call  151   chi2/N = 1.0739   time = 11.8 s
+    np set =[     1.5,  0.04639,  0.01631,   0.3261,   0.8145,   0.0001,   0.6433,    6.687,    35.78,   0.7948,   0.0135,    3.661,    1.334,        1,        0,     0.04]
+  1    102   7.42e+02  2.36e+01  7.97e-03  1.00e-03   151  
+call  152   chi2/N = 1.0739   time = 11.7 s
+    np set =[     1.5,  0.04643,  0.01629,   0.3262,   0.8133,   0.0001,   0.6441,    6.689,    35.77,   0.7912,  0.01382,    3.638,    1.336,        1,        0,     0.04]
+call  153   chi2/N = 1.0740   time = 11.8 s
+    np set =[     1.5,  0.04641,  0.01632,   0.3263,   0.8139, 0.0007055,   0.6436,      6.7,    35.78,    0.798,  0.01351,    3.675,    1.333,        1,        0,     0.04]
+  1    103   7.42e+02  8.43e+01  3.99e-03  1.00e-03   153  
+call  154   chi2/N = 1.0737   time = 11.7 s
+    np set =[     1.5,  0.04641,  0.01631,   0.3259,   0.8141,   0.0001,   0.6433,    6.671,    35.79,   0.7938,  0.01342,    3.644,    1.331,        1,        0,     0.04]
+  1    104   7.42e+02  3.11e+01  3.99e-03  1.00e-03   154  
+call  155   chi2/N = 1.0736   time = 11.6 s
+    np set =[     1.5,   0.0464,  0.01631,   0.3257,   0.8143,   0.0001,   0.6429,    6.659,     35.8,   0.7922,   0.0134,    3.612,    1.331,        1,        0,     0.04]
+  1    105   7.42e+02  3.16e+01  1.59e-02  1.00e-03   155  
+call  156   chi2/N = 1.0731   time = 11.8 s
+    np set =[     1.5,  0.04632,  0.01635,   0.3264,   0.8148,   0.0001,   0.6432,    6.667,    35.79,    0.785,   0.0135,    3.481,    1.336,        1,        0,     0.04]
+  1    106   7.42e+02  1.95e+01  6.38e-02  1.00e-03   156  
+call  157   chi2/N = 1.0717   time = 11.8 s
+    np set =[     1.5,  0.04604,  0.01641,   0.3295,   0.8195,   0.0001,   0.6456,    6.683,    35.77,   0.7442,  0.01482,    3.068,    1.368,        1,        0,     0.04]
+  1    107   7.41e+02  2.47e+02  2.55e-01  1.00e-03   157  
+call  158   chi2/N = 1.0801   time = 11.6 s
+    np set =[     1.5,  0.04442,  0.01698,   0.3251,    0.878,   0.0001,   0.6283,    6.672,    36.91,   0.8389,  0.01722,    3.413,    1.298,        1,        0,     0.04]
+call  159   chi2/N = 1.0734   time = 11.7 s
+    np set =[     1.5,  0.04587,  0.01645,   0.3257,   0.8194,  0.02046,   0.6522,    6.729,    35.76,   0.7585,  0.01459,    3.056,    1.395,        1,        0,     0.04]
+  1    108   7.41e+02  1.85e+01  1.28e-01  1.00e-03   159  
+call  160   chi2/N = 1.0695   time = 11.8 s
+    np set =[     1.5,  0.04559,  0.01637,   0.3373,   0.8367,   0.0001,   0.6381,    6.764,    35.32,   0.6407,  0.01597,    2.569,    1.432,        1,        0,     0.04]
+  1    109   7.39e+02  2.24e+01  5.10e-01  1.00e-03   160  
+call  161   chi2/N = 1.0700   time = 11.8 s
+    np set =[     1.5,  0.04402,  0.01565,   0.3526,   0.9437,   0.0001,    0.569,    5.932,    33.12,   0.4048, 0.009026,    2.737,    1.589,        1,        0,     0.04]
+call  162   chi2/N = 1.0730   time = 11.7 s
+    np set =[     1.5,  0.04602,  0.01614,   0.3362,   0.8436, 0.009587,   0.6357,    6.721,    35.39,   0.6604,  0.01512,    2.496,    1.465,        1,        0,     0.04]
+  1    110   7.39e+02  2.36e+01  2.55e-01  1.00e-03   162  
+call  163   chi2/N = 1.0698   time = 11.8 s
+    np set =[     1.5,  0.04523,  0.01585,   0.3415,   0.8845,   0.0001,   0.5971,    6.069,    34.45,   0.5224,  0.01251,    2.784,    1.547,        1,        0,     0.04]
+call  164   chi2/N = 1.0700   time = 11.9 s
+    np set =[     1.5,  0.04595,  0.01652,   0.3373,   0.8387, 0.0003063,   0.6418,    6.694,    35.45,   0.6007,  0.01567,     2.67,    1.438,        1,        0,     0.04]
+  1    111   7.39e+02  3.14e+01  1.28e-01  1.00e-03   164  
+call  165   chi2/N = 1.0685   time = 11.8 s
+    np set =[     1.5,  0.04509,  0.01574,   0.3523,   0.8401,   0.0001,    0.635,    6.532,    35.45,   0.6717,  0.01444,     2.28,    1.404,        1,        0,     0.04]
+  1    112   7.38e+02  4.47e+01  1.28e-01  1.00e-03   165  
+call  166   chi2/N = 1.0707   time = 11.8 s
+    np set =[     1.5,  0.04566,  0.01562,   0.3583,   0.8425,   0.0001,   0.6077,     6.79,    35.38,   0.7037,  0.01046,    2.709,    1.396,        1,        0,     0.04]
+call  167   chi2/N = 1.0701   time = 11.6 s
+    np set =[     1.5,   0.0449,  0.01573,   0.3519,    0.844, 0.001719,   0.6314,    6.591,    35.67,   0.6717,  0.01521,    2.345,    1.402,        1,        0,     0.04]
+  1    113   7.38e+02  4.85e+01  6.38e-02  1.00e-03   167  
+call  168   chi2/N = 1.0679   time = 11.8 s
+    np set =[     1.5,  0.04524,  0.01555,   0.3504,   0.8361,   0.0001,   0.6345,    6.294,    34.97,   0.6783,  0.01515,    2.179,    1.381,        1,        0,     0.04]
+  1    114   7.38e+02  6.66e+01  6.38e-02  1.00e-03   168  
+call  169   chi2/N = 1.0677   time = 11.7 s
+    np set =[     1.5,  0.04456,  0.01538,   0.3488,   0.8352,   0.0001,   0.6423,    6.471,    34.71,    0.673,  0.01393,    2.318,    1.401,        1,        0,     0.04]
+call  170   chi2/N = 1.0693   time = 11.7 s
+    np set =[     1.5,   0.0446,  0.01544,   0.3494,   0.8415, 0.009198,   0.6451,    6.522,    34.65,   0.6878,  0.01396,    2.335,    1.385,        1,        0,     0.04]
+  1    115   7.38e+02  8.44e+01  3.19e-02  1.00e-03   170  
+call  171   chi2/N = 1.0680   time = 11.7 s
+    np set =[     1.5,  0.04444,  0.01541,    0.349,   0.8342,   0.0001,   0.6429,    6.248,     34.6,   0.6924,  0.01438,    2.285,    1.419,        1,        0,     0.04]
+call  172   chi2/N = 1.0680   time = 11.7 s
+    np set =[     1.5,  0.04453,  0.01539,   0.3489,   0.8342,   0.0218,   0.6417,    6.471,    34.71,   0.6691,  0.01392,    2.305,    1.403,        1,        0,     0.04]
+  1    116   7.38e+02  5.98e+01  1.59e-02  1.00e-03   172  
+call  173   chi2/N = 1.0669   time = 11.6 s
+    np set =[     1.5,   0.0444,   0.0154,   0.3487,   0.8357,   0.0001,   0.6409,    6.416,    34.72,   0.6717,  0.01365,    2.213,    1.401,        1,        0,     0.04]
+  1    117   7.37e+02  1.53e+01  6.38e-02  1.00e-03   173  
+call  174   chi2/N = 1.0659   time = 11.9 s
+    np set =[     1.5,  0.04368,  0.01529,    0.351,   0.8488,   0.0001,    0.637,    6.279,    34.83,   0.6762,  0.01388,    2.032,    1.406,        1,        0,     0.04]
+  1    118   7.37e+02  1.45e+01  2.55e-01  1.00e-03   174  
+call  175   chi2/N = 1.0651   time = 11.7 s
+    np set =[     1.5,  0.04091,  0.01481,    0.343,   0.9025,   0.0001,   0.6066,    6.371,    35.09,   0.7833,  0.01372,    2.035,    1.444,        1,        0,     0.04]
+  1    119   7.36e+02  5.27e+01  2.55e-01  1.00e-03   175  
+call  176   chi2/N = 1.0657   time = 11.7 s
+    np set =[     1.5,   0.0407,  0.01495,   0.3524,   0.9226,   0.0001,   0.6141,    5.926,    34.79,   0.5845, 0.008887,    2.258,    1.519,        1,        0,     0.04]
+call  177   chi2/N = 1.0664   time = 11.7 s
+    np set =[     1.5,  0.04096,  0.01476,   0.3402,   0.9027, 0.004037,   0.6065,    6.101,    35.19,   0.7792,  0.01307,    2.138,    1.403,        1,        0,     0.04]
+  1    120   7.36e+02  5.20e+01  1.28e-01  1.00e-03   177  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+call  178   chi2/N = 1.0604   time = 11.6 s
+    np set =[     1.5,  0.04119,  0.01478,   0.3484,    0.904,   0.0001,   0.5937,    6.594,    34.61,   0.7329,  0.01757,    1.308,    1.474,        1,        0,     0.04]
+  1    121   7.33e+02  4.14e+01  5.10e-01  1.00e-03   178  
+call  179   chi2/N = 1.0575   time = 11.5 s
+    np set =[     1.5,  0.03834,  0.01432,   0.3227,   0.9625,   0.0001,   0.5779,    6.348,    30.91,   0.6965,  0.02884,   0.7259,    1.571,        1,        0,     0.04]
+  1    122   7.31e+02  4.74e+01  5.10e-01  1.00e-03   179  
+call  180   chi2/N = 1.0575   time = 11.6 s
+    np set =[     1.5,  0.03673,   0.0136,   0.3241,   0.9402,   0.0001,   0.6067,    6.328,    30.82,   0.6317,  0.02662,   0.8263,    1.653,        1,        0,     0.04]
+call  181   chi2/N = 1.0843   time = 11.8 s
+    np set =[     1.5,  0.03822,  0.01439,   0.3269,   0.9637,  0.01077,   0.5769,    6.716,    30.76,   0.7607,  0.02888,    1.218,     1.61,        1,        0,     0.04]
+  1    123   7.31e+02  8.18e+01  1.75e-01  1.00e-03   181  
+call  182   chi2/N = 1.0558   time = 11.7 s
+    np set =[     1.5,  0.03816,  0.01467,   0.3251,   0.9634,   0.0001,    0.601,    5.837,    31.84,   0.5372,  0.03035,   0.5812,    1.655,        1,        0,     0.04]
+  1    124   7.30e+02  8.30e+01  1.75e-01  1.00e-03   182  
+call  183   chi2/N = 1.0541   time = 11.7 s
+    np set =[     1.5,   0.0388,  0.01532,   0.3292,   0.9544,   0.0001,   0.6339,    5.956,    31.88,   0.3567,  0.02944,   0.5352,    1.718,        1,        0,     0.04]
+  1    125   7.28e+02  2.14e+01  7.02e-01  1.00e-03   183  
+call  184   chi2/N = 1.0530   time = 11.6 s
+    np set =[     1.5,  0.03809,  0.01559,   0.3269,   0.9566,   0.0001,   0.6611,    5.897,    32.08,   0.2505,  0.03171,   0.3816,    1.778,        1,        0,     0.04]
+  1    126   7.28e+02  1.46e+01  1.40e+00  1.00e-03   184  
+call  185   chi2/N = 1.0510   time = 11.6 s
+    np set =[     1.5,  0.03758,  0.01589,   0.3215,   0.9627,   0.0001,   0.6683,     5.88,    32.94,   0.2587,  0.03543,  0.09869,    1.809,        1,        0,     0.04]
+  1    127   7.26e+02  5.80e+01  2.81e+00  1.00e-03   185  
+call  186   chi2/N = 1.0485   time = 11.9 s
+    np set =[     1.5,  0.03626,  0.01522,   0.3256,   0.9631,  0.04714,   0.6581,    5.805,    33.89,   0.2997,  0.03515,   0.0001,    1.807,        1,        0,     0.04]
+  1    128   7.24e+02  4.73e+01  5.61e+00  1.00e-03   186  
+call  187   chi2/N = 1.0471   time = 11.7 s
+    np set =[     1.5,  0.03354,  0.01114,   0.3594,   0.9359,   0.3493,   0.5583,    5.501,    35.01,   0.6101,  0.02637,   0.0001,     1.55,        1,        0,     0.04]
+  1    129   7.24e+02  1.18e+02  2.81e+00  1.00e-03   187  
+call  188   chi2/N = 1.0504   time = 11.8 s
+    np set =[     1.5,  0.03481,  0.01117,   0.3562,   0.9321,   0.6454,   0.5329,    5.224,    35.24,   0.4139,  0.02694,   0.0001,    1.469,        1,        0,     0.04]
+call  189   chi2/N = 1.0744   time = 11.7 s
+    np set =[     1.5,  0.03251,  0.01163,   0.3593,   0.9184,    0.364,   0.5462,    5.566,       35,   0.6164,  0.02576,   0.1387,    1.585,        1,        0,     0.04]
+  1    130   7.24e+02  1.09e+02  2.68e-01  1.00e-03   189  
+call  190   chi2/N = 1.0481   time = 11.7 s
+    np set =[     1.5,  0.03331,  0.01129,   0.3572,   0.9365,   0.1324,   0.5824,     5.35,    36.52,   0.7736,  0.02608,   0.0001,    1.708,        1,        0,     0.04]
+call  191   chi2/N = 1.0795   time = 11.7 s
+    np set =[     1.5,  0.03343,  0.01094,   0.3576,   0.9367,   0.3685,   0.5637,     6.35,    35.15,   0.5903,  0.02658,   0.4086,    1.572,        1,        0,     0.04]
+  1    131   7.24e+02  1.25e+02  1.34e-01  1.00e-03   191  
+call  192   chi2/N = 1.0501   time = 11.7 s
+    np set =[     1.5,  0.03486,  0.01109,   0.3649,   0.9426,   0.2351,   0.5485,     5.04,    34.82,   0.6402,  0.02554,   0.0001,    1.605,        1,        0,     0.04]
+call  193   chi2/N = 1.0751   time = 11.8 s
+    np set =[     1.5,  0.03369,  0.01114,   0.3644,   0.9304,   0.3827,   0.5681,    5.359,     34.9,   0.6441,  0.02758,   0.2277,    1.573,        1,        0,     0.04]
+  1    132   7.24e+02  2.31e+02  6.71e-02  1.00e-03   193  
+call  194   chi2/N = 1.0441   time = 11.7 s
+    np set =[     1.5,  0.03317,  0.01126,   0.3576,   0.9535,   0.3436,   0.5604,    5.499,    35.11,   0.6371,  0.02519,   0.0001,    1.518,        1,        0,     0.04]
+  1    133   7.22e+02  1.40e+02  6.71e-02  1.00e-03   194  
+call  195   chi2/N = 1.0436   time = 11.7 s
+    np set =[     1.5,  0.03249,  0.01113,   0.3575,   0.9505,    0.329,   0.5766,    5.366,    35.21,   0.6387,   0.0244,   0.0001,    1.524,        1,        0,     0.04]
+  1    134   7.21e+02  7.52e+01  6.71e-02  1.00e-03   195  
+call  196   chi2/N = 1.0446   time = 11.7 s
+    np set =[     1.5,   0.0323,  0.01118,   0.3515,   0.9513,   0.3215,   0.5741,    5.436,    35.37,   0.7003,  0.02652,   0.0001,    1.507,        1,        0,     0.04]
+call  197   chi2/N = 1.0499   time = 11.9 s
+    np set =[     1.5,  0.03259,  0.01119,   0.3585,   0.9472,   0.3155,   0.5774,    5.368,    35.29,   0.6333,  0.02435,   0.1324,    1.487,        1,        0,     0.04]
+  1    135   7.21e+02  1.37e+02  3.35e-02  1.00e-03   197  
+call  198   chi2/N = 1.0425   time = 11.7 s
+    np set =[     1.5,  0.03246,  0.01123,   0.3587,   0.9491,   0.3246,   0.5777,    5.605,    35.18,   0.6542,  0.02347,   0.0001,    1.532,        1,        0,     0.04]
+  1    136   7.20e+02  7.21e+01  1.34e-01  1.00e-03   198  
+call  199   chi2/N = 1.0410   time = 11.7 s
+    np set =[     1.5,  0.03229,  0.01148,   0.3682,   0.9534,   0.2031,   0.5904,    6.016,    35.11,   0.7042,  0.02089,   0.0001,    1.569,        1,        0,     0.04]
+  1    137   7.19e+02  6.99e+01  5.37e-01  1.00e-03   199  
+call  200   chi2/N = 1.0386   time = 11.7 s
+    np set =[     1.5,  0.03142,  0.01192,   0.3723,   0.9617,   0.0001,   0.6358,    5.974,    34.65,   0.7855,   0.0202,   0.0001,    1.657,        1,        0,     0.04]
+  1    138   7.18e+02  1.04e+02  1.07e+00  1.00e-03   200  
+call  201   chi2/N = 1.0660   time = 11.8 s
+    np set =[     1.5,   0.0322,  0.01462,   0.4114,    1.031,   0.0001,     0.68,    4.965,    33.06,   0.0001, 0.004294,   0.0001,    1.791,        1,        0,     0.04]
+  1    139   7.18e+02  1.06e+02  5.37e-01  1.00e-03   201  
+call  202   chi2/N = 1.0430   time = 11.6 s
+    np set =[     1.5,  0.02791,  0.01163,   0.3924,   0.9768,   0.0001,   0.7078,    5.453,       32,   0.3196,  0.01066,   0.0001,    1.836,        1,        0,     0.04]
+call  203   chi2/N = 1.0473   time = 11.7 s
+    np set =[     1.5,   0.0318,  0.01183,   0.3658,   0.9518,  0.01163,   0.6411,     5.93,     34.5,   0.8149,  0.01775,  0.02375,    1.662,        1,        0,     0.04]
+  1    140   7.18e+02  1.03e+02  2.68e-01  1.00e-03   203  
+call  204   chi2/N = 1.0378   time = 11.7 s
+    np set =[     1.5,  0.02898,  0.01166,   0.3796,    1.003,   0.0001,   0.6471,    5.559,    34.02,   0.5852,  0.01485,   0.0001,    1.806,        1,        0,     0.04]
+  1    141   7.17e+02  4.80e+01  2.68e-01  1.00e-03   204  
+call  205   chi2/N = 1.0367   time = 11.6 s
+    np set =[     1.5,  0.02775,  0.01151,   0.3835,    0.994,   0.0001,   0.6966,     5.45,    32.28,   0.4605,  0.01394,   0.0001,    1.858,        1,        0,     0.04]
+  1    142   7.16e+02  4.48e+01  1.02e+00  1.00e-03   205  
+call  206   chi2/N = 1.0364   time = 11.7 s
+    np set =[     1.5,  0.02708,  0.01146,   0.3788,   0.9959,   0.0001,   0.7057,     5.46,    31.45,   0.4356,  0.01614,   0.0001,    1.869,        1,        0,     0.04]
+  1    143   7.16e+02  6.23e+01  5.09e-01  1.00e-03   206  
+call  207   chi2/N = 1.0364   time = 11.8 s
+    np set =[     1.5,  0.02729,  0.01144,   0.3792,   0.9943,   0.0001,   0.7023,    5.466,    31.65,   0.4482,   0.0162,   0.0001,    1.862,        1,        0,     0.04]
+call  208   chi2/N = 1.0365   time = 11.7 s
+    np set =[     1.5,   0.0272,  0.01136,   0.3812,   0.9948, 0.005085,   0.6993,    5.532,    31.55,   0.4672,  0.01572,   0.0001,    1.847,        1,        0,     0.04]
+  1    144   7.16e+02  7.25e+01  2.74e-02  1.00e-03   208  
+call  209   chi2/N = 1.0365   time = 11.7 s
+    np set =[     1.5,  0.02743,  0.01157,     0.38,   0.9987,   0.0001,   0.7003,      5.5,    31.53,   0.4508,  0.01597,   0.0001,    1.846,        1,        0,     0.04]
+call  210   chi2/N = 1.0386   time = 11.9 s
+    np set =[     1.5,  0.02728,  0.01143,   0.3791,   0.9935,   0.0001,   0.7007,    5.429,    31.63,   0.4453,  0.01621,   0.1173,     1.86,        1,        0,     0.04]
+  1    145   7.16e+02  6.48e+01  1.37e-02  1.00e-03   210  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+call  211   chi2/N = 1.0365   time = 11.6 s
+    np set =[     1.5,  0.02726,  0.01139,   0.3789,   0.9935,   0.0001,   0.6991,    5.476,    31.58,   0.4548,  0.01628,   0.0001,    1.864,        1,        0,     0.04]
+call  212   chi2/N = 1.0367   time = 11.8 s
+    np set =[     1.5,  0.02731,  0.01142,    0.379,   0.9947,   0.0001,   0.7024,    5.523,    31.65,    0.445,   0.0162,  0.01753,    1.863,        1,        0,     0.04]
+  1    146   7.16e+02  6.00e+01  6.86e-03  1.00e-03   212  
+call  213   chi2/N = 1.0364   time = 11.9 s
+    np set =[     1.5,  0.02721,  0.01145,   0.3793,   0.9941,   0.0001,   0.7029,     5.48,    31.66,   0.4545,  0.01617,   0.0001,    1.861,        1,        0,     0.04]
+  1    147   7.16e+02  5.93e+01  6.86e-03  1.00e-03   213  
+call  214   chi2/N = 1.0364   time = 11.7 s
+    np set =[     1.5,  0.02714,  0.01144,   0.3794,   0.9946,   0.0001,   0.7037,    5.457,    31.67,   0.4604,  0.01605,   0.0001,    1.858,        1,        0,     0.04]
+  1    148   7.16e+02  5.99e+01  2.74e-02  1.00e-03   214  
+call  215   chi2/N = 1.0363   time = 11.7 s
+    np set =[     1.5,  0.02684,  0.01135,   0.3788,   0.9961,   0.0001,   0.7051,    5.425,    31.69,   0.4856,  0.01584,   0.0001,    1.843,        1,        0,     0.04]
+  1    149   7.16e+02  4.28e+01  2.74e-02  1.00e-03   215  
+call  216   chi2/N = 1.0362   time = 11.7 s
+    np set =[     1.5,  0.02659,  0.01121,   0.3807,   0.9952,   0.0001,   0.7049,    5.437,    31.72,   0.4981,  0.01522,   0.0001,     1.85,        1,        0,     0.04]
+  1    150   7.16e+02  5.92e+01  1.10e-01  1.00e-03   216  
+call  217   chi2/N = 1.0359   time = 11.8 s
+    np set =[     1.5,  0.02549,  0.01073,   0.3872,    1.006,   0.0001,   0.7029,    5.244,    31.83,   0.5324,  0.01215,   0.0001,    1.856,        1,        0,     0.04]
+  1    151   7.16e+02  9.17e+01  4.39e-01  1.00e-03   217  
+call  218   chi2/N = 1.0359   time = 11.7 s
+    np set =[     1.5,  0.02529,  0.01055,   0.3888,    1.014,   0.0001,   0.6946,    5.195,    31.51,   0.5361,  0.01097,   0.0001,    1.855,        1,        0,     0.04]
+  1    152   7.16e+02  8.80e+01  2.20e-01  1.00e-03   218  
+call  219   chi2/N = 1.0361   time = 11.7 s
+    np set =[     1.5,   0.0248,  0.01086,   0.3832,    1.021,   0.0001,   0.7027,    5.286,    31.84,   0.5138,  0.01359,   0.0001,    1.878,        1,        0,     0.04]
+call  220   chi2/N = 1.0382   time = 11.7 s
+    np set =[     1.5,  0.02532,  0.01061,    0.387,    1.014,  0.04322,   0.6944,    5.215,    31.52,   0.5474,  0.01011,  0.03687,    1.873,        1,        0,     0.04]
+  1    153   7.16e+02  8.61e+01  8.53e-02  1.00e-03   220  
+call  221   chi2/N = 1.0360   time = 11.7 s
+    np set =[     1.5,  0.02536,  0.01087,   0.3884,     1.02,   0.0001,   0.6979,    5.176,    31.96,   0.4963,  0.01092,   0.0001,    1.885,        1,        0,     0.04]
+call  222   chi2/N = 1.0382   time = 11.8 s
+    np set =[     1.5,  0.02547,  0.01053,   0.3901,    1.017, 0.0001798,   0.6969,    5.141,    31.49,   0.5565,  0.01147,  0.03583,    1.872,        1,        0,     0.04]
+  1    154   7.16e+02  8.62e+01  4.26e-02  1.00e-03   222  
+call  223   chi2/N = 1.0359   time = 11.7 s
+    np set =[     1.5,  0.02502,   0.0106,   0.3851,    1.013,   0.0001,   0.7019,     5.17,    31.57,   0.5269,  0.01223,   0.0001,    1.872,        1,        0,     0.04]
+call  224   chi2/N = 1.0367   time = 11.6 s
+    np set =[     1.5,  0.02542,  0.01044,   0.3881,    1.017, 0.003239,   0.6965,    5.277,    31.55,   0.5283,  0.01092,   0.0001,     1.85,        1,        0,     0.04]
+  1    155   7.16e+02  8.63e+01  2.13e-02  1.00e-03   224  
+call  225   chi2/N = 1.0359   time = 11.7 s
+    np set =[     1.5,  0.02524,  0.01063,   0.3872,    1.014,   0.0001,   0.6984,    5.175,    31.55,     0.53,  0.01159,   0.0001,     1.86,        1,        0,     0.04]
+call  226   chi2/N = 1.0377   time = 11.6 s
+    np set =[     1.5,  0.02528,  0.01055,   0.3887,    1.014,   0.0001,   0.6944,    5.191,    31.52,   0.5346,  0.01095,   0.1051,    1.853,        1,        0,     0.04]
+  1    156   7.16e+02  6.73e+01  1.07e-02  1.00e-03   226  
+call  227   chi2/N = 1.0359   time = 11.8 s
+    np set =[     1.5,  0.02522,  0.01054,   0.3886,    1.013,   0.0001,   0.6959,    5.246,    31.53,    0.533,  0.01085,   0.0001,    1.863,        1,        0,     0.04]
+  1    157   7.16e+02  5.82e+01  4.26e-02  1.00e-03   227  
+call  228   chi2/N = 1.0358   time = 11.7 s
+    np set =[     1.5,  0.02493,  0.01057,   0.3901,    1.008,   0.0001,   0.7075,    5.316,    31.49,   0.5241,   0.0105,   0.0001,    1.866,        1,        0,     0.04]
+  1    158   7.16e+02  6.89e+01  4.26e-02  1.00e-03   228  
+call  229   chi2/N = 1.0358   time = 11.6 s
+    np set =[     1.5,  0.02466,  0.01059,   0.3899,    1.005,   0.0001,   0.7176,    5.317,    31.53,   0.5074,  0.01043,   0.0001,    1.879,        1,        0,     0.04]
+  1    159   7.16e+02  5.85e+01  1.50e-01  1.00e-03   229  
+call  230   chi2/N = 1.0358   time = 11.7 s
+    np set =[     1.5,  0.02467,   0.0106,   0.3899,    1.005,   0.0001,    0.718,    5.316,    31.52,   0.5046,  0.01039,   0.0001,    1.881,        1,        0,     0.04]
+  1    160   7.16e+02  5.76e+01  3.01e-01  1.00e-03   230  
+call  231   chi2/N = 1.0361   time = 11.7 s
+    np set =[     1.5,  0.02468,  0.01059,   0.3911,    1.004,  0.01105,   0.7171,    5.317,     31.5,   0.4896,  0.01086,   0.0001,    1.883,        1,        0,     0.04]
+  1    161   7.16e+02  5.78e+01  3.01e-02  1.00e-03   231  
+call  232   chi2/N = 1.0358   time = 11.7 s
+    np set =[     1.5,  0.02442,  0.01055,   0.3897,    1.006,   0.0001,   0.7177,     5.32,    31.67,   0.5377,  0.01007,   0.0001,    1.869,        1,        0,     0.04]
+  1    162   7.16e+02  5.09e+01  3.01e-02  1.00e-03   232  
+call  233   chi2/N = 1.0358   time = 11.7 s
+    np set =[     1.5,  0.02458,  0.01051,   0.3892,    1.004,   0.0001,   0.7137,    5.348,    31.72,   0.5527,  0.01049,   0.0001,     1.86,        1,        0,     0.04]
+call  234   chi2/N = 1.0362   time = 11.8 s
+    np set =[     1.5,  0.02444,  0.01052,   0.3896,    1.005,   0.0001,   0.7173,    5.317,    31.72,   0.5346, 0.009981,  0.04283,     1.88,        1,        0,     0.04]
+  1    163   7.16e+02  5.10e+01  1.50e-02  1.00e-03   234  
+call  235   chi2/N = 1.0358   time = 12.2 s
+    np set =[     1.5,  0.02443,  0.01051,   0.3902,    1.006,   0.0001,   0.7168,    5.273,    31.76,   0.5267, 0.009953,   0.0001,    1.879,        1,        0,     0.04]
+  1    164   7.16e+02  5.34e+01  1.50e-02  1.00e-03   235  
+call  236   chi2/N = 1.0358   time = 11.6 s
+    np set =[     1.5,  0.02441,  0.01057,   0.3898,    1.006,   0.0001,   0.7208,    5.266,    31.78,   0.5275,  0.01017,   0.0001,    1.874,        1,        0,     0.04]
+call  237   chi2/N = 1.0359   time = 11.7 s
+    np set =[     1.5,  0.02444,  0.01047,   0.3899,    1.005, 0.002045,   0.7173,    5.225,    31.73,   0.5274, 0.009926,  0.01074,    1.877,        1,        0,     0.04]
+  1    165   7.16e+02  5.52e+01  7.52e-03  1.00e-03   237  
+call  238   chi2/N = 1.0358   time = 11.6 s
+    np set =[     1.5,  0.02433,  0.01049,   0.3898,    1.007,   0.0001,   0.7174,    5.294,    31.72,   0.5274, 0.009991,   0.0001,    1.881,        1,        0,     0.04]
+call  239   chi2/N = 1.0359   time = 11.6 s
+    np set =[     1.5,  0.02441,  0.01051,     0.39,    1.006,   0.0001,   0.7165,    5.276,    31.76,   0.5237, 0.009903,   0.0152,    1.877,        1,        0,     0.04]
+  1    166   7.16e+02  5.21e+01  3.76e-03  1.00e-03   239  
+call  240   chi2/N = 1.0358   time = 11.6 s
+    np set =[     1.5,  0.02441,  0.01052,   0.3903,    1.007,   0.0001,    0.717,    5.275,    31.74,   0.5275, 0.009847,   0.0001,    1.877,        1,        0,     0.04]
+  1    167   7.16e+02  5.11e+01  1.50e-02  1.00e-03   240  
+call  241   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02435,  0.01054,   0.3911,     1.01,   0.0001,   0.7172,    5.263,    31.69,   0.5277, 0.009332,   0.0001,    1.873,        1,        0,     0.04]
+  1    168   7.16e+02  4.96e+01  6.02e-02  1.00e-03   241  
+call  242   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02415,  0.01045,   0.3936,    1.015,   0.0001,   0.7165,    5.193,     31.5,   0.5073, 0.007891,   0.0001,    1.887,        1,        0,     0.04]
+  1    169   7.16e+02  5.63e+01  1.73e-01  1.00e-03   242  
+call  243   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02416,  0.01044,   0.3939,    1.016,   0.0001,   0.7157,    5.187,     31.5,   0.5077, 0.007529,   0.0001,    1.886,        1,        0,     0.04]
+  1    170   7.16e+02  5.17e+01  8.65e-02  1.00e-03   243  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  1.00s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.96s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+call  244   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02415,  0.01044,   0.3939,    1.015,   0.0001,   0.7159,    5.188,     31.5,   0.5078, 0.007513,   0.0001,    1.886,        1,        0,     0.04]
+  1    171   7.16e+02  4.96e+01  1.73e-01  1.00e-03   244  
+call  245   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02415,  0.01044,   0.3939,    1.015,   0.0001,   0.7158,    5.187,     31.5,   0.5078, 0.007481,   0.0001,    1.886,        1,        0,     0.04]
+call  246   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02415,  0.01045,   0.3938,    1.015, 0.000656,   0.7158,    5.185,     31.5,   0.5081, 0.007503,   0.0001,    1.887,        1,        0,     0.04]
+  1    172   7.16e+02  4.95e+01  1.00e-03  1.00e-03   246  
+call  247   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02414,  0.01044,   0.3939,    1.015,   0.0001,    0.716,    5.183,    31.49,   0.5085, 0.007532,   0.0001,    1.886,        1,        0,     0.04]
+call  248   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02416,  0.01044,   0.3938,    1.016, 0.0005482,   0.7158,    5.186,     31.5,   0.5078, 0.007527, 0.001952,    1.886,        1,        0,     0.04]
+  1    173   7.16e+02  4.89e+01  1.00e-03  1.00e-03   248  
+call  249   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02415,  0.01044,   0.3938,    1.016,   0.0001,   0.7158,    5.184,     31.5,   0.5075, 0.007528,   0.0001,    1.887,        1,        0,     0.04]
+call  250   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02416,  0.01044,    0.394,    1.015, 0.0006337,   0.7159,    5.189,     31.5,   0.5082, 0.007531,   0.0001,    1.887,        1,        0,     0.04]
+  1    174   7.16e+02  4.78e+01  1.00e-03  1.00e-03   250  
+call  251   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02415,  0.01044,   0.3938,    1.016,   0.0001,   0.7159,     5.19,     31.5,   0.5079, 0.007526,   0.0001,    1.885,        1,        0,     0.04]
+call  252   chi2/N = 1.0358   time = 11.8 s
+    np set =[     1.5,  0.02414,  0.01044,   0.3939,    1.015,   0.0001,   0.7159,    5.189,     31.5,   0.5077, 0.007512,  0.00798,    1.886,        1,        0,     0.04]
+  1    175   7.16e+02  4.01e+01  1.00e-03  1.00e-03   252  
+call  253   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02414,  0.01044,   0.3939,    1.015,   0.0001,    0.716,    5.187,     31.5,   0.5075, 0.007508,   0.0001,    1.886,        1,        0,     0.04]
+call  254   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02414,  0.01043,   0.3938,    1.015, 0.0003153,   0.7158,    5.189,     31.5,   0.5072, 0.007524, 0.0007731,    1.887,        1,        0,     0.04]
+  1    176   7.16e+02  3.63e+01  1.00e-03  1.00e-03   254  
+call  255   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02415,  0.01044,   0.3939,    1.015,   0.0001,   0.7161,    5.182,     31.5,   0.5065, 0.007509,   0.0001,    1.886,        1,        0,     0.04]
+call  256   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02414,  0.01044,   0.3939,    1.015, 0.0005077,   0.7162,     5.19,     31.5,   0.5069, 0.007497, 0.0005902,    1.887,        1,        0,     0.04]
+  1    177   7.16e+02  3.68e+01  1.00e-03  1.00e-03   256  
+call  257   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02414,  0.01044,   0.3939,    1.015,   0.0001,   0.7161,    5.193,     31.5,   0.5079, 0.007495,   0.0001,    1.887,        1,        0,     0.04]
+  1    178   7.16e+02  3.69e+01  4.00e-03  1.00e-03   257  
+call  258   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,   0.0241,  0.01044,    0.394,    1.015,   0.0001,   0.7167,    5.213,     31.5,   0.5077, 0.007432,   0.0001,    1.888,        1,        0,     0.04]
+  1    179   7.16e+02  3.65e+01  1.60e-02  1.00e-03   258  
+call  259   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02399,  0.01042,   0.3942,    1.013,   0.0001,   0.7203,     5.21,    31.56,   0.5137, 0.007227,   0.0001,    1.887,        1,        0,     0.04]
+  1    180   7.16e+02  3.53e+01  1.60e-02  1.00e-03   259  
+call  260   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02395,  0.01041,   0.3949,     1.01,   0.0001,   0.7236,    5.222,    31.52,   0.5037, 0.006954,   0.0001,    1.893,        1,        0,     0.04]
+  1    181   7.16e+02  3.71e+01  1.60e-02  1.00e-03   260  
+call  261   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02386,  0.01047,   0.3951,    1.013,   0.0001,   0.7259,     5.21,    31.55,   0.4906, 0.006771,   0.0001,      1.9,        1,        0,     0.04]
+  1    182   7.16e+02  3.76e+01  6.40e-02  1.00e-03   261  
+call  262   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02377,  0.01052,    0.395,    1.014,   0.0001,   0.7284,    5.196,    31.52,   0.4759, 0.006718,   0.0001,    1.909,        1,        0,     0.04]
+  1    183   7.16e+02  3.61e+01  1.28e-01  1.00e-03   262  
+call  263   chi2/N = 1.0364   time = 11.8 s
+    np set =[     1.5,   0.0241,  0.01089,   0.3883,    1.006,   0.0001,   0.7384,    5.311,    31.68,   0.4509,  0.01262,   0.0001,    1.915,        1,        0,     0.04]
+  1    184   7.16e+02  3.57e+01  6.40e-02  1.00e-03   263  
+call  264   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,   0.0236,  0.01048,   0.3947,    1.016,   0.0001,   0.7295,    5.177,    31.34,   0.4719,  0.00686,   0.0001,    1.912,        1,        0,     0.04]
+call  265   chi2/N = 1.0361   time = 11.7 s
+    np set =[     1.5,  0.02367,  0.01054,   0.3959,    1.013, 0.001935,   0.7273,    5.184,    31.53,   0.4703, 0.007065, 0.005291,    1.903,        1,        0,     0.04]
+  1    185   7.16e+02  3.58e+01  2.18e-02  1.00e-03   265  
+call  266   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02371,  0.01054,   0.3936,    1.014,   0.0001,   0.7306,    5.218,    31.48,   0.4736, 0.007785,   0.0001,     1.91,        1,        0,     0.04]
+call  267   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02378,  0.01052,   0.3948,    1.015, 0.003744,   0.7286,    5.208,    31.52,   0.4739, 0.006652,   0.0001,    1.903,        1,        0,     0.04]
+  1    186   7.16e+02  3.43e+01  1.09e-02  1.00e-03   267  
+call  268   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02367,  0.01047,    0.395,    1.015,   0.0001,   0.7271,     5.17,    31.53,   0.4754, 0.006654,   0.0001,    1.918,        1,        0,     0.04]
+call  269   chi2/N = 1.0358   time = 11.7 s
+    np set =[     1.5,  0.02379,  0.01052,   0.3953,    1.015, 0.005701,   0.7286,    5.188,    31.52,   0.4789, 0.006764,   0.0001,    1.911,        1,        0,     0.04]
+  1    187   7.16e+02  3.65e+01  5.46e-03  1.00e-03   269  
+call  270   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02375,  0.01051,   0.3952,    1.015,   0.0001,   0.7281,     5.17,    31.49,   0.4762, 0.006567,   0.0001,     1.91,        1,        0,     0.04]
+  1    188   7.16e+02  3.67e+01  5.46e-03  1.00e-03   270  
+call  271   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02372,  0.01051,   0.3954,    1.016,   0.0001,   0.7274,    5.201,    31.47,   0.4762, 0.006469,   0.0001,    1.911,        1,        0,     0.04]
+call  272   chi2/N = 1.0358   time = 11.7 s
+    np set =[     1.5,  0.02375,  0.01051,   0.3952,    1.015,   0.0001,   0.7282,     5.17,    31.49,   0.4763, 0.006562,  0.02734,     1.91,        1,        0,     0.04]
+  1    189   7.16e+02  3.14e+01  2.73e-03  1.00e-03   272  
+call  273   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02376,   0.0105,   0.3953,    1.015,   0.0001,    0.728,    5.178,    31.48,   0.4735,  0.00653,   0.0001,    1.912,        1,        0,     0.04]
+  1    190   7.16e+02  3.25e+01  2.73e-03  1.00e-03   273  
+call  274   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02374,   0.0105,   0.3955,    1.015,   0.0001,   0.7281,    5.171,    31.48,   0.4733, 0.006427,   0.0001,    1.911,        1,        0,     0.04]
+  1    191   7.16e+02  3.29e+01  2.73e-03  1.00e-03   274  
+call  275   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02372,  0.01049,   0.3956,    1.015,   0.0001,   0.7283,    5.174,    31.48,    0.473,  0.00632,   0.0001,    1.912,        1,        0,     0.04]
+  1    192   7.16e+02  3.36e+01  2.73e-03  1.00e-03   275  
+call  276   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,   0.0237,  0.01048,   0.3957,    1.015,   0.0001,   0.7286,    5.167,    31.48,    0.473, 0.006185,   0.0001,    1.913,        1,        0,     0.04]
+  1    193   7.16e+02  3.18e+01  1.09e-02  1.00e-03   276  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+call  277   chi2/N = 1.0357   time = 11.9 s
+    np set =[     1.5,  0.02362,  0.01046,   0.3962,    1.016,   0.0001,   0.7296,    5.166,    31.46,   0.4716, 0.005675,   0.0001,    1.914,        1,        0,     0.04]
+  1    194   7.16e+02  3.10e+01  4.37e-02  1.00e-03   277  
+call  278   chi2/N = 1.0357   time = 11.9 s
+    np set =[     1.5,  0.02351,  0.01042,   0.3978,    1.016,   0.0001,   0.7313,    5.143,    31.43,    0.466, 0.004475,   0.0001,    1.918,        1,        0,     0.04]
+  1    195   7.16e+02  3.33e+01  9.78e-02  1.00e-03   278  
+call  279   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02347,   0.0104,   0.3981,    1.015,   0.0001,   0.7326,    5.145,    31.43,   0.4668, 0.003988,   0.0001,    1.919,        1,        0,     0.04]
+  1    196   7.16e+02  2.96e+01  1.96e-01  1.00e-03   279  
+call  280   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02347,   0.0104,    0.398,    1.014,   0.0001,   0.7335,    5.151,    31.42,   0.4653, 0.003966,   0.0001,    1.919,        1,        0,     0.04]
+call  281   chi2/N = 1.0357   time = 11.9 s
+    np set =[     1.5,  0.02347,  0.01038,   0.3981,    1.014, 0.0002381,   0.7323,     5.15,    31.42,   0.4706, 0.003982,   0.0001,    1.917,        1,        0,     0.04]
+  1    197   7.16e+02  2.97e+01  4.04e-03  1.00e-03   281  
+call  282   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02346,  0.01042,    0.398,    1.016,   0.0001,   0.7327,    5.138,    31.45,    0.465, 0.003958,   0.0001,    1.919,        1,        0,     0.04]
+  1    198   7.16e+02  2.92e+01  1.62e-02  1.00e-03   282  
+call  283   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02343,  0.01046,   0.3981,    1.018,   0.0001,   0.7336,    5.129,    31.45,   0.4552, 0.003828,   0.0001,    1.925,        1,        0,     0.04]
+  1    199   7.16e+02  2.94e+01  4.05e-02  1.00e-03   283  
+call  284   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02344,  0.01051,   0.3981,    1.018,   0.0001,   0.7355,    5.132,    31.44,   0.4413, 0.003848,   0.0001,    1.932,        1,        0,     0.04]
+  1    200   7.16e+02  2.81e+01  8.10e-02  1.00e-03   284  
+call  285   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02344,  0.01051,   0.3981,    1.018,   0.0001,   0.7356,    5.132,    31.44,   0.4407, 0.003877,   0.0001,    1.932,        1,        0,     0.04]
+call  286   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02345,   0.0105,   0.3981,    1.018,   0.0001,   0.7356,    5.136,    31.44,   0.4414, 0.003847, 0.002775,    1.932,        1,        0,     0.04]
+  1    201   7.16e+02  2.79e+01  1.00e-03  1.00e-03   286  
+call  287   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02344,   0.0105,   0.3981,    1.018,   0.0001,   0.7355,    5.138,    31.45,   0.4412, 0.003846,   0.0001,    1.932,        1,        0,     0.04]
+call  288   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02343,  0.01051,   0.3981,    1.018,   0.0001,   0.7354,    5.133,    31.44,   0.4406, 0.003846, 0.007718,    1.931,        1,        0,     0.04]
+  1    202   7.16e+02  1.57e+01  1.00e-03  1.00e-03   288  
+call  289   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02343,  0.01051,   0.3981,    1.018,   0.0001,   0.7355,    5.127,    31.44,   0.4418, 0.003855,   0.0001,    1.932,        1,        0,     0.04]
+  1    203   7.16e+02  1.56e+01  1.00e-03  1.00e-03   289  
+call  290   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02344,  0.01051,   0.3981,    1.018,   0.0001,   0.7354,    5.128,    31.45,   0.4415, 0.003838,   0.0001,    1.932,        1,        0,     0.04]
+  1    204   7.16e+02  1.55e+01  1.00e-03  1.00e-03   290  
+call  291   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02344,  0.01052,   0.3981,    1.018,   0.0001,   0.7355,    5.133,    31.45,   0.4421, 0.003837,   0.0001,    1.932,        1,        0,     0.04]
+  1    205   7.16e+02  1.59e+01  1.00e-03  1.00e-03   291  
+call  292   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02343,  0.01051,   0.3981,    1.018,   0.0001,   0.7356,    5.129,    31.46,   0.4421, 0.003837,   0.0001,    1.932,        1,        0,     0.04]
+call  293   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02344,  0.01052,   0.3981,    1.018, 0.001525,   0.7355,    5.133,    31.45,   0.4421, 0.003837,   0.0001,    1.932,        1,        0,     0.04]
+  1    206   7.16e+02  1.54e+01  1.00e-03  1.00e-03   293  
+call  294   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02343,  0.01051,   0.3981,    1.018,   0.0001,   0.7354,    5.131,    31.45,   0.4419, 0.003841,   0.0001,    1.933,        1,        0,     0.04]
+  1    207   7.16e+02  1.55e+01  1.00e-03  1.00e-03   294  
+call  295   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02341,  0.01051,   0.3981,    1.018,   0.0001,   0.7355,     5.13,    31.45,    0.442, 0.003827,   0.0001,    1.933,        1,        0,     0.04]
+  1    208   7.16e+02  1.58e+01  4.00e-03  1.00e-03   295  
+call  296   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02337,   0.0105,   0.3982,    1.018,   0.0001,   0.7358,    5.127,    31.44,   0.4422, 0.003666,   0.0001,    1.934,        1,        0,     0.04]
+  1    209   7.16e+02  1.61e+01  1.60e-02  1.00e-03   296  
+call  297   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01047,   0.3987,    1.019,   0.0001,   0.7367,    5.112,    31.42,   0.4405, 0.002883,   0.0001,    1.937,        1,        0,     0.04]
+  1    210   7.16e+02  1.55e+01  6.40e-02  1.00e-03   297  
+call  298   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01045,   0.3993,    1.019,   0.0001,    0.737,    5.112,    31.42,   0.4404, 0.002076,   0.0001,    1.937,        1,        0,     0.04]
+  1    211   7.16e+02  1.41e+01  3.20e-02  1.00e-03   298  
+call  299   chi2/N = 1.0357   time = 12.0 s
+    np set =[     1.5,  0.02325,  0.01046,   0.3992,     1.02,   0.0001,   0.7365,    5.107,    31.43,   0.4392, 0.002161,   0.0001,    1.937,        1,        0,     0.04]
+call  300   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01044,   0.3997,    1.019,   0.0001,   0.7369,     5.11,    31.42,   0.4424, 0.002122, 0.003402,    1.935,        1,        0,     0.04]
+  1    212   7.16e+02  1.41e+01  4.78e-03  1.00e-03   300  
+call  301   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02323,  0.01045,   0.3993,    1.019,   0.0001,   0.7368,    5.117,    31.42,   0.4464, 0.002101,   0.0001,    1.933,        1,        0,     0.04]
+call  302   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02325,  0.01045,   0.3993,    1.019,   0.0001,   0.7371,    5.129,    31.42,   0.4402, 0.002077,  0.01296,    1.937,        1,        0,     0.04]
+  1    213   7.16e+02  1.34e+01  2.39e-03  1.00e-03   302  
+call  303   chi2/N = 1.0357   time = 11.9 s
+    np set =[     1.5,  0.02325,  0.01045,   0.3993,    1.019,   0.0001,   0.7372,     5.13,    31.43,     0.44,  0.00208,   0.0001,    1.937,        1,        0,     0.04]
+call  304   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01045,   0.3992,    1.019,   0.0001,   0.7372,    5.109,    31.42,   0.4401, 0.002078, 0.001089,    1.936,        1,        0,     0.04]
+  1    214   7.16e+02  1.29e+01  1.00e-03  1.00e-03   304  
+call  305   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01045,   0.3992,    1.019,   0.0001,   0.7371,    5.109,    31.42,   0.4413, 0.002073, 0.001469,    1.937,        1,        0,     0.04]
+call  306   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02326,  0.01045,   0.3993,    1.019, 0.001525,    0.737,    5.112,    31.42,   0.4404, 0.002076,   0.0001,    1.937,        1,        0,     0.04]
+  1    215   7.16e+02  1.35e+01  1.00e-03  1.00e-03   306  
+call  307   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01044,   0.3992,    1.019,   0.0001,   0.7369,    5.113,    31.42,   0.4408, 0.002075,   0.0001,    1.937,        1,        0,     0.04]
+call  308   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02325,  0.01045,   0.3993,    1.019,   0.0001,   0.7369,    5.109,    31.42,   0.4402, 0.002075, 0.002433,    1.936,        1,        0,     0.04]
+  1    216   7.16e+02  1.14e+01  1.00e-03  1.00e-03   308  
+call  309   chi2/N = 1.0357   time = 11.8 s
+    np set =[     1.5,  0.02325,  0.01045,   0.3991,    1.019,   0.0001,   0.7371,    5.114,    31.41,   0.4405, 0.002063, 0.004738,    1.937,        1,        0,     0.04]
+  1    217   7.16e+02  1.14e+01  4.00e-03  1.00e-03   309  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+call  310   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02329,  0.01047,   0.3992,    1.019,   0.0001,   0.7366,     5.12,    31.42,   0.4409,  0.00201, 0.006375,    1.935,        1,        0,     0.04]
+  1    218   7.16e+02  1.14e+01  2.00e-03  1.00e-03   310  
+call  311   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02326,  0.01046,   0.3991,    1.019,   0.0001,    0.737,    5.118,    31.41,   0.4407, 0.002164, 0.004921,    1.936,        1,        0,     0.04]
+  1    219   7.16e+02  1.14e+01  1.00e-03  1.00e-03   311  
+call  312   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02325,  0.01045,   0.3991,    1.019,   0.0001,    0.737,    5.115,    31.41,   0.4405, 0.002017, 0.005174,    1.937,        1,        0,     0.04]
+  1    220   7.16e+02  1.14e+01  4.00e-03  1.00e-03   312  
+call  313   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02323,  0.01046,   0.3992,     1.02,   0.0001,    0.737,    5.111,    31.41,   0.4403, 0.001824, 0.006227,    1.937,        1,        0,     0.04]
+  1    221   7.16e+02  1.14e+01  1.60e-02  1.00e-03   313  
+call  314   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02317,  0.01044,   0.3994,    1.021,   0.0001,   0.7367,    5.096,     31.4,   0.4359, 0.0009662,  0.01176,    1.941,        1,        0,     0.04]
+  1    222   7.16e+02  1.16e+01  6.40e-02  1.00e-03   314  
+call  315   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02307,  0.01045,   0.3996,    1.022,   0.0001,   0.7383,    5.088,    31.33,   0.4312,   0.0001,  0.02043,    1.943,        1,        0,     0.04]
+  1    223   7.16e+02  1.16e+01  1.28e-01  1.00e-03   315  
+call  316   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02298,  0.01074,   0.3989,    1.022,   0.0001,   0.7548,    5.079,    30.97,    0.356,   0.0001,  0.03643,    1.971,        1,        0,     0.04]
+  1    224   7.16e+02  1.16e+01  6.40e-02  1.00e-03   316  
+call  317   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02294,  0.01055,   0.3996,    1.023,   0.0001,   0.7453,    5.073,    31.16,   0.3994,   0.0001,  0.02417,    1.957,        1,        0,     0.04]
+  1    225   7.16e+02  1.16e+01  3.66e-02  1.00e-03   317  
+call  318   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02294,  0.01049,   0.3993,    1.023,   0.0001,    0.742,    5.077,    31.24,   0.4155,   0.0001,   0.0225,    1.951,        1,        0,     0.04]
+call  319   chi2/N = 1.0356   time = 11.8 s
+    np set =[     1.5,  0.02292,   0.0105,   0.3999,    1.024,   0.0001,   0.7423,    5.073,    31.23,   0.4184, 0.0001305,  0.02813,    1.948,        1,        0,     0.04]
+  1    226   7.16e+02  1.17e+01  1.72e-02  1.00e-03   319  
+call  320   chi2/N = 1.0356   time = 12.0 s
+    np set =[     1.5,  0.02302,   0.0105,   0.3997,    1.022,   0.0001,   0.7425,    5.084,    31.21,   0.4185,   0.0001,  0.02248,    1.946,        1,        0,     0.04]
+call  321   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02293,  0.01052,    0.399,    1.023, 0.002527,   0.7424,    5.072,    31.25,   0.4167,   0.0001,  0.02994,    1.949,        1,        0,     0.04]
+  1    227   7.16e+02  1.07e+01  8.07e-03  1.00e-03   321  
+call  322   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02293,  0.01052,   0.3996,    1.024,   0.0001,   0.7433,    5.058,    31.29,   0.4171,   0.0001,  0.02287,    1.951,        1,        0,     0.04]
+call  323   chi2/N = 1.0357   time = 11.7 s
+    np set =[     1.5,  0.02292,  0.01049,   0.3995,    1.023, 0.002479,   0.7418,    5.075,    31.23,   0.4172,   0.0001,  0.02796,    1.955,        1,        0,     0.04]
+  1    228   7.16e+02  1.09e+01  4.04e-03  1.00e-03   323  
+call  324   chi2/N = 1.0356   time = 11.5 s
+    np set =[     1.5,  0.02296,  0.01052,   0.3995,    1.024,   0.0001,   0.7416,    5.085,    31.23,   0.4166,   0.0001,   0.0246,    1.952,        1,        0,     0.04]
+call  325   chi2/N = 1.0357   time = 11.6 s
+    np set =[     1.5,  0.02297,  0.01051,   0.3995,    1.024,  0.00195,   0.7418,    5.093,    31.23,    0.417,   0.0001,  0.02292,    1.952,        1,        0,     0.04]
+  1    229   7.16e+02  1.07e+01  2.02e-03  1.00e-03   325  
+call  326   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02295,  0.01052,   0.3995,    1.024,   0.0001,   0.7415,    5.093,    31.24,   0.4142,   0.0001,   0.0259,    1.951,        1,        0,     0.04]
+  1    230   7.16e+02  8.55e+00  2.02e-03  1.00e-03   326  
+call  327   chi2/N = 1.0356   time = 11.8 s
+    np set =[     1.5,  0.02297,  0.01052,   0.3994,    1.024,   0.0001,   0.7414,    5.077,    31.24,   0.4136,   0.0001,  0.03237,    1.951,        1,        0,     0.04]
+  1    231   7.16e+02  1.31e+01  8.07e-03  1.00e-03   327  
+call  328   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02306,  0.01053,   0.3993,    1.023,   0.0001,   0.7414,    5.079,    31.27,   0.4085,   0.0001,  0.05552,    1.953,        1,        0,     0.04]
+  1    232   7.16e+02  1.09e+01  3.23e-02  1.00e-03   328  
+call  329   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,   0.0232,   0.0106,   0.3996,    1.021,   0.0001,   0.7433,    5.093,    31.34,    0.399,   0.0001,  0.05863,    1.955,        1,        0,     0.04]
+  1    233   7.16e+02  1.12e+01  1.63e-02  1.00e-03   329  
+call  330   chi2/N = 1.0356   time = 11.8 s
+    np set =[     1.5,  0.02315,  0.01057,   0.3995,    1.021,   0.0001,   0.7437,    5.097,    31.33,   0.4031,   0.0001,  0.05876,    1.954,        1,        0,     0.04]
+call  331   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02321,   0.0106,   0.3995,    1.021,   0.0001,   0.7433,    5.094,    31.34,   0.3988, 0.0003952,   0.0483,    1.955,        1,        0,     0.04]
+  1    234   7.16e+02  1.11e+01  5.22e-03  1.00e-03   331  
+call  332   chi2/N = 1.0356   time = 11.9 s
+    np set =[     1.5,  0.02318,  0.01059,   0.3996,    1.022,   0.0001,   0.7429,    5.087,    31.31,   0.3998,   0.0001,  0.05931,    1.954,        1,        0,     0.04]
+  1    235   7.16e+02  1.12e+01  4.16e-03  1.00e-03   332  
+call  333   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02319,  0.01058,   0.3995,    1.021,   0.0001,   0.7425,    5.087,    31.32,   0.4007,   0.0001,  0.05831,    1.954,        1,        0,     0.04]
+call  334   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02317,  0.01059,   0.3997,    1.021, 0.001887,   0.7427,    5.082,    31.31,   0.3996, 0.0001153,  0.06305,    1.955,        1,        0,     0.04]
+  1    236   7.16e+02  1.14e+01  2.04e-03  1.00e-03   334  
+call  335   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02317,  0.01059,   0.3995,    1.022,   0.0001,   0.7428,    5.088,    31.32,   0.3992,   0.0001,  0.05869,    1.956,        1,        0,     0.04]
+  1    237   7.16e+02  1.14e+01  8.16e-03  1.00e-03   335  
+call  336   chi2/N = 1.0356   time = 11.8 s
+    np set =[     1.5,  0.02316,   0.0106,   0.3995,    1.022,   0.0001,    0.743,    5.086,    31.33,   0.3981,   0.0001,  0.05855,    1.956,        1,        0,     0.04]
+  1    238   7.16e+02  1.14e+01  1.63e-02  1.00e-03   336  
+call  337   chi2/N = 1.0356   time = 12.1 s
+    np set =[     1.5,  0.02315,   0.0106,   0.3995,    1.022,   0.0001,   0.7431,    5.086,    31.33,   0.3976,   0.0001,  0.05852,    1.957,        1,        0,     0.04]
+  1    239   7.16e+02  1.14e+01  3.27e-02  1.00e-03   337  
+call  338   chi2/N = 1.0356   time = 12.0 s
+    np set =[     1.5,  0.02316,   0.0106,   0.3995,    1.023, 0.0008042,   0.7432,    5.092,    31.34,   0.3975, 0.0001179,  0.07071,    1.955,        1,        0,     0.04]
+  1    240   7.16e+02  1.17e+01  3.27e-03  1.00e-03   338  
+call  339   chi2/N = 1.0356   time = 12.0 s
+    np set =[     1.5,  0.02315,  0.01059,   0.3995,    1.022,   0.0001,   0.7432,    5.079,    31.32,   0.3949,   0.0001,  0.05624,     1.96,        1,        0,     0.04]
+call  340   chi2/N = 1.0356   time = 12.1 s
+    np set =[     1.5,  0.02316,   0.0106,   0.3995,    1.023, 0.0009967,   0.7432,    5.089,    31.33,    0.399,   0.0001,  0.06011,    1.958,        1,        0,     0.04]
+  1    241   7.16e+02  1.19e+01  1.63e-03  1.00e-03   340  
+call  341   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02314,   0.0106,   0.3994,    1.023,   0.0001,    0.743,    5.082,    31.33,   0.3979,   0.0001,  0.05829,    1.958,        1,        0,     0.04]
+call  342   chi2/N = 1.0356   time = 11.6 s
+    np set =[     1.5,  0.02316,   0.0106,   0.3994,    1.022, 0.0005233,   0.7431,    5.079,    31.33,   0.3978,   0.0001,  0.06039,    1.956,        1,        0,     0.04]
+  1    242   7.16e+02  1.08e+01  1.00e-03  1.00e-03   342  
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  1.00s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.99s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.98s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+call  343   chi2/N = 1.0356   time = 11.7 s
+    np set =[     1.5,  0.02315,   0.0106,   0.3994,    1.022,   0.0001,    0.743,    5.093,    31.33,   0.3975,   0.0001,  0.05548,    1.957,        1,        0,     0.04]
+****** DFO-LS Results ******
+Solution xmin = [1.23085904e+00 1.13940961e+00 2.38196906e+00 2.98765434e+00
+ 7.01754386e-05 2.20959709e+00 5.08564510e-01 3.13318652e+00
+ 2.39835048e-01 1.65727544e-03 5.85161697e-03 1.25268433e+00]
+Not showing residual vector because it is too long; check self.resid
+Objective value f(xmin) = 715.5924673
+Needed 343 objective evaluations (at 343 points)
+Not showing approximate Jacobian because it is too long; check self.jacobian
+Solution xmin was evaluation point 337
+Approximate Jacobian formed using evaluation points [329 332 340 322 333 342 334 339 337 330 341 338 331]
+Exit flag = 0
+Success: rho has reached rhoend
+****************************
+
+Total number of chi2 calls:  343
+Total time of minimization:  4023.707358598709
+chi2 = 715.5924673375489    chi2/N = 1.0355896777677986    calls = 343
+[1.5, 0.023152, 0.010601, 0.399456, 1.0224, 0.0001, 0.743088, 5.0856, 31.3319, 0.397647, 0.0001, 0.058516, 1.9567, 1.0, 0.0, 0.04]
+name               |     N |    chi^2/N | sys.shift% |
+-------------------+-------+------------+------------+
+CDF1               |    33 |      0.714 |      6.936 |
+CDF2               |    45 |      2.163 |      1.326 |
+D01                |    16 |      0.723 |     -1.115 |
+D02                |     9 |      2.185 |      0.000 |
+D02m               |     4 |      2.358 |      0.644 |
+A8-46Q66           |     5 |      2.746 |     -2.542 |
+A8-116Q150         |     9 |      0.422 |     -0.667 |
+A8_full_dy         |    39 |      1.424 |      0.857 |
+CMS7               |     8 |      1.736 |      0.000 |
+CMS8               |     8 |      0.799 |      0.000 |
+CMS13-00y04        |    10 |      2.381 |      0.671 |
+CMS13-04y08        |    12 |      1.205 |      1.040 |
+CMS13-08y12        |    13 |      0.726 |      0.705 |
+CMS13-12y16        |    14 |      0.168 |      1.086 |
+CMS13-16y24        |    15 |      0.289 |      0.682 |
+CMS13_dQ_106to170  |    10 |      1.097 |     -0.487 |
+CMS13_dQ_170to350  |    11 |      0.417 |     -0.772 |
+CMS13_dQ_350to1000 |    12 |      0.895 |     -1.223 |
+LHCb7              |    10 |      2.141 |      2.650 |
+LHCb8              |     9 |      1.884 |      2.274 |
+LHCb13_dy          |    49 |      1.446 |      3.555 |
+LHCb5              |    10 |      1.451 |      5.306 |
+PHE200             |     3 |      0.479 |     -4.567 |
+STAR510            |    11 |      1.898 |      9.916 |
+E288-200           |    43 |      0.553 |     33.027 |
+E288-300           |    53 |      0.628 |     33.806 |
+E288-400           |    79 |      0.900 |     33.429 |
+E772               |    35 |      1.156 |     19.732 |
+E605               |    53 |      0.366 |     34.785 |
+E537-dQ            |    57 |      0.421 |     33.814 |
+A7_W-combined      |     2 |      2.955 |      0.000 |
+CMS8_W-electron    |     2 |      5.741 |      0.000 |
+CMS8_W-muon        |     2 |      2.249 |      0.000 |
+-------------------+-------+------------+------------+
+Total              |   691 |      1.036 |            |
+Computation time: 10.8516 s
+name          |     N |    chi^2/N | sys.shift% |
+--------------+-------+------------+------------+
+A7-00y10      |     5 |     15.740 |     -0.026 |
+A7-10y20      |     5 |     20.092 |     -0.027 |
+A7-20y24      |     8 |      2.848 |      0.017 |
+A8-00y04      |     5 |     12.980 |     -0.470 |
+A8-04y08      |     5 |     25.986 |     -0.342 |
+A8-08y12      |     5 |     21.067 |     -0.047 |
+A8-12y16      |     5 |     12.415 |      0.258 |
+A8-16y20      |     5 |      9.066 |      1.348 |
+A8-20y24      |     5 |      3.407 |      2.384 |
+A7_W-electron |     2 |      3.301 |      0.000 |
+A7_W-muon     |     2 |      1.585 |      0.000 |
+A13-norm      |     5 |    209.895 |     -0.037 |
+E537-dxF      |   108 |      0.363 |     32.228 |
+--------------+-------+------------+------------+
+Total         |   165 |     10.454 |            |
+Computation time: 2.9920 s
+# --- scale check 2026-12-19 01:40:34: scales at the minimum vs scales used in this fit ---
+#   param   used_scale    new_scale    new/used   sigma_at_min
+#   x1        0.01881      0.01487        0.79     0.0007434
+#   x2       0.009304     0.008766       0.942     0.0004383
+#   x3         0.1677       0.1097       0.654      0.005487
+#   x4         0.3422       0.2966       0.867       0.01483
+#   x5          1.425        1.235       0.867       0.06175
+#   x6         0.3363       0.3128        0.93       0.01564
+#   x7             10           10           1        0.5249  (cap)
+#   x8             10           10           1         1.785  (cap)
+#   x9          1.658        1.659           1       0.08296
+#   x10       0.06034        0.257        4.26       0.01285
+#   x11            10        4.544       0.454        0.2272
+#   x12         1.562        1.348       0.863       0.06741
+#   spread of new/used (max/min) = 9.37: scales consistent (all within 10x of the median)
+#   initialValues = [1.5, 0.0231525, 0.0106011, 0.399456, 1.02238, 0.0001, 0.743088, 5.08565, 31.3319, 0.397647, 0.0001, 0.0585162, 1.95669, 1, 0, 0.04]
+#   scale_full = numpy.array([1, 0.01487, 0.008766, 0.1097, 0.2966, 1.235, 0.3128, 10, 10, 1.659, 0.257, 4.544, 1.348, 1, 1, 1])
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 

@@ -1,0 +1,87 @@
+nohup: ignoring input
+=== 42 copies made and parsed: t23_pfree, t24_bnpfree, t25_LP, t26_pbnp, t27_ud_mid, t28_ubdb_mid, t29_qqbar_mid, t30_ud_small, t31_univ_small, t32_flavourblind, t33_nolargex, t34_c1zero, t35_dinf006, t36_dinf012, t37_start_t17, t38_collider, t39_plusA13, t40_pluscand, t63_cut_pure025, t64_cut_d020, t41_nolargexres, t42_pdf_qed, t43_pdf_nnpdf, t44_pdf_msht_nnpdf, t45_pdf_ct18, t46_pdf_hera, t47_p05, t48_p3, t49_p10, t50_LP_pfree, t51_LP_flavourblind, t52_rep01, t53_rep02, t54_rep03, t55_rep04, t56_rep05, t57_rep06, t58_rep07, t59_rep08, t60_rep09, t61_rep10, t62_iminuit
+=== 2026-12-18 14:58:56 start t23_pfree (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t23_pfree.txt
+=== 2026-12-18 15:38:03 end   t23_pfree (exit code 0)
+=== 2026-12-18 15:38:03 start t24_bnpfree (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t24_bnpfree.txt
+=== 2026-12-18 15:59:58 end   t24_bnpfree (exit code 0)
+=== 2026-12-18 15:59:58 start t25_LP (INI ART25_main.atmde) -> Logs/DY_only_out_20261218_1458_t25_LP.txt
+=== 2026-12-18 16:03:14 end   t25_LP (exit code 0)
+=== 2026-12-18 16:03:14 start t26_pbnp (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t26_pbnp.txt
+=== 2026-12-18 16:19:52 end   t26_pbnp (exit code 0)
+=== 2026-12-18 16:19:52 start t27_ud_mid (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t27_ud_mid.txt
+=== 2026-12-18 16:56:07 end   t27_ud_mid (exit code 0)
+=== 2026-12-18 16:56:07 start t28_ubdb_mid (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t28_ubdb_mid.txt
+=== 2026-12-18 17:26:39 end   t28_ubdb_mid (exit code 0)
+=== 2026-12-18 17:26:39 start t29_qqbar_mid (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t29_qqbar_mid.txt
+=== 2026-12-18 17:40:01 end   t29_qqbar_mid (exit code 0)
+=== 2026-12-18 17:40:01 start t30_ud_small (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t30_ud_small.txt
+=== 2026-12-18 17:51:36 end   t30_ud_small (exit code 0)
+=== 2026-12-18 17:51:36 start t31_univ_small (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t31_univ_small.txt
+=== 2026-12-18 18:09:03 end   t31_univ_small (exit code 0)
+=== 2026-12-18 18:09:03 start t32_flavourblind (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t32_flavourblind.txt
+=== 2026-12-18 18:24:45 end   t32_flavourblind (exit code 0)
+=== 2026-12-18 18:24:45 start t33_nolargex (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t33_nolargex.txt
+=== 2026-12-18 18:49:58 end   t33_nolargex (exit code 0)
+=== 2026-12-18 18:49:58 start t34_c1zero (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t34_c1zero.txt
+=== 2026-12-18 19:11:56 end   t34_c1zero (exit code 0)
+=== 2026-12-18 19:11:56 start t35_dinf006 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t35_dinf006.txt
+=== 2026-12-18 19:49:00 end   t35_dinf006 (exit code 0)
+=== 2026-12-18 19:49:00 start t36_dinf012 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t36_dinf012.txt
+=== 2026-12-18 20:00:13 end   t36_dinf012 (exit code 0)
+=== 2026-12-18 20:00:13 start t37_start_t17 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t37_start_t17.txt
+=== 2026-12-18 20:18:27 end   t37_start_t17 (exit code 0)
+=== 2026-12-18 20:18:27 start t38_collider (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t38_collider.txt
+=== 2026-12-18 20:59:16 end   t38_collider (exit code 0)
+=== 2026-12-18 20:59:16 start t39_plusA13 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t39_plusA13.txt
+=== 2026-12-18 21:15:25 end   t39_plusA13 (exit code 0)
+=== 2026-12-18 21:15:25 start t40_pluscand (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t40_pluscand.txt
+=== 2026-12-18 21:38:06 end   t40_pluscand (exit code 0)
+=== 2026-12-18 21:38:06 start t63_cut_pure025 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t63_cut_pure025.txt
+=== 2026-12-18 22:02:45 end   t63_cut_pure025 (exit code 0)
+=== 2026-12-18 22:02:45 start t64_cut_d020 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t64_cut_d020.txt
+=== 2026-12-18 22:26:50 end   t64_cut_d020 (exit code 0)
+=== 2026-12-18 22:26:50 start t41_nolargexres (INI ART25_DY_KPC_1.atmde) -> Logs/DY_only_out_20261218_1458_t41_nolargexres.txt
+=== 2026-12-18 23:15:20 end   t41_nolargexres (exit code 0)
+=== 2026-12-18 23:15:20 start t42_pdf_qed (INI ART25_DY_KPC_2.atmde) -> Logs/DY_only_out_20261218_1458_t42_pdf_qed.txt
+=== 2026-12-18 23:25:00 end   t42_pdf_qed (exit code 0)
+=== 2026-12-18 23:25:00 start t43_pdf_nnpdf (INI ART25_DY_KPC_3.atmde) -> Logs/DY_only_out_20261218_1458_t43_pdf_nnpdf.txt
+=== 2026-12-19 00:33:00 end   t43_pdf_nnpdf (exit code 0)
+=== 2026-12-19 00:33:00 start t44_pdf_msht_nnpdf (INI ART25_DY_KPC_4.atmde) -> Logs/DY_only_out_20261218_1458_t44_pdf_msht_nnpdf.txt
+=== 2026-12-19 01:40:34 end   t44_pdf_msht_nnpdf (exit code 0)
+=== 2026-12-19 01:40:34 start t45_pdf_ct18 (INI ART25_DY_KPC_5.atmde) -> Logs/DY_only_out_20261218_1458_t45_pdf_ct18.txt
+=== 2026-12-19 01:55:45 end   t45_pdf_ct18 (exit code 0)
+=== 2026-12-19 01:55:45 start t46_pdf_hera (INI ART25_DY_KPC_6.atmde) -> Logs/DY_only_out_20261218_1458_t46_pdf_hera.txt
+=== 2026-12-19 02:17:50 end   t46_pdf_hera (exit code 0)
+=== 2026-12-19 02:17:50 start t47_p05 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t47_p05.txt
+=== 2026-12-19 02:43:32 end   t47_p05 (exit code 0)
+=== 2026-12-19 02:43:32 start t48_p3 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t48_p3.txt
+=== 2026-12-19 02:57:55 end   t48_p3 (exit code 0)
+=== 2026-12-19 02:57:55 start t49_p10 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t49_p10.txt
+=== 2026-12-19 03:16:23 end   t49_p10 (exit code 0)
+=== 2026-12-19 03:16:23 start t50_LP_pfree (INI ART25_main.atmde) -> Logs/DY_only_out_20261218_1458_t50_LP_pfree.txt
+=== 2026-12-19 03:19:20 end   t50_LP_pfree (exit code 0)
+=== 2026-12-19 03:19:20 start t51_LP_flavourblind (INI ART25_main.atmde) -> Logs/DY_only_out_20261218_1458_t51_LP_flavourblind.txt
+=== 2026-12-19 03:21:33 end   t51_LP_flavourblind (exit code 0)
+=== 2026-12-19 03:21:33 start t52_rep01 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t52_rep01.txt
+=== 2026-12-19 03:36:43 end   t52_rep01 (exit code 0)
+=== 2026-12-19 03:36:43 start t53_rep02 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t53_rep02.txt
+=== 2026-12-19 03:51:05 end   t53_rep02 (exit code 0)
+=== 2026-12-19 03:51:05 start t54_rep03 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t54_rep03.txt
+=== 2026-12-19 04:26:06 end   t54_rep03 (exit code 0)
+=== 2026-12-19 04:26:06 start t55_rep04 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t55_rep04.txt
+=== 2026-12-19 04:45:34 end   t55_rep04 (exit code 0)
+=== 2026-12-19 04:45:34 start t56_rep05 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t56_rep05.txt
+=== 2026-12-19 04:59:21 end   t56_rep05 (exit code 0)
+=== 2026-12-19 04:59:21 start t57_rep06 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t57_rep06.txt
+=== 2026-12-19 05:17:02 end   t57_rep06 (exit code 0)
+=== 2026-12-19 05:17:02 start t58_rep07 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t58_rep07.txt
+=== 2026-12-19 05:34:54 end   t58_rep07 (exit code 0)
+=== 2026-12-19 05:34:54 start t59_rep08 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t59_rep08.txt
+=== 2026-12-19 05:55:08 end   t59_rep08 (exit code 0)
+=== 2026-12-19 05:55:08 start t60_rep09 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t60_rep09.txt
+=== 2026-12-19 06:09:41 end   t60_rep09 (exit code 0)
+=== 2026-12-19 06:09:41 start t61_rep10 (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t61_rep10.txt
+=== 2026-12-19 06:30:18 end   t61_rep10 (exit code 0)
+=== 2026-12-19 06:30:18 start t62_iminuit (INI ART25_DY_KPC.atmde) -> Logs/DY_only_out_20261218_1458_t62_iminuit.txt
+=== 2026-12-19 07:40:03 end   t62_iminuit (exit code 0)
+=== all done 2026-12-19 07:40:03

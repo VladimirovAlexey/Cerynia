@@ -35,7 +35,9 @@ MAIN = "DY_only_fit.py"
 ### ---------------------------------------------------------------------------
 ### START POINT: the t22 minimum (KPC27 fNP, p = 1). FILL IN before starting.
 ### The queue refuses to run while this is None.
-START_T22 = None
+START_T22 = [1.5, 0.0564226, 0.0244435, 0.238069, 0.790568, 0.0001, 0.664768, 8.55229, 44.4651, 1.35011, 0.0322029, 5.57384, 1.01559, 1, 0, 0.04]
+### scales from the t22 scale check (14:54:41); they replace the scale line of DY_only_fit.py in every copy
+SCALE_T22 = [1, 0.01881, 0.009304, 0.1677, 0.3422, 1.425, 0.3363, 10, 10, 1.658, 0.06034, 10, 1.562, 1, 1, 1]
 ### ---------------------------------------------------------------------------
 
 ### start matched to t17 (small-kernel valley), same matching as for t22
@@ -252,6 +254,9 @@ def make_copy(src, v, stamp, start):
             "print('run_variants: initialValues =', initialValues)\n"
             "print('run_variants: free =', [i for i in range(len(paramToMin)) if paramToMin[i]])\n")
     s = s.replace(ANCHOR_PARAMS, head + ANCHOR_PARAMS)
+    k = s.index(ANCHOR_PARAMS) + 1
+    e = s.index("\n", k)                                    # end of the active scale= line
+    s = s[:e] + f"\nscale=numpy.array({SCALE_T22!r})[paramToMin]   # run_variants.py: t22 scale check" + s[e:]
     if v["ties"]:
         s = s.replace(ANCHOR_TIES, "\n#### run_variants.py: ties\n" + v["ties"] + ANCHOR_TIES)
     s = s + v["append"]
@@ -264,7 +269,7 @@ def main():
     if START_T22 is None and not check:
         sys.exit("START_T22 is not filled in: put the t22 minimum into run_variants.py first.")
     t22 = START_T22 if START_T22 is not None else [0.0]*16
-    if len(t22) != 16 or len(START_T17) != 16:
+    if len(t22) != 16 or len(START_T17) != 16 or len(SCALE_T22) != 16:
         sys.exit("start vectors must have 16 entries")
     for v in VARIANTS:
         if not os.path.isfile("INI/" + v["ini"]):

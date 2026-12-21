@@ -1,0 +1,180 @@
+ aTMDe_setup: Reading setup file ...
+        path:[33m/data/arTeMiDe_Repository/Cerynia/FittingPrograms/KPC27/INI/ART25_DY_KPC.atmde[0m
+ [32;1maTMDe_setup: constants-file loaded sucessfully.[0m
+ aTMDe_setup: Creating setup file ...
+ aTMDe_setup: Constans file is made.
+ artemide.control: initialization file is read. Initialization of modules ... 
+ --------------------------------------------- 
+ artemide.QCDinput: initialization started ... 
+[33m----- Loading Alpha_s from MSHT20_REP[0m
+ AlphaS_Qs values parsed succesfully
+ AlphaS_Vals values parsed succesfully
+AlphaS prepared with Effective LambdaQCD =   0.329125
+[33m----- Alpha_s from MSHT20_REP loaded. [0m[34m[ arXiv:2012.04684][0m
+[33m----- Loading PDF from MSHT20_REP[0m
+ Info-file for MSHT20_REP parsed successfully
+ MSHT20_RE.reader: replica    0 of MSHT20_REP loaded.
+[33m----- PDF MSHT20_REP loaded. [0m[34m[ arXiv:2012.04684][0m
+[33m----- Loading PDF from MAPFF10NNLOPIp_extended[0m
+ [31mUnknown entry in LHAPDF-info file :SetType[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :ThresholdUp[0m ... ignore
+ Info-file for MAPFF10NNLOPIp_extended parsed successfully
+ MAPFF10NN.reader: replica    0 of MAPFF10NNLOPIp_extended loaded.
+[33m----- PDF MAPFF10NNLOPIp_extended loaded. [0m[34m[ arXiv:xxxx.xxxxx][0m
+[33m----- Loading PDF from MAPFF10NNLOKAp_extended[0m
+ [31mUnknown entry in LHAPDF-info file :SetType[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :ThresholdUp[0m ... ignore
+ Info-file for MAPFF10NNLOKAp_extended parsed successfully
+ MAPFF10NN.reader: replica    0 of MAPFF10NNLOKAp_extended loaded.
+[33m----- PDF MAPFF10NNLOKAp_extended loaded. [0m[34m[ arXiv:xxxx.xxxxx][0m
+ [32m----- arTeMiDe.QCDinput v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.EWinput: initialization started ... 
+ [32m----- arTeMiDe.EWinput v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDPDFv3.06: initialization started ... 
+ Initialization of tables for Hankel transform over grid is done for uTMDPDF
+ [36m>>>  The model for uTMDPDF for ART23   <<<[0m
+ [32m----- arTeMiDe.uTMDPDF_model : .... initialized[0m
+ uTMDPDF: Ogata tables (transformation order    0) are prepared
+ TMDR Order set: N4LO
+ [36m>>>  The model for TMD evolution is ART23. Please, cite [1907.10356]&[2305.????]   <<<[0m
+ [32m----- arTeMiDe.TMDR v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDPDF_OPE v3.00: initialization started ... 
+ uTMDPDF_OPE Order set: N3LO
+ uTMDPDF_OPE Large-X order set: N3LO
+ uTMDPDF_OPE: optGrid is built  (  4 x  8)x(  6 x  8)  calc.time=  0.14s. 
+ [32m----- arTeMiDe.uTMDPDF_OPE v3.00: .... initialized[0m
+  
+ [32m----- arTeMiDe.uTMDPDF v3.06: .... initialized[0m
+  
+ TMDF   : Ogata tables (transformation order    0) are prepared
+ [32m----- arTeMiDe.TMDF v3.04: .... initialized[0m
+  
+     artemide.TMDX_DY: parallel evaluation of cross-sections is to be used
+     artemide.TMDX_DY: number of threads for parallel evaluation is set to           16
+ .. initializing TMDX_DY_bin (from TMDX-DY)
+ .. initializing TMDX_DY_point (from TMDX-DY-bin)
+     artemide.TMDX_DY: the used order is N4LO
+ [36m    artemide.TMDX_DY: using TMD factorization with KPC[0m
+ [36m                      Please, cite [2307.13054][0m
+ .. initializing TMDF (from TMDX-DY-1pt)
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+ [31m--   TMDF_KPC is in the approximate integration mode  --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m--   INTEGRATION_MODE in TMDF_KPC.f90, and recompile  --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMDF-KPC v3.06: .... initialized[0m
+  
+ [32m----- arTeMiDe.TMD_DY_1pt v3.05: .... initialized[0m
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+DataMultiSet.cut: all points removed from set 'CMS8_full_dy' -- dropped.
+<DataMultiSet: 33 sets, DY, 691 points, prepared>
+<DataMultiSet: 13 sets, DY, 165 points, prepared>
+C0: parameters [1.2, 0.07761850130660129, 0.02862042640583974, 0.22841804447019892, 0.6588819119164258, 0.34248665714348114, 0.6157676186491109, 5.4863102006140805, 45.35011544205602, 0.861241176505225, 0.03969825539275253, 7.6518412232257935, 0.0, 1.0, 0.0, 0.04]
+C0: loose set (delta<0.30 both, par=0.5): 759 points
+name               |     N |    chi^2/N | sys.shift% |
+-------------------+-------+------------+------------+
+CDF1               |    36 |      0.800 |      8.355 |
+CDF2               |    52 |      2.503 |      3.192 |
+D01                |    16 |      0.665 |      0.042 |
+D02                |    11 |      3.246 |      0.000 |
+D02m               |     4 |      1.155 |      0.647 |
+A8-46Q66           |     5 |      2.082 |     -3.278 |
+A8-116Q150         |     9 |      0.421 |      0.477 |
+A8_full_dy         |    43 |      2.124 |      1.183 |
+CMS7               |     8 |      1.514 |      0.000 |
+CMS8               |     9 |      0.698 |      0.000 |
+CMS13-00y04        |    10 |      2.120 |     -0.397 |
+CMS13-04y08        |    12 |      0.723 |      0.127 |
+CMS13-08y12        |    13 |      0.494 |      0.317 |
+CMS13-12y16        |    14 |      0.391 |      1.017 |
+CMS13-16y24        |    15 |      0.476 |      0.771 |
+CMS13_dQ_106to170  |    10 |      1.178 |     -0.130 |
+CMS13_dQ_170to350  |    11 |      0.410 |      0.131 |
+CMS13_dQ_350to1000 |    12 |      0.678 |     -0.817 |
+LHCb7              |    10 |      1.990 |      3.672 |
+LHCb8              |     9 |      1.702 |      2.852 |
+LHCb13_dy          |    49 |      1.165 |      3.735 |
+LHCb5              |    11 |      1.565 |      6.255 |
+PHE200             |     4 |      0.327 |     -4.482 |
+STAR510            |    11 |      2.664 |     11.876 |
+E288-200           |    49 |      0.544 |     35.201 |
+E288-300           |    61 |      0.520 |     39.017 |
+E288-400           |    89 |      0.769 |     41.022 |
+E772               |    35 |      1.157 |     24.974 |
+E605               |    57 |      0.454 |     42.091 |
+E537-dQ            |    78 |      0.359 |     30.382 |
+A7_W-combined      |     2 |      3.090 |      0.000 |
+CMS8_W-electron    |     2 |      5.916 |      0.000 |
+CMS8_W-muon        |     2 |      2.256 |      0.000 |
+-------------------+-------+------------+------------+
+Total              |   759 |      1.042 |            |
+Computation time: 13.3289 s
+C0: chi2 by delta band (pull^2 after nuisance shifts)
+   band           |  FT N   FT chi2  FT /pt | coll N  coll chi2 coll /pt
+   0.000-0.150  |   200     94.39   0.472 |   297    334.68   1.127
+   0.150-0.175  |    30     12.83   0.428 |    27     40.92   1.516
+   0.175-0.200  |    35      9.18   0.262 |    21     29.96   1.427
+   0.200-0.225  |    32     20.78   0.650 |    14     30.30   2.164
+   0.225-0.250  |    26     13.31   0.512 |     9     13.56   1.506
+   0.250-0.275  |    29     26.31   0.907 |    11     51.00   4.636
+   0.275-0.300  |    21     19.38   0.923 |     7     41.19   5.885
+   nuisance penalties: FT 26.28, coll 26.95
+C0: largest pull^2 at delta >= 0.15 (pull2, id, delta, qT, Q, uncorr rel. err)
+      17.54  CDF2.50                       0.280   25.50    91.00  0.0418
+      12.84  D02.9                         0.261   23.75    91.00  0.0476
+       9.70  A8_full_dy.165                0.261   23.75    91.00  0.1252
+       9.38  CDF2.51                       0.291   26.50    91.00  0.0438
+       7.94  CDF2.49                       0.272   24.75    91.00  0.0592
+       7.70  CDF2.46                       0.255   23.25    91.00  0.0552
+       6.68  D02.10                        0.288   26.25    91.00  0.0523
+       6.57  E288-400.6Q7.9                0.271    1.90     6.50  0.0682
+       6.16  CDF2.45                       0.250   22.75    91.00  0.0541
+       6.06  A8-46Q66.4                    0.161    9.00    56.00  0.0085
+       6.05  LHCb7.9                       0.189   17.20    91.00  0.0205
+       5.79  CDF2.38                       0.212   19.25    91.00  0.0455
+       5.63  LHCb13_dy.22                  0.155   14.10    91.19  0.0156
+       5.46  CDF2.37                       0.206   18.75    91.00  0.0445
+       5.02  STAR510.7                     0.151   13.77    91.00  0.2171
+       4.65  CDF2.34                       0.190   17.25    91.00  0.0412
+       4.63  A8_full_dy.164                0.223   20.25    91.00  0.0653
+       4.41  E537-dQ.45TO50.4              0.300    1.50     4.75  0.7108
+       3.98  E288-400.11Q12.17             0.292    3.50    11.50  1.0000
+       3.88  A8_full_dy.166                0.299   27.25    91.00  0.0870
+       3.66  A7_W-combined.1               0.194   15.50    80.00  0.0240
+       3.66  CDF2.44                       0.245   22.25    91.00  0.0530
+       3.60  E288-200.7Q8.11               0.287    2.30     7.50  0.7500
+       3.53  E288-300.8Q9.9                0.211    1.90     8.50  0.5652
+       3.46  CDF2.42                       0.234   21.25    91.00  0.0501
+       3.40  LHCb13_dy.36                  0.155   14.10    91.19  0.0243
+       3.18  E605.11Q13.17                 0.259    3.50    12.50  0.4069
+       3.17  E288-400.8Q9.7                0.167    1.50     8.50  0.0513
+       3.17  D02.6                         0.179   16.25    91.00  0.0420
+       3.10  CDF2.39                       0.217   19.75    91.00  0.0466
+ [31m--   TMDX_DY is in the approximate integration mode   --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m-- INTEGRATION_MODE in TMDX_DY_bin.f90, and recompile --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMD_DY_bin v3.05: .... initialized[0m
+ [32m----- arTeMiDe.TMD_DY v3.05: .... initialized[0m
+  artemide.control: Total number of NP parameters:          16
+artemide.control: set scale variations (c1,c2,c3,c4)= ( 1.00 1.00 1.00 1.00)
+ [33muTMDPDF: c4-variation is ignored. c4= 1.000000000    [0m
+ [33mTMDR: c1-variation is ignored. c1= 1.000000000    [0m
+ TMDX_DY: c2 scale reset:   1.0000000000000000     
+ [32;1m artemide.control: initialization done.[0m
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
+ [31;1mERROR: artemide.aTMDe-control: attempt to set NP-parameters for uTMDFF, while uTMDFF module is not included in the current setup[0m
+ [31mNOTHING IS DONE[0m
+ arTeMiDe.uTMDPDF starts to compute grid in KT.
+ uTMDPDF: Grid in KT is built  (  4 x 16)x(  6 x 16)x 80  calc.time=  0.97s. 
