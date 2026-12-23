@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPC27 — Stage 3 — + SIDIS</title>
+
+<!-- Formulas: MathJax 3. Inline $...$ or \(...\), display $$...$$ or \[...\].
+     Numbered equations: \begin{equation}\label{eq:name} ... \end{equation}, cite with \eqref{eq:name}.
+     Needs internet access the first time the page loads (CDN). -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath:  [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<link rel="stylesheet" href="notebook.css">
+</head>
+
+<body>
+<nav id="toc">
+  <div class="pagenav">
+  <h2>Pages</h2>
+  <ul class="pages">
+    <li><a href="index.html">About &amp; plan</a></li>
+    <li><a href="stage-1.html">Stage 1: Unpolarized DY</a></li>
+    <li style="padding-left:12px"><a href="stage-1-runs.html">Stage 1 runs</a></li>
+    <li><a href="stage-2.html">Stage 2: + DY angular coefficient A4 · baseline t89</a></li>
+    <li class="current"><a href="stage-3.html">Stage 3: + SIDIS</a></li>
+    <li><a href="stage-4.html">Stage 4+: Further extensions</a></li>
+    <li><a href="overview.html">Results overview</a></li>
+    <li><a href="notes.html">Notes &amp; formulas</a></li>
+    <li><a href="log.html">Log</a></li>
+  </ul>
+  </div>
+  <h2>Contents</h2>
+  <ul id="toc-list"></ul>
+  <div class="tools">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+</nav>
+
+<main><div class="pagenav">
+<h1>KPC27 — Stage 3 — + SIDIS</h1>
+<p class="subtitle"><a href="index.html">KPC27 fit notebook</a> · Stage 3 — + SIDIS</p>
+</div>
+
+<details class="stage" id="stage-3" open>
+  <summary><span class="badge running">running</span> Stage 3 — + SIDIS</summary>
+  <div class="body">
+    <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21):</b> Stage 2 closed (baseline <a href="stage-2.html#s2-t89">t89</a>). Stage 3 adds unpolarized SIDIS. Fit script <code>DY+SIDIS_fit.py</code> (for now an identical copy of <code>DY_only_fit.py</code>).</p>
+    <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21): outlook.</b> (1) COMPASS: missing systematic factor/error announced, shape changes up to +50% in some Q–z bins, so candidate only (see data table). (2) The FF NP model (<a href="notes.html#np-model-ff">FF-ART25</a>) has non-physical behaviour to be fixed, feasibility unknown; SIDIS will likely take longer than DY.</p>
+    <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21): COMPASS is for diagnostics and studies for now.</b> <b>KPC study point:</b> with KPC, F<sub>UU,L</sub> is non-zero; it is currently not accounted for (all SIDIS data have proc_id 2001 = F<sub>UU,T</sub> only), but will be. In artemide (<code>KERNELpairs_SIDIS.f90</code>, read-only check): 2001 F<sub>UU,T</sub> kernel 1 + ((S+√Λ)² − 1)/2; 2011 F<sub>UU,L</sub> alone, (S+√Λ)² − 1; 2041 F<sub>UU,T</sub> + ε F<sub>UU,L</sub>, 1 + (1+2ε)((S+√Λ)² − 1)/2. So the switch is a proc_id change 2001 → 2041 in the data (the multiplicity is ∝ F<sub>UU,T</sub> + ε F<sub>UU,L</sub>). DIS normalization (checked 2026-12-21, AV: "it includes all factors always, because it is the definition"): the programs that produced the <code>xSec(DIS)</code> column, <code>/data/arTeMiDe_Repository/DIS_xSec/RefactorHERMES.f90</code> and <code>RefactorCOMPASS.f90</code> (AV, 2020, APFEL), compute the full σ<sub>DIS</sub> ∝ α²/(xQ⁴)·[(1 + (1−y)² − 2x²y²M²/Q²) F<sub>2</sub> − y² F<sub>L</sub>] with target-mass corrections, integrated over the bin with the experiment's y and W² cuts (HERMES proton/deuteron, COMPASS isoscalar). So the denominator already contains F<sub>L</sub>; only the SIDIS numerator (proc 2001) misses ε F<sub>UU,L</sub>. Caveat: the 2020 sources use NNPDF3.1; the present tables (<code>Multiplicity_norm_byVMoos</code>, 2026-07-07, MSHT20nnlo per the parser comment) were recomputed by V. Moos, and that computation is not documented on disk. The Cerynia parsers only say "thFactor contains DIS normalization (by MSHT20nnlo)", not what it contains.</p>
+    <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-22): DY and SIDIS help each other.</b> Found earlier: fitting DY and SIDIS together has a positive mutual impact. SIDIS stabilizes some less stable flavours and the CS kernel, although it cannot overpower DY in general. Typically a DY+SIDIS fit gives about −0.5 in χ²/N for SIDIS at a marginal cost for DY (about +0.1 per point). Numbers are approximate (from memory).</p>
+    <p>FF model: <a href="notes.html#np-model-ff">FF-ART25</a> (10 active λ, 5 for π, 5 for K) up to t96; <a href="notes.html#np-model-ff-m0">FF-M0</a> (4 λ, z-dependent width, flavour-blind) from t97.</p>
+    <details class="section">
+      <summary>Data revision</summary>
+      <div class="body">
+        <p>All unpolarized SIDIS sets in <code>DataLib/unpolSIDIS/</code> (18 files), listed 2026-12-21. All in <code>theData_candidates</code> of <code>DY+SIDIS_fit.py</code> for now (AV, 2026-12-21: "I will sort"); AV then sorted: HERMES vmsub → main SIDIS list, COMPASS and HERMES no-vmsub → candidates. N<sub>TMD</sub> = points kept by <code>cutFuncSIDIS</code> (copied from ART25, see below), counted 2026-12-21: <b>582 pts</b> for COMPASS + HERMES vmsub (2 × 195 + 8 × 24). processType SIDIS (x, z, p<sub>T</sub>, Q bins), proc_id 2001 (multiplicity), no normalization uncertainty in the files.</p>
+        <p>
+          <span class="badge done">included</span> 8 HERMES vmsub (192 pts) · <span class="badge planned">candidate</span> 2 COMPASS (390 pts) + 8 HERMES no-vmsub
+        </p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21): COMPASS stays a candidate, not definite.</b> The COMPASS multiplicities are announced to have a missing systematic factor (with its error) that changes the shape: in some (Q, z) bins by +50% or more. Until this is settled COMPASS is not included as definite. (Consistent with the ≈ 50% systematic shifts at <a href="#s3-t90">t90</a>.)</p>
+        <table class="datatable">
+          <thead>
+            <tr><th>Data set</th><th class="num">N<sub>TMD</sub>/N</th><th>Kinematics</th><th>Decision</th><th>Comments</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="5">COMPASS, μ on <sup>6</sup>LiD (arXiv:1709.07374), proc [1, 12, ±12, 2001]</td></tr>
+            <tr><td><code>compass.d.h+</code></td><td class="num">195/2332</td><td>μd → h<sup>+</sup>, √s = 17.35 GeV (s = 301), x 0.003–0.4, z 0.2–0.8, p<sub>T</sub> 0.14–1.73, Q 1–9</td><td><span class="badge planned">candidate</span></td><td>Multiplicities. h<sub>2</sub> = ±12: h = π + K (artemide uTMDFF, FF hadrons 1+2; no protons). Cuts y 0.1–0.9, W² &gt; 25 (includeCuts T). Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization (MSHT20nnlo). <b>Missing systematic factor + error announced (shape changes up to +50% or more in some Q–z bins), hence candidate (AV).</b></td></tr>
+            <tr><td><code>compass.d.h-</code></td><td class="num">195/2332</td><td>μd → h<sup>−</sup>, √s = 17.35 GeV (s = 301), x 0.003–0.4, z 0.2–0.8, p<sub>T</sub> 0.14–1.73, Q 1–9</td><td><span class="badge planned">candidate</span></td><td>Multiplicities. h<sub>2</sub> = ±12: h = π + K (artemide uTMDFF, FF hadrons 1+2; no protons). Cuts y 0.1–0.9, W² &gt; 25 (includeCuts T). Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization (MSHT20nnlo). <b>Missing systematic factor + error announced (shape changes up to +50% or more in some Q–z bins), hence candidate (AV).</b></td></tr>
+            <tr class="group"><td colspan="5">HERMES, e on proton (arXiv:1212.5407), 3D (z, x, p<sub>T</sub>), vector-meson subtracted (default)</td></tr>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24/336</td><td>ep → π<sup>+</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 1, 1, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24/335</td><td>ep → π<sup>−</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 1, −1, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24/334</td><td>ep → K<sup>+</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 1, 2, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24/324</td><td>ep → K<sup>−</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 1, −2, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr class="group"><td colspan="5">HERMES, e on deuteron (arXiv:1212.5407), 3D (z, x, p<sub>T</sub>), vector-meson subtracted (default)</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24/335</td><td>ed → π<sup>+</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 12, 1, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24/335</td><td>ed → π<sup>−</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 12, −1, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24/335</td><td>ed → K<sup>+</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 12, 2, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24/326</td><td>ed → K<sup>−</sup>, s = 52.66, x 0.023–0.6, z 0.1–1.1, p<sub>T</sub> 0–1.2, Q 1–4.47</td><td><span class="badge done">included</span></td><td>proc [1, 12, −2, 2001]. Cuts y 0.1–0.85, W² &gt; 10. Errors: 2 uncorr + 1 corr. thFactor contains DIS normalization.</td></tr>
+            <tr class="group"><td colspan="5">HERMES without vector-meson subtraction (alternative to the sets above, not to be used together)</td></tr>
+            <tr><td><code>hermes3D.{p,d}.{pi±,k±}.no-vmsub</code> (8 files)</td><td class="num">24/same N each</td><td>as the vmsub sets</td><td><span class="badge planned">candidate</span></td><td>Same bins and process codes as the corresponding vmsub sets; choose one version.</td></tr>
+          </tbody>
+        </table>
+        <p><b>SIDIS cut</b> (<code>cutFuncSIDIS</code> in <code>DY+SIDIS_fit.py</code>, from <code>FittingPrograms/TEST_SAVE/ART25.py</code>, AV request 2026-12-21): 0.2 &lt; ⟨z⟩ &lt; 0.8; ⟨Q⟩ ≥ 2; δ = q<sub>T</sub>/Q &lt; 0.25 with q<sub>T</sub> = ⟨p<sub>T</sub>⟩/⟨z⟩·√((1+γ²)/(1−γ²ρ²)), γ = 2M x/Q, ρ = m<sub>h</sub>/(zQ); and the worst-case q<sub>T</sub> of the bin (p<sub>T,max</sub>/z<sub>min</sub>, x<sub>max</sub>) &lt; Q/2 (bin dropped if γ²ρ² &gt; 1). Empty bins (xSec &lt; 10<sup>−8</sup>) dropped. The ART25 precision clause (err = 10000, always true) is removed (AV: it existed only because DY and SIDIS shared one cut-function form), so the last condition is simply δ &lt; 0.25; counts unchanged. Kept: COMPASS x 0.013–0.4, p<sub>T</sub> ≤ 0.83 (bins), HERMES x 0.2–0.6, p<sub>T</sub> ≤ 0.45.</p>
+      </div>
+    </details>
+    <details class="section" id="s3-ini">
+      <summary>Setup: INI file</summary>
+      <div class="body">
+        <p><b>Check of the INI (2026-12-21).</b> <code>DY+SIDIS_fit.py</code> still loads <code>INI/ART25_DY_KPC.atmde</code> (the DY file, input version 44). For SIDIS it needs two switches:</p>
+        <ul>
+          <li><b>uTMDFF module off</b> (<code>*5 *p1 = F</code>) → must be T.</li>
+          <li><b>TMDX-SIDIS module off</b> (<code>*10 *p1 = F</code>) → must be T.</li>
+        </ul>
+        <p>Already consistent: FF sets <code>MAPFF10NNLOPIp_extended</code>, <code>MAPFF10NNLOKAp_extended</code> (present in LHAPDF) = FF hadrons 1 (π<sup>+</sup>), 2 (K<sup>+</sup>), uTMDFF number of hadrons 2; data codes h<sub>2</sub> = ±1, ±2 and ±12 (= π + K in uTMDFF, for COMPASS h<sup>±</sup>); deuteron target h<sub>1</sub> = 12 is the PDF isospin transform (uTMDPDF 1 hadron, MSHT20). uTMDFF: N3LO + large-x resummation N3LO (as uTMDPDF), λ length 12 (model uses λ1–λ10; <code>inARRAY_FF</code> has 12), OPE/k<sub>T</sub> grids x ≥ 10<sup>−3</sup>, Q 1–200. uTMDPDF grid x ≥ 10<sup>−5</sup>, Q 1–1000 (SIDIS x ≥ 0.003, Q ≥ 1). TMDX-SIDIS: N4LO, KPC = T; TMDF-KPC on.</p>
+        <p>To decide (AV): (i) <code>*10 *E</code> target/product mass in the kinematic variables, both F (data carry M<sub>target</sub> = 0.938, M<sub>product</sub> = 0.139/0.494); (ii) COMPASS h<sup>±</sup> = π + K only (code 123 = π + K + p would need a third FF set); (iii) a separate INI for DY+SIDIS instead of switching on FF/SIDIS in <code>ART25_DY_KPC.atmde</code>, which <code>DY_only_fit.py</code> also uses (FF grids would then be built in DY-only runs too). Older <code>INI/ART25_SIDIS_KPC.atmde</code> (2026-07-07, input version 31) has both modules on but an outdated format.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21):</b> separate INI. <code>INI/ART25_SIDIS_KPC.atmde</code> regenerated (14:17, input version 44) = <code>ART25_DY_KPC.atmde</code> with uTMDFF and TMDX-SIDIS switched on (only these two lines differ); <code>DY+SIDIS_fit.py</code> now loads it, <code>DY_only_fit.py</code> keeps the DY file. Checked: correct. Mass options and h<sup>±</sup> = π + K unchanged (still F / 12).</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21):</b> (i) target/product mass options stay F. As AV remembers, including them makes the formulas inconsistent with the KPC kinematics (some variable becomes negative); <b>to check later</b>. (ii) COMPASS h<sup>±</sup> = π + K (code 12) is right; the proton part is unknown but expected to be 1–3% at these energies.</p>
+      </div>
+    </details>
+    <details class="section">
+      <summary>Fits</summary>
+      <div class="body">
+        <table class="datatable">
+          <thead><tr><th>Run</th><th>Type</th><th class="num">N</th><th class="num">χ²/N</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#s3-t90">SIDIS-input</a> (t90)</td><td>evaluation</td><td class="num">192</td><td class="num">20.68</td><td>HERMES vmsub at t65 PDF/CS + default FF; candidates 13.02 (582)</td></tr>
+            <tr><td><a href="#s3-t91">H-widths</a> (t91)</td><td>DFO-LS</td><td class="num">192</td><td class="num">4.078</td><td>HERMES, widths only: λ1 0.104, λ5 0.130; χ² 3970 → 783; candidates 4.617 (582), COMPASS 4.7/4.1, shifts 19%</td></tr>
+            <tr><td><a href="#s3-t92">C-widths</a> (t92)</td><td>DFO-LS</td><td class="num">390</td><td class="num">3.916</td><td>COMPASS, widths only: λ1 0.172, λ5 0.209; h<sup>+</sup>/h<sup>−</sup> 4.27/3.56, shifts 25/23%; HERMES no-vmsub (cand.) 7.38</td></tr>
+            <tr><td><a href="#s3-t93">CH-widths</a> (t93)</td><td>DFO-LS</td><td class="num">582</td><td class="num">4.199</td><td>COMPASS + HERMES, widths only: λ1 0.121, λ5 0.165; HERMES 4.29, COMPASS 4.16 (shifts 20/19%)</td></tr>
+            <tr><td><a href="#s3-t94">H-poly</a> (t94)</td><td>DFO-LS</td><td class="num">192</td><td class="num">3.549</td><td>HERMES, λ1–λ10: <b>λ7 = 10 on the upper limit</b>, scale check RERUN; local minimum (the t96 point gives HERMES 2.58); COMPASS at this point 41.3, shifts −33/−51%</td></tr>
+            <tr><td><a href="#s3-t95">C-poly</a> (t95)</td><td>DFO-LS</td><td class="num">390</td><td class="num">2.033</td><td>COMPASS, λ1–λ10: h<sup>+</sup>/h<sup>−</sup> 2.26/1.81, shifts 6/5%; λ3, λ4, λ7, λ10 = 0 (lower limit); scale check RERUN; HERMES no-vmsub (cand.) 6.84</td></tr>
+            <tr><td><a href="#s3-t96">CH-poly</a> (t96)</td><td>DFO-LS</td><td class="num">582</td><td class="num">2.353</td><td>COMPASS + HERMES, λ1–λ10: HERMES 2.58, COMPASS 2.24 (shifts 0.2/0.4%); λ1 0.570, λ5 0.584; λ3, λ4, λ7, λ10 = 0 (lower limit); scales consistent</td></tr>
+            <tr><td><a href="#s3-t97">H-M0</a> (t97)</td><td>DFO-LS</td><td class="num">192</td><td class="num">3.602</td><td>HERMES, FF-M0 (sech, w(z) = λ<sub>a</sub>z + λ<sub>b</sub>(1−z)): λ<sub>a</sub> = 0 (lower limit) for π and K, λ<sub>b</sub> 0.156 (π), 0.183 (K): NP smearing vanishes at z → 1; Δχ² −92 vs t91; ≈ t94 with 4 parameters</td></tr>
+            <tr><td><a href="#s3-t98">H-M0-FUUL</a> (t98)</td><td>DFO-LS</td><td class="num">192</td><td class="num">3.007</td><td>as t97 with F<sub>UU,L</sub> in the fit (2041): Δχ² −114 vs t97; λ<sub>a</sub> ≈ 0 (π on limit, K 0.017), λ<sub>b</sub> 0.177 (π), 0.202 (K); same z-shape, widths +10–14%</td></tr>
+            <tr><td><a href="#s3-t99">H-M0-FUUL-bs02</a> (t99)</td><td>DFO-LS</td><td class="num">192</td><td class="num">5.048</td><td>as t98 with the OPE change b* → C<sub>0</sub>z/μ<sub>OPE</sub>, c = 0.2: Δχ² <b>+392</b> vs t98; pions much worse (+406), kaons slightly better (−14); λ<sub>a</sub> = 0 (π, K on limit), λ<sub>b</sub> 0.162 (π), 0.210 (K)</td></tr>
+            <tr><td><a href="#s3-t100">H-M0-LP</a> (t100)</td><td>DFO-LS</td><td class="num">192</td><td class="num">4.679</td><td>theory ladder, LP rung: as t97 (F<sub>UU,T</sub>, 2001) with LP factorization: Δχ² <b>+207</b> vs KPC (t97); pions +188, kaons +19; λ<sub>a</sub> = 0 (π, K), λ<sub>b</sub> 0.148 (π), 0.193 (K)</td></tr>
+            <tr><td><a href="#s3-t101">H-M0-FUUL-M</a> (t101)</td><td>DFO-LS</td><td class="num">192</td><td class="num">2.564</td><td>as t98 (KPC + F<sub>UU,L</sub>) with target and product masses in the kinematics (INI <code>*E</code> T, T): Δχ² <b>−85</b> vs t98; pions −81, kaons −4; π λ<sub>a</sub> = 0, λ<sub>b</sub> 0.200; K λ<sub>a</sub> = 0.091 (off the limit), λ<sub>b</sub> 0.200</td></tr>
+            <tr><td><a href="#s3-t102">H-M1</a> (t102)</td><td>DFO-LS</td><td class="num">192</td><td class="num">2.542</td><td>flavour step <a href="notes.html#np-model-ff-m1">FF-M1</a>, setup as t101: Δχ² <b>−4.3</b> vs t101 for 3 more parameters (not significant); π fav 0.208 vs unfav 0.192 (≈ 1.7σ); K u 0.255, s̄ unconstrained (σ 0.77), rest 0.205; constants π 0 (limit), K 0.019 (t101 0.091)</td></tr>
+            <tr><td><a href="#s3-t103">H-M2</a> (t103)</td><td>DFO-LS</td><td class="num">192</td><td class="num">2.551</td><td>flavour blind <a href="notes.html#np-model-ff-m2">FF-M2</a> (sech<sup>p</sup>, w = λ(1−z)<sup>β</sup>/z), setup as t101; <b>stopped by AV</b> at call 271 (best: call 261): Δχ² −2.6 vs t101 for +2 parameters; π λ 0.196, β 1.02, p 1.29; K λ 0.154, β 0.12, <b>p 24.7 undetermined</b> (flat towards the Gaussian limit)</td></tr>
+            <tr><td><a href="#s3-t104">H-M1-im</a> (t104)</td><td>iMinuit</td><td class="num">192</td><td class="num">2.542</td><td>iMinuit runner check on FF-M1 from a shifted start (χ² 530.8): <b>same minimum as t102</b> (487.983 vs 487.975), all parameters within 0.1σ; valid, 245 calls (MIGRAD 195 + HESSE 50), 9094 s (4.5× DFO-LS); K const anti-correlated with K u (−0.92) and K rest (−0.73)</td></tr>
+            <tr><td><a href="#s3-t105">H-M0-DSSpi</a> (t105)</td><td>DFO-LS</td><td class="num">192</td><td class="num">4.401</td><td>as t101 with pion FF DSS22 NNLO (kaons MAPFF10): <b>+353 vs t101</b> (call 1 at the t101 point +750); π λ<sub>b</sub> 0.1998 → 0.278; π<sup>+</sup> ≈ 13% under the data on both targets (χ²/N 11–12), d.π<sup>−</sup> better (1.07); COMPASS h<sup>+</sup> 6.96 / h<sup>−</sup> 4.35</td></tr>
+            <tr><td><a href="#s3-kpc-precision">KPC precision</a> (test)</td><td>evaluation</td><td class="num">—</td><td class="num">running</td><td>fast vs exact TMDF_KPC integration at the t101 point (fast run done, reproduces t101): DY (Z peak only A8 full), A4, HERMES + COMPASS; script <code>KPC_precision_test.py</code></td></tr>
+            <tr><td><a href="#s3-resid-t101">Residuals t101</a> (check)</td><td>evaluation</td><td class="num">192</td><td class="num">2.564</td><td>no p<sub>T</sub> trend; <b>large z (0.69) at Q ≈ 2.3: data/theory 1.35–2.0 for pions, 24 pts = 42% of χ²</b>; deuteron 10–20% above proton at all z (K<sup>+</sup> too); K<sup>−</sup> low everywhere</td></tr>
+          </tbody>
+        </table>
+        <details class="run" id="s3-t90">
+          <summary><span class="badge done">done</span> t90 <code>SIDIS-input</code></summary>
+          <div class="body">
+        <p> (AV, 2026-12-21): χ² tables at the input point, no fit. PDF and CS kernel as in <code>inARRAY_TMDR</code>, <code>inARRAY_PDF</code> of <code>DY+SIDIS_fit.py</code>, which are the <b>t65</b> values (inherited from <code>DY_only_fit.py</code>; corrected 2026-12-21, first written as t89; t89 differs by ≤4%), FF at the default <code>inARRAY_FF</code> = [0.5, 0, 0, 0, 0.5, 0, …] (pure 1/cosh(0.5 b/z) for π and K, no b² terms). INI <code>ART25_SIDIS_KPC.atmde</code>, cut <code>cutFuncSIDIS</code>.</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N</th><th class="num">sys. shift %</th><th class="num">no-vmsub χ²/N</th><th class="num">no-vmsub shift %</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">51.562</td><td class="num">32.433</td><td class="num">51.908</td><td class="num">32.620</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">27.607</td><td class="num">17.077</td><td class="num">27.398</td><td class="num">16.916</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">6.485</td><td class="num">4.423</td><td class="num">7.236</td><td class="num">4.898</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.813</td><td class="num">1.504</td><td class="num">12.414</td><td class="num">6.769</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">40.354</td><td class="num">28.050</td><td class="num">39.942</td><td class="num">27.728</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">23.123</td><td class="num">15.790</td><td class="num">28.667</td><td class="num">19.366</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">5.637</td><td class="num">4.097</td><td class="num">5.638</td><td class="num">4.091</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">7.853</td><td class="num">5.082</td><td class="num">8.812</td><td class="num">5.679</td></tr>
+            <tr><td><b>HERMES total (main)</b></td><td class="num">192</td><td class="num"><b>20.679</b></td><td></td><td></td><td></td></tr>
+            <tr><td><code>compass.d.h+</code> (cand.)</td><td class="num">195</td><td class="num">8.523</td><td class="num">51.384</td><td></td><td></td></tr>
+            <tr><td><code>compass.d.h-</code> (cand.)</td><td class="num">195</td><td class="num">7.936</td><td class="num">50.327</td><td></td><td></td></tr>
+            <tr><td><b>Candidates total</b> (COMPASS + no-vmsub)</td><td class="num">582</td><td class="num"><b>13.020</b></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p>Computation time of the tables: 35.4 s (192 pts), 58.8 s (582 pts); for comparison a DY + A<sub>4</sub> call is ≈ 19 s. <b>Reading:</b> pions are far off (χ²/N 23–52, shifts 16–32%), kaons closer (3–8); at these values the pion FF has no shape freedom yet, so this is a starting point, not a verdict. The systematic shift absorbs a large part: correlated errors are only ≈ 2% (median, uncorrelated ≈ 8–10%), so shifts of 30% (HERMES π<sup>+</sup>) and 50% (COMPASS) mean the normalization itself is off. vmsub and no-vmsub agree except p.K<sup>−</sup> (2.8 vs 12.4) and d.π<sup>−</sup> (23.1 vs 28.7).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t91">
+          <summary><span class="badge done">done</span> t91 <code>H-widths</code></summary>
+          <div class="body">
+        <p> (AV, started 2026-12-21 15:19): first SIDIS fit. <code>DY+SIDIS_fit.py</code> with <code>DATA_CONFIGURATION="SIDIS"</code>: HERMES vmsub (8 sets, 192 pts), cut <code>cutFuncSIDIS</code>. Free: FF sech widths λ1 (π, x16) and λ5 (K, x20), start 0.5, limits (0.01, 5), scales 0.5. All FF b²/z² coefficients = 0 (fixed). PDF and CS fixed at <b>t89</b>. DFO-LS rhobeg 0.1, rhoend 10<sup>−3</sup>. At the end all tables (DY, A, SIDIS + candidates) are written to <code>Logs/DY+SIDIS_calls.csv</code>. Start χ² = t90 HERMES 20.68 × 192 at t65 PDF/CS (t89 differs by ≤4%). <b>Result</b> (DFO-LS, 19 calls, 706 s ≈ 37 s/call, flag 0): χ² = 783.06, χ²/N = <b>4.078</b> (192); start ≈ 3970 (t90), so Δχ² ≈ −3190. <b>λ1 (π) 0.5 → 0.104, λ5 (K) 0.5 → 0.130</b>, both well inside the limits; scale-check σ 0.0036 and 0.0089, scales consistent (spread 2.49; next time scale ≈ 0.07 / 0.18). DY and A tables identical to t89 (0.943, 1.350; DY candidates 3.689, A candidates 2.857), as they must be with PDF/CS fixed.</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N (t90 → t91)</th><th class="num">sys. shift % (t90 → t91)</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">51.56 → 5.89</td><td class="num">32.4 → 4.8</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">27.61 → 4.01</td><td class="num">17.1 → 1.5</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">6.49 → 0.66</td><td class="num">4.4 → 0.3</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.81 → 2.44</td><td class="num">1.5 → 1.3</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">40.35 → 10.59</td><td class="num">28.1 → 12.5</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">23.12 → 4.61</td><td class="num">15.8 → 6.2</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">5.64 → 0.71</td><td class="num">4.1 → 0.8</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">7.85 → 3.72</td><td class="num">5.1 → 2.5</td></tr>
+            <tr><td><b>HERMES total</b></td><td class="num">192</td><td class="num"><b>20.68 → 4.08</b></td><td></td></tr>
+            <tr><td><code>compass.d.h+</code> (cand.)</td><td class="num">195</td><td class="num">8.52 → 4.73</td><td class="num">51.4 → 19.0</td></tr>
+            <tr><td><code>compass.d.h-</code> (cand.)</td><td class="num">195</td><td class="num">7.94 → 4.07</td><td class="num">50.3 → 17.9</td></tr>
+            <tr><td>HERMES no-vmsub (cand.)</td><td class="num">8 × 24</td><td class="num">as vmsub except p.K<sup>−</sup> 8.87 (vmsub 2.44), d.π<sup>−</sup> 5.49 (4.61)</td><td></td></tr>
+            <tr><td><b>SIDIS candidates total</b></td><td class="num">582</td><td class="num"><b>13.02 → 4.62</b></td><td></td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine):</b> the width alone removes 80% of the χ² and most of the normalization shifts (HERMES π<sup>+</sup> 32 → 5%, COMPASS 50 → 19%), so the t90 "normalization" was mostly the width acting on the low-p<sub>T</sub> window. Both NP widths come out small: at small b, sech(λb/z) ≈ 1 − λ²b²/(2z²), i.e. a Gaussian-equivalent ⟨P<sub>⊥</sub>²⟩ ≈ 2λ² ≈ 0.02 GeV² (π) and 0.03 GeV² (K) for the NP factor alone; the rest of the width comes from evolution/OPE at Q ≈ 2–4.5. Remaining tension is in the pions, worst <code>hermes3D.d.pi+</code> (10.6, shift 12.5%) vs <code>p.pi+</code> (5.9, 4.8%): deuteron and proton π<sup>+</sup> differ, which the flavour-blind widths cannot follow; this is what the b²/z² coefficients (t94) can address. The F<sub>UU,L</sub> table is not in this log (run started before it was added).</p>
+          </div>
+        </details>
+      </div>
+    </details>
+    <details class="section" id="s3-night1221">
+      <summary>Night queue 2026-12-21 (SIDIS, <code>run_night_SIDIS.py</code>)</summary>
+      <div class="body">
+        <p>Plan by AV: enter SIDIS smoothly, first the widths λ1, λ5 only on COMPASS and on COMPASS + HERMES, then all b²/z² coefficients open (λ1–λ10) for the three data choices. COMPASS = diagnostics (announced missing systematic). Runner <code>KPC27/run_night_SIDIS.py</code> (mine, AV request; same mechanics as <code>run_night.py</code>): one copy of <code>DY+SIDIS_fit.py</code> per run (test cells removed, <code>DATA_CONFIGURATION="SIDIS"</code>, the run's SIDIS data, start and scales from the parent result), log <code>Logs/DY+SIDIS_calls_&lt;stamp&gt;_&lt;name&gt;.csv</code>, output <code>Logs/SIDIS_out_&lt;stamp&gt;_&lt;name&gt;.txt</code>, result <code>Logs/result_SIDIS_&lt;stamp&gt;_&lt;name&gt;.json</code>. Step 0: HERMES χ² at the t91 point must be 783.06 ± 0.5, else the queue stops. PDF/CS fixed at t89 in all runs; λ11, λ12 fixed at 0. Scales: chained from the parent's scale check (t91: 0.072, 0.178); newly freed coefficients 0.1 (limits 0–10, start 0 on the bound). Time limits 1.5/2/3/4/5 h; expected ≈ 7–8 h in total. Every run ends with all tables (DY, A, SIDIS, candidates, SIDIS with F<sub>UU,L</sub>). <code>--check</code> passed (6 scripts made and parsed). <b>Started by AV 2026-12-21 15:40, stamp 20261221_1540</b>. <b>Finished 22:44</b> (7 h 04 min), all runs exit flag 0 ("rho has reached rhoend"), none hit its time limit. Check step: HERMES χ² at the t91 point 783.056 (expected 783.06 ± 0.5), passed. Output <code>Logs/run_night_SIDIS.out</code>.</p>
+        <details class="run" id="s3-t92">
+          <summary><span class="badge done">done</span> t92 <code>C-widths</code></summary>
+          <div class="body">
+        <p>COMPASS h<sup>±</sup> (390 pts), free λ1, λ5 (scales 0.072, 0.178), start t91, PDF/CS at t89. <b>Result</b> (32 calls, 800 s ≈ 25 s/call, flag 0): χ² = 1527.39, χ²/N = <b>3.916</b> (390); start 4.397, so the widths barely help COMPASS (t91 point 4.40 → 3.92). λ1 0.104 → <b>0.172</b>, λ5 0.130 → <b>0.209</b>. h<sup>+</sup> 4.27 (shift 24.5%), h<sup>−</sup> 3.56 (23.0%): the shifts go back up from 19% (t91) to 24/23%. HERMES vmsub with F<sub>UU,T</sub> (2001) is <b>not in this log</b> (runner redefined <code>setSIDIS</code> to COMPASS, my fault; HERMES vmsub appears only in the F<sub>UU,L</sub> table, 4.73; runner fixed 2026-12-22, see the log); HERMES no-vmsub (cand.) 7.38. Scale check: new/used 2.06, 2.8 (x20 capped at 0.499), spread 1.36, consistent; σ 0.0074, 0.028.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t93">
+          <summary><span class="badge done">done</span> t93 <code>CH-widths</code></summary>
+          <div class="body">
+        <p>COMPASS + HERMES vmsub (582 pts), free λ1, λ5, start t91. <b>Result</b> (11 calls, 660 s ≈ 60 s/call, flag 0): χ² = 2443.96, χ²/N = <b>4.199</b> (582); start 4.292. λ1 <b>0.121</b>, λ5 <b>0.165</b> (between t91 and t92). HERMES part 823.8/192 = 4.29 (t91 4.08), COMPASS part 1620.3/390 = 4.16 (t92 3.92), shifts 20.5/19.1%. Scale check: new/used 0.94, 1.09, spread 1.17, consistent; σ 0.0034, 0.0097.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t94">
+          <summary><span class="badge done">done</span> t94 <code>H-poly</code></summary>
+          <div class="body">
+        <p>HERMES vmsub (192 pts), free λ1–λ10 (x16–x25), start t91 (coefficients from 0, on the lower limit), scales 0.072/0.178 for the widths and 0.1 for the coefficients. <b>Result</b> (249 calls, 9252 s = 2.57 h ≈ 37 s/call, time limit 3 h, flag 0): χ² = 681.38, χ²/N = <b>3.549</b> (192), Δχ² = −102 vs t91. Parameters: λ1 0.110, λ2 0.0001, λ3 0.0097, λ4 0.016, λ5 0.775, λ6 0.793, <b>λ7 = 10.000 (upper limit)</b>, λ8 1.42, λ9 = λ10 = 0 (lower limit). The pion side stays at the widths-only solution; the kaon side runs away (s̄ → K<sup>+</sup> coefficient on the limit). Sets: d.π<sup>+</sup> still 10.47 (shift 11.6%), p.π<sup>+</sup> 5.84; kaons all ≤ 1.4. COMPASS (cand.) at this point 38.4/44.2 with shifts −33/−51%: the kaon solution is incompatible with COMPASS h<sup>±</sup>. <b>Scale check: RERUN suggested</b>, spread 123: x17 (λ2) and x24 (λ9) off by &gt;10× (new scale 0.008, both at ≈ 0), x22, x23, x25 capped at 1 (λ7 σ = 1.23). <b>Warning (mine): this is a local minimum.</b> At the t96 point HERMES vmsub alone gives 495.1/192 = 2.58, lower than the t94 minimum 681.4: DFO-LS from t91 (small widths, coefficients on the bound) did not reach the large-width region.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t95">
+          <summary><span class="badge done">done</span> t95 <code>C-poly</code></summary>
+          <div class="body">
+        <p>COMPASS (390 pts), free λ1–λ10, start t92 (λ1 0.172, λ5 0.209, coefficients 0), scales from t92 (0.148, 0.499) and 0.1. <b>Result</b> (152 calls, 3820 s = 1.06 h ≈ 25 s/call, flag 0): χ² = 793.03, χ²/N = <b>2.033</b> (390), Δχ² = −734 vs t92. Parameters: λ1 <b>0.584</b>, λ2 0.257, λ3 = λ4 = 0, λ5 <b>0.638</b>, λ6 0.732, λ7 = 0, λ8 0.541, λ9 0.402, λ10 = 0 (four at the lower limit). h<sup>+</sup> 2.26 (shift 6.1%), h<sup>−</sup> 1.81 (5.2%). HERMES vmsub (2001) not in this log (as t92); HERMES no-vmsub (cand.) 6.84 (p.π<sup>+</sup> 11.6, d.π<sup>+</sup> 15.3). <b>Scale check: RERUN suggested</b>, spread 21.6: the coefficient scales 0.1 were too small (new 0.25–0.93), x16, x20 flagged as off relative to that median (new/used 0.68, 0.46, themselves fine); x25 capped.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t96">
+          <summary><span class="badge done">done</span> t96 <code>CH-poly</code></summary>
+          <div class="body">
+        <p>COMPASS + HERMES vmsub (582 pts), free λ1–λ10, start t93 (λ1 0.121, λ5 0.165, coefficients 0), scales from t93 (0.067, 0.195) and 0.1. <b>Result</b> (164 calls, 9922 s = 2.76 h ≈ 60 s/call, time limit 5 h, flag 0): χ² = 1369.52, χ²/N = <b>2.353</b> (582), Δχ² = −1074 vs t93. Parameters: λ1 <b>0.570</b>, λ2 0.390, λ3 = λ4 = 0, λ5 <b>0.584</b>, λ6 0.305, λ7 = 0, λ8 0.444, λ9 0.416, λ10 = 0: same pattern as t95 (same four on the lower limit, similar values). HERMES part 495.1/192 = <b>2.58</b> (better than the HERMES-only t94), COMPASS part 874.4/390 = <b>2.24</b> (t95 2.03) with shifts 0.16/0.39% (from ≈ 20%). Worst: d.π<sup>+</sup> 5.56 (shift 9.4%), d.π<sup>−</sup> 3.93 (6.2%). HERMES no-vmsub (cand.) 3.74, p.K<sup>−</sup> no-vmsub 10.1 (vmsub 2.49) as before. Scale check: spread 13.3, consistent (all within 10× of the median); x25 capped; coefficient scales again larger than 0.1 (new 0.15–0.74). Parameters on the lower limit have meaningless σ.</p>
+          </div>
+        </details>
+        <table class="datatable">
+          <thead><tr><th>FF parameter</th><th class="num">t91 H-w</th><th class="num">t92 C-w</th><th class="num">t93 CH-w</th><th class="num">t94 H-poly</th><th class="num">t95 C-poly</th><th class="num">t96 CH-poly</th></tr></thead>
+          <tbody>
+            <tr><td>λ1 π width (x16)</td><td class="num">0.104</td><td class="num">0.172</td><td class="num">0.121</td><td class="num">0.110</td><td class="num">0.584</td><td class="num">0.570</td></tr>
+            <tr><td>λ2 π, u (x17)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.0001</td><td class="num">0.257</td><td class="num">0.390</td></tr>
+            <tr><td>λ3 π, d̄ (x18)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.010</td><td class="num">0 (lim.)</td><td class="num">0 (lim.)</td></tr>
+            <tr><td>λ4 π, sea (x19)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.016</td><td class="num">0 (lim.)</td><td class="num">0 (lim.)</td></tr>
+            <tr><td>λ9 π, ū (x24)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0 (lim.)</td><td class="num">0.402</td><td class="num">0.416</td></tr>
+            <tr><td>λ5 K width (x20)</td><td class="num">0.130</td><td class="num">0.209</td><td class="num">0.165</td><td class="num">0.775</td><td class="num">0.638</td><td class="num">0.584</td></tr>
+            <tr><td>λ6 K, u (x21)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.793</td><td class="num">0.732</td><td class="num">0.305</td></tr>
+            <tr><td>λ7 K, s̄ (x22)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><b>10 (upper lim.)</b></td><td class="num">0 (lim.)</td><td class="num">0 (lim.)</td></tr>
+            <tr><td>λ8 K, sea (x23)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1.421</td><td class="num">0.541</td><td class="num">0.444</td></tr>
+            <tr><td>λ10 K, ū (x25)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0 (lim.)</td><td class="num">0 (lim.)</td><td class="num">0 (lim.)</td></tr>
+            <tr><td>free</td><td class="num">λ1, λ5</td><td class="num">λ1, λ5</td><td class="num">λ1, λ5</td><td class="num">λ1–λ10</td><td class="num">λ1–λ10</td><td class="num">λ1–λ10</td></tr>
+            <tr><td>calls / time</td><td class="num">19 / 0.20 h</td><td class="num">32 / 0.22 h</td><td class="num">11 / 0.18 h</td><td class="num">249 / 2.57 h</td><td class="num">152 / 1.06 h</td><td class="num">164 / 2.76 h</td></tr>
+            <tr><td>scale check</td><td class="num">ok (2.49)</td><td class="num">ok (1.36)</td><td class="num">ok (1.17)</td><td class="num"><b>RERUN</b> (123)</td><td class="num"><b>RERUN</b> (21.6)</td><td class="num">ok (13.3)</td></tr>
+          </tbody>
+        </table>
+        <table class="datatable">
+          <thead><tr><th>Set (F<sub>UU,T</sub>, 2001): χ²/N (shift %)</th><th class="num">N</th><th class="num">t91</th><th class="num">t92</th><th class="num">t93</th><th class="num">t94</th><th class="num">t95</th><th class="num">t96</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">5.89 (4.8)</td><td class="num">—</td><td class="num">5.98 (7.1)</td><td class="num">5.84 (5.3)</td><td class="num">—</td><td class="num">2.85 (1.6)</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">4.01 (1.5)</td><td class="num">—</td><td class="num">3.47 (3.0)</td><td class="num">3.82 (1.7)</td><td class="num">—</td><td class="num">1.38 (0.8)</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.66 (0.3)</td><td class="num">—</td><td class="num">0.75 (1.0)</td><td class="num">0.61 (0.1)</td><td class="num">—</td><td class="num">0.54 (0.3)</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.44 (1.3)</td><td class="num">—</td><td class="num">2.49 (1.3)</td><td class="num">1.24 (0.9)</td><td class="num">—</td><td class="num">2.49 (1.4)</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">10.59 (12.5)</td><td class="num">—</td><td class="num">11.41 (13.6)</td><td class="num">10.47 (11.6)</td><td class="num">—</td><td class="num">5.56 (9.4)</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">4.61 (6.2)</td><td class="num">—</td><td class="num">5.33 (7.0)</td><td class="num">4.58 (6.2)</td><td class="num">—</td><td class="num">3.93 (6.2)</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.71 (0.8)</td><td class="num">—</td><td class="num">0.98 (1.5)</td><td class="num">0.43 (0.6)</td><td class="num">—</td><td class="num">0.57 (0.9)</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">3.72 (2.5)</td><td class="num">—</td><td class="num">3.93 (3.0)</td><td class="num">1.41 (0.5)</td><td class="num">—</td><td class="num">3.30 (2.8)</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>4.08</b></td><td class="num">—</td><td class="num"><b>4.29</b></td><td class="num"><b>3.55</b></td><td class="num">—</td><td class="num"><b>2.58</b></td></tr>
+            <tr><td><code>compass.d.h+</code></td><td class="num">195</td><td class="num">4.73 (19.0)</td><td class="num">4.27 (24.5)</td><td class="num">4.50 (20.5)</td><td class="num">38.37 (−32.6)</td><td class="num">2.26 (6.1)</td><td class="num">2.54 (0.2)</td></tr>
+            <tr><td><code>compass.d.h-</code></td><td class="num">195</td><td class="num">4.07 (17.9)</td><td class="num">3.56 (23.0)</td><td class="num">3.81 (19.1)</td><td class="num">44.22 (−50.8)</td><td class="num">1.81 (5.2)</td><td class="num">1.94 (0.4)</td></tr>
+            <tr><td><b>COMPASS</b></td><td class="num">390</td><td class="num"><b>4.40</b></td><td class="num"><b>3.92</b></td><td class="num"><b>4.16</b></td><td class="num"><b>41.29</b></td><td class="num"><b>2.03</b></td><td class="num"><b>2.24</b></td></tr>
+            <tr><td>HERMES no-vmsub (cand.)</td><td class="num">192</td><td class="num">5.06</td><td class="num">7.38</td><td class="num">5.38</td><td class="num">4.01</td><td class="num">6.84</td><td class="num">3.74</td></tr>
+          </tbody>
+        </table>
+        <p>Fitted data: t91, t94 HERMES vmsub; t92, t95 COMPASS; t93, t96 both (the other experiment is a prediction). "—": HERMES vmsub with 2001 is not in the t92/t95 logs (see t92). DY and A tables identical in all runs (0.943, 1.350; candidates 3.689, 2.857), PDF/CS fixed at t89.</p>
+        <table class="datatable">
+          <thead><tr><th>F<sub>UU,T</sub> (2001) → F<sub>UU,T</sub> + ε F<sub>UU,L</sub> (2041), evaluation only</th><th class="num">t92</th><th class="num">t93</th><th class="num">t94</th><th class="num">t95</th><th class="num">t96</th></tr></thead>
+          <tbody>
+            <tr><td>HERMES vmsub (192)</td><td class="num">— → 4.73</td><td class="num">4.29 → 3.49</td><td class="num">3.55 → 3.28</td><td class="num">— → 4.90</td><td class="num">2.58 → <b>2.18</b></td></tr>
+            <tr><td>COMPASS (390)</td><td class="num">3.92 → 4.33</td><td class="num">4.16 → 5.07</td><td class="num">41.3 → 55.1</td><td class="num">2.03 → 4.83</td><td class="num">2.24 → <b>6.16</b></td></tr>
+            <tr><td>COMPASS shifts % (h<sup>+</sup>/h<sup>−</sup>)</td><td class="num">24.5/23.0 → 13.9/11.3</td><td class="num">20.5/19.1 → 9.8/7.2</td><td class="num">−33/−51 → −52/−73</td><td class="num">6.1/5.2 → −10.3/−15.1</td><td class="num">0.2/0.4 → −18.5/−21.3</td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine):</b></p>
+        <ul>
+          <li><b>Widths only (t91–t93)</b> stay at χ²/N ≈ 4 for both experiments; the two prefer different widths (HERMES 0.10/0.13, COMPASS 0.17/0.21), the joint fit sits between and costs each ≈ 0.2–0.25 in χ²/N. COMPASS keeps ≈ 20% normalization shifts.</li>
+          <li><b>Flavour coefficients open (t94–t96)</b> change the picture. The joint fit t96 lands in a <b>large-width region</b> (λ1 ≈ 0.57, λ5 ≈ 0.58, with u, ū and sea coefficients ≈ 0.3–0.45) and fits both: HERMES 2.58, COMPASS 2.24 with its shifts gone (0.2–0.4%). t95 (COMPASS alone) finds the same region and nearly the same parameters, so this region is driven by COMPASS.</li>
+          <li><b>t94 (HERMES alone) is not a global minimum</b>: it stayed at small λ1 and pushed λ7 (s̄ → K<sup>+</sup>) to the limit 10, giving 3.55, while the t96 point gives HERMES 2.58. Its scale check also says RERUN. Starting HERMES-only from t96 would show whether HERMES alone has a different minimum.</li>
+          <li>In t95 and t96 the same four coefficients go to the lower limit 0: λ3 (π d̄), λ4 (π sea), λ7 (K s̄), λ10 (K ū). With the limit at 0 these are "would like to be negative" or "not needed"; the scale check cannot tell.</li>
+          <li>Remaining tension in t96 is the <b>deuteron pions</b> (d.π<sup>+</sup> 5.6, shift 9.4%; d.π<sup>−</sup> 3.9, 6.2%) versus proton pions 2.9/1.4.</li>
+          <li><b>F<sub>UU,L</sub></b> (evaluation, no refit): HERMES improves in every run (t96 2.58 → 2.18), COMPASS gets worse in every run and its shifts turn negative (t96 2.24 → 6.16, −19/−21%), so adding ε F<sub>UU,L</sub> overshoots COMPASS at fixed FF. Only a refit with 2041 can say what this means.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="section" id="s3-ffmodel-study">
+      <summary>FF model study (from 2026-12-22)</summary>
+      <div class="body">
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-22): the night runs t92–t96 were gymnastics. COMPASS is off for the next few runs (most probably contaminated), fit HERMES only. Goal: study the FF model.</b> The current model is bad because of its polynomial (1 + λ<sub>i</sub> b²/z²): the function swings between positive and negative fairly wildly and has a bump in b. That bump also gives positive/negative regions in k<sub>T</sub> space, so the negative cross-section appears at a fixed scale, about 10 GeV: already at Q = 20 the SIDIS cross-section was negative <i>inside</i> the TMD region. The polynomial was introduced in SV19 because LP could not fit the data with regular shapes; since there was no data at such "high" Q, this was ignored for the time being. <b>Hope: KPC can help here.</b> Target: a <b>regular shape</b>, like for the PDF: f<sub>NP</sub> with its maximum at b = 0 and decaying. Then the Fourier transform is positive and so is the cross-section in the TMD region. (At q<sub>T</sub> ~ Q it can still go negative because of the perturbative peak, but that moves with the scale and is not fixed.)</p>
+        <p><b>My notes (2026-12-22):</b></p>
+        <ul>
+          <li><b>Bump criterion.</b> For (1 + λ<sub>i</sub> u²) sech(λ u), with u = b/z: the second derivative at 0 has the sign of 2λ<sub>i</sub> − λ². So there is a bump at b ≠ 0 exactly when λ<sub>i</sub> &gt; λ²/2. At <a href="#s3-t96">t96</a> this holds for most flavours: π u (0.39 vs 0.16), π ū (0.42), K u (0.31 vs 0.17), K sea (0.44). At <a href="#s3-t94">t94</a> it holds for the whole kaon side (λ7 = 10). The step 4.08 → 2.58 for HERMES came together with the bumps. The widths-only fits (t91–t93) have no bump.</li>
+          <li><b>"Maximum at 0 and decreasing" is not enough for positivity in k<sub>T</sub>.</b> A 2D disk profile is decreasing, but its transform J<sub>1</sub>(kR)/k changes sign. A sufficient condition (Schoenberg): f<sub>NP</sub>(b) = g(b²) with g completely monotone, i.e. a positive mixture of Gaussians. Then the transform is positive in any dimension, and products and positive sums keep this property. sech(c b) satisfies it, because 1/cosh(c√t) is the Laplace transform of the exit time of a Brownian motion from an interval. So does sech(c b/√a)<sup>a</sup> for any a &gt; 0 (that exit time is infinitely divisible). The current PDF model (<code>mixProfile</code>, ART25r) and the FF's sech factor are therefore positive in k<sub>T</sub>; only the (1 + λ<sub>i</sub> b²/z²) factor breaks it.</li>
+          <li><b>A positive f<sub>NP</sub> can only broaden.</b> In k<sub>T</sub> space it is a convolution with a probability distribution (F(0) = 1). If HERMES wants a k<sub>T</sub> distribution <i>narrower</i> than evolution plus the perturbative part give at Q ≈ 2–4 GeV, no regular model can supply that. The polynomial supplies it by "deconvolution", i.e. by negative regions. If a flavour-dependent regular model stays near the t91 χ²/N ≈ 4, that is a sign the missing piece sits outside f<sub>NP</sub> (power corrections, i.e. KPC; b*; the CS kernel; the PDF width from DY).</li>
+          <li><b>A natural regular candidate</b> is the PDF form carried over to the FF: F<sub>i</sub> = sech(w<sub>i</sub> b/(z√a))<sup>a</sup>, with flavour- and z-dependent widths w<sub>i</sub>(z) ≥ 0 (e.g. linear in z, as the PDF is in x). It is positive by construction, and the flavour freedom moves from the polynomial into the widths.</li>
+        </ul>
+
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-22), on my notes:</b> (1) Yes, a positive f<sub>NP</sub> can only broaden: that is why the bumps were introduced in SV19 and kept in ART25. The hope is that KPC changes the picture (in LP it was much more severe) and that adding F<sub>UU,L</sub> also helps. (2) Agreed: the shape should be monotone (meant, not stated). Positive-definite models of this kind (sech-type, Gaussian mixtures) are already at the top of AV's own list. (3) The test (regular flavour-dependent model vs t91) will be done. Keep in mind that at such low Q other terms enter (mass corrections, higher twists, etc.); we can only hope that this "factorization model" works.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-22): study plan agreed, "let's try".</b> AV did similar studies before (with bump shapes) and concluded that the data were not good enough to decide. But (1) COMPASS and HERMES were fitted together, so they could conflict; (2) the code was slower, and not all runs were made. Now it can be done more cleanly: HERMES only, faster code, KPC. <b>Next step (AV): update the FF model</b> (regular, positive-definite shape) in artemide.</p>
+        <p id="s3-study-plan"><b>Study plan (agreed 2026-12-22).</b> Priority: steps 1 and 2 together (the ladder says <i>how much</i>, the residual pattern says <i>what</i>). Every step uses HERMES vmsub only, with the new regular FF model, widths-only fits of the t91 size (≈ 12 min).</p>
+        <ol>
+          <li><span class="badge running">in part</span> <b>Theory ladder at a fixed regular model</b>: LP → KPC → KPC + F<sub>UU,L</sub> (proc 2041) → KPC + F<sub>UU,L</sub> + INI mass options (open check: with masses, some KPC variable may go negative; <i>closed 2026-12-22: nothing seen in <a href="#s3-t101">t101</a>, AV: probably an intermediate-stage memory</i>). Watch Δχ² and the fitted widths at each step (the direction of the width change tells how a correction reshapes the p<sub>T</sub> spectrum before smearing: wider f<sub>NP</sub> if the correction makes it narrower, and vice versa; corrected 2026-12-22, first written as "the widths should grow"). The same ladder with the bump model (FF-ART25) as a reference. <b>Status 2026-12-22:</b> LP (<a href="#s3-t100">t100</a>, 4.68) → KPC (<a href="#s3-t97">t97</a>, 3.60) → KPC + F<sub>UU,L</sub> (<a href="#s3-t98">t98</a>, 3.01) done; AV: KPC + F<sub>UU,L</sub> is the working setup from now on. Mass rung: <a href="#s3-t101">t101</a>, 2.56 (−85 vs t98, masses on from now). Still open: bump-model reference ladder. Target vs product mass separation: parked by AV for the later analysis of the results.</li>
+          <li><span class="badge running">in part</span> <b>Residual pattern at the best point</b> (<i>done at t101 2026-12-22, <a href="#s3-resid-t101">check</a>: no p<sub>T</sub> trend; large-z low-Q excess, 42% of χ²; deuteron 10–20% above proton</i>) (one evaluation per configuration, point-level output): pulls vs x, z, Q², p<sub>T</sub>/Q, separately for π and K. Signatures: target mass ~ x²M²/Q² (large x); hadron mass ~ M<sub>h</sub>²/(z²Q²) (small z; K vs π ≈ 12×); higher twist ~ 1/Q² (low Q, flat in z); a wrong f<sub>NP</sub> shape follows p<sub>T</sub>/z, without Q dependence.</li>
+          <li><span class="badge planned">planned</span> <b>Cut stability</b>: Q<sub>min</sub> 2 → 2.5 → 3, δ 0.25 → 0.15, z<sub>min</sub> = 0.3 (suppresses hadron-mass terms). Parameters that drift as the cuts tighten are absorbing a power correction.</li>
+          <li><span class="badge planned">planned</span> <b>Explicit nuisance term</b> in the Python residual (no artemide change): theory × (1 + c<sub>1</sub>/Q² + c<sub>2</sub> M<sub>h</sub>²/(z²Q²)), c<sub>1,2</sub> free. A change of <code>DY+SIDIS_fit.py</code>, AV's decision.</li>
+          <li><span class="badge planned">planned</span> <b>Later cross-checks</b>: COMPASS once its systematic is fixed (lever arm in Q at the same x); the low-Q DY fixed-target normalization deficit (Stage 1) as a possible common 1/Q² story (a hint only); positivity of the SIDIS cross-section at Q = 10–20 (EIC early-science kinematics) as a constraint that the bump models fail.</li>
+        </ol>
+        <details class="run" id="s3-t97">
+          <summary><span class="badge done">done</span> t97 <code>H-M0</code></summary>
+          <div class="body">
+        <p>(AV, started 2026-12-22 ≈ 09:40): first fit with the regular model <a href="notes.html#np-model-ff-m0">FF-M0</a>, F = sech(w(z) b/z), w(z) = λ<sub>a</sub> z + λ<sub>b</sub>(1 − z), flavour-blind. Question: the z-dependence of the width (λ<sub>b</sub>/λ<sub>a</sub> → 0: sech(λb), constant in k<sub>T</sub>; → 1: sech(λb/z), constant in P<sub>⊥</sub>). <code>DY+SIDIS_fit.py</code>, <code>DATA_CONFIGURATION="SIDIS"</code>, HERMES vmsub (192 pts), cut <code>cutFuncSIDIS</code>, F<sub>UU,T</sub> (2001); COMPASS only in the end tables. PDF and CS fixed at t89. Free: λ1, λ2 (π, x16, x17), λ6, λ7 (K, x21, x22), limits [0, 5], scales 0.07 (π) and 0.18 (K) from the t91 scale check; other FF slots fixed at 0. Start: λ<sub>a</sub> = λ<sub>b</sub> = t91 widths (0.104116 π, 0.129601 K), which is exactly the t91 model, so the first call must give HERMES χ² = 783.06 (χ²/N 4.0784): a check that FF-M0 is wired correctly. Log <code>Logs/DY+SIDIS_calls.csv</code>. Reference: t91 4.078 (same shape, λ<sub>a</sub> = λ<sub>b</sub>); bump models t94 3.549 (H only), t96 HERMES part 2.58.</p>
+        <p><b>Result</b> (DFO-LS, 23 calls, 854 s ≈ 37 s/call, flag 0; wiring check passed: call 1 = 783.056): χ² = 691.51, χ²/N = <b>3.602</b> (192), Δχ² = −91.6 vs t91 for 2 more parameters. <b>Both λ<sub>a</sub> go to the lower limit 0</b>: π λ<sub>a</sub> = 0, λ<sub>b</sub> = <b>0.1558</b>; K λ<sub>a</sub> = 0, λ<sub>b</sub> = <b>0.1830</b>. So w(z) = λ<sub>b</sub>(1 − z) and F = sech(λ<sub>b</sub> (1−z)/z · b): the NP smearing vanishes at z → 1. This is the opposite limit from sech(λb) (λ<sub>b</sub> = 0). Same χ² as the 10-parameter bump fit t94 (681.4) with 4 parameters. <b>Scale check</b>: spread 2.44, consistent; x21 (K λ<sub>a</sub>) capped. <b>Warning: x16 and x21 (both λ<sub>a</sub>) sit on the lower limit 0, so their σ (0.012, 0.031) mean nothing.</b> DY and A tables unchanged (0.943, 1.350).</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N (t91 → t97)</th><th class="num">sys. shift % (t91 → t97)</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">5.89 → 5.06</td><td class="num">4.8 → 4.2</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">4.01 → 2.65</td><td class="num">1.5 → 1.8</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.66 → 0.66</td><td class="num">0.3 → −0.0</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.44 → 2.53</td><td class="num">1.3 → 1.3</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">10.59 → 9.36</td><td class="num">12.5 → 11.8</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">4.61 → 4.45</td><td class="num">6.2 → 6.3</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.71 → 0.57</td><td class="num">0.8 → 0.8</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">3.72 → 3.53</td><td class="num">2.5 → 2.5</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>4.08 → 3.60</b></td><td></td></tr>
+            <tr><td>HERMES vmsub with F<sub>UU,L</sub> (2041, evaluation)</td><td class="num">192</td><td class="num">— → 3.14</td><td class="num">d.π<sup>+</sup> 9.4, others ≤ 5.0</td></tr>
+            <tr><td><code>compass.d.h+</code> (cand.)</td><td class="num">195</td><td class="num">4.73 → 4.82</td><td class="num">19.0 → 17.9</td></tr>
+            <tr><td><code>compass.d.h-</code> (cand.)</td><td class="num">195</td><td class="num">4.07 → 4.23</td><td class="num">17.9 → 17.3</td></tr>
+            <tr><td>HERMES no-vmsub (cand.)</td><td class="num">192</td><td class="num">5.06 → 4.60</td><td></td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine):</b></p>
+        <ul>
+          <li><b>z-dependence:</b> the fit moved away from the b/z start in the direction <i>opposite</i> to sech(λb). In P<sub>⊥</sub> language the NP width is ⟨P<sub>⊥</sub>²⟩ ≈ 2w² = 2λ<sub>b</sub>²(1−z)²: for π 0.031 GeV² at z = 0.2, 0.012 at z = 0.5, 0.002 at z = 0.8. It falls with z, while sech(λb) would give a width rising like z².</li>
+          <li><b>λ<sub>a</sub> = 0 is the "no NP smearing at z = 1" point</b>, and with a positive f<sub>NP</sub> nothing narrower exists (sech is even: λ<sub>a</sub> &lt; 0 would only make w cross zero and grow again). At large z the data take the minimal NP broadening allowed, the same "narrowing wanted" signal as in <a href="#s3-ffmodel-study">note 3</a>, now located at large z. HERMES ends at z = 0.8 (cut), so z = 1 is an extrapolation; w(0.8) = 0.2 λ<sub>b</sub> = 0.031 (π).</li>
+          <li>F<sub>UU,L</sub> again helps HERMES without a refit (3.60 → 3.14, Δχ² ≈ −89); COMPASS again gets worse with it (5.8/5.7).</li>
+          <li>Deuteron π<sup>+</sup> is still the worst set (9.4, shift 11.8%), as in all HERMES fits so far; the flavour-blind model cannot separate p and d pions.</li>
+        </ul>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-22) on t97:</b> width = 0 at z = 1 is fine: there the FF itself vanishes, and it is physical (a single quark with very narrow P<sub>T</sub> makes the hadron). (1) sech(λb) is disfavoured by the data, as expected; the check was to be sure. (2) A more flexible large-z shape (e.g. λ(1−z)<sup>β</sup>): maybe in future. (3) <b>Next: the same M0 check with F<sub>UU,L</sub> in the fit</b> (proc 2041).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t98">
+          <summary><span class="badge done">done</span> t98 <code>H-M0-FUUL</code></summary>
+          <div class="body">
+        <p>(AV, 2026-12-22 ≈ 10:15): as <a href="#s3-t97">t97</a> (FF-M0, HERMES vmsub 192 pts, same start at the t91 point, same limits and scales, PDF/CS at t89), but with <b>F<sub>UU,L</sub> in the fit</b>: HERMES vmsub with <code>cutFuncSIDIS</code> then <code>makeFUUL</code> (proc 2041 = F<sub>UU,T</sub> + ε F<sub>UU,L</sub>). HERMES vmsub with 2001 moved to the candidates (so the end tables keep the F<sub>UU,T</sub> comparison). Consistency check passed: the HERMES rows of the F<sub>UU,L</sub> table equal the "in the fit" table.</p>
+        <p><b>Result</b> (DFO-LS, 24 calls, 894 s ≈ 37 s/call, flag 0): χ² = 577.28, χ²/N = <b>3.007</b> (192). Δχ² = −114 vs t97 (2001 fit), −25 vs the F<sub>UU,L</sub> evaluation at the t97 point (602.5), so most of the gain comes from F<sub>UU,L</sub> itself. Parameters: π λ<sub>a</sub> = 0 (lower limit), λ<sub>b</sub> = <b>0.1772</b> (t97 0.1558); K λ<sub>a</sub> = 0.0166 (σ 0.030, compatible with 0), λ<sub>b</sub> = <b>0.2020</b> (t97 0.1830). <b>The z-shape is unchanged</b> (w ≈ λ<sub>b</sub>(1−z), smearing vanishes at z → 1); the widths grow by ≈ 14% (π) and 10% (K) once F<sub>UU,L</sub> is in. <b>Scale check</b>: spread 2.4, consistent; x21 capped. <b>Warning: x16 (π λ<sub>a</sub>) on the lower limit 0; x21 (K λ<sub>a</sub>) next to it, so both σ mean little.</b> DY and A tables unchanged.</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N t97 (2001 fit) → t98 (2041 fit)</th><th class="num">shift % t97 → t98</th><th class="num">t98 point, 2001 (cand.)</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">5.06 → 3.99</td><td class="num">4.2 → 2.7</td><td class="num">5.02</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">2.65 → 2.01</td><td class="num">1.8 → 1.4</td><td class="num">2.43</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.66 → 0.63</td><td class="num">−0.0 → −0.2</td><td class="num">0.58</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.53 → 2.60</td><td class="num">1.3 → 1.3</td><td class="num">2.56</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">9.36 → 7.29</td><td class="num">11.8 → 10.1</td><td class="num">9.74</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">4.45 → 3.72</td><td class="num">6.3 → 5.7</td><td class="num">5.05</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.57 → 0.45</td><td class="num">0.8 → 0.7</td><td class="num">0.69</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">3.53 → 3.36</td><td class="num">2.5 → 2.4</td><td class="num">3.64</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>3.60 → 3.01</b></td><td></td><td class="num">3.71</td></tr>
+            <tr><td>COMPASS (cand.), 2001</td><td class="num">390</td><td class="num">4.52 → 4.30</td><td class="num">17.9/17.3 → 18.5/17.8</td><td></td></tr>
+            <tr><td>COMPASS (cand.), 2041</td><td class="num">390</td><td class="num">5.74 → 5.36</td><td class="num">7.7/6.0 → 8.2/6.5</td><td></td></tr>
+            <tr><td>HERMES no-vmsub (cand.), 2001</td><td class="num">192</td><td class="num">4.60 → 4.79</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine):</b> first rung of the <a href="#s3-study-plan">theory ladder</a> (KPC → KPC + F<sub>UU,L</sub>) at the regular model: F<sub>UU,L</sub> is worth ≈ −114 in χ² (3.60 → 3.01) and the fitted widths grow. Since a positive f<sub>NP</sub> only broadens, wider widths mean that, after the normalization shifts are profiled, adding ε F<sub>UU,L</sub> made the theory before smearing relatively narrower in p<sub>T</sub> (or changed its z-dependence, which the widths w(z)/z also absorb), so the fit is less squeezed against the zero-smearing limit. <i>Correction 2026-12-22: first written as "as expected if part of the cross-section is now supplied by a term the f<sub>NP</sub> had to imitate"; that was a heuristic, not a derivation.</i> Which mechanism it is is not checked: a naive F<sub>UU,L</sub> ~ q<sub>T</sub>²/Q² would grow with p<sub>T</sub> and push the widths down, not up. Diagnostic done (<a href="#s3-fuul-check">check</a>): F<sub>UU,L</sub> rises with q<sub>T</sub>/Q, i.e. it broadens; so the width growth is not a narrowing effect, cause open. The z-preference (λ<sub>a</sub> → 0) does not move, so it is not an artefact of the missing F<sub>UU,L</sub>. The gain is mostly in the pions (p.π<sup>+</sup> 5.06 → 3.99, d.π<sup>+</sup> 9.36 → 7.29); kaons barely change. Deuteron π<sup>+</sup> remains the worst set. COMPASS (prediction) gets worse with F<sub>UU,L</sub> at every point tried so far (2001 4.30 vs 2041 5.36 here).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-fuul-check">
+          <summary><span class="badge done">done</span> Check: F<sub>UU,L</sub> share at the t97 point (2 evaluations, no fit)</summary>
+          <div class="body">
+        <p>(AV request, 2026-12-22, run by me): HERMES vmsub (192 pts, <code>cutFuncSIDIS</code>) at the <a href="#s3-t97">t97</a> point, KPC, evaluated with proc 2001 and 2041; ratio = xsec(2041)/xsec(2001) − 1 = ε F<sub>UU,L</sub>/F<sub>UU,T</sub> (thFactor and normalization cancel). Reproduces t97 exactly: χ² 691.51 (2001) and 602.48 (2041). Script, per-point table and figure: <code>AV_notes/Plots/FUUL_share_t97.{py,csv,png}</code>.</p>
+        <p><img src="Plots/FUUL_share_t97.png" alt="F_UU,L share vs qT/Q, and K- theory/data vs z" style="max-width:100%"></p>
+        <p><b>1. Shape of F<sub>UU,L</sub>.</b> Without the K<sup>−</sup> points where F<sub>UU,T</sub> ≈ 0 (171 of 192 points kept): ε F<sub>UU,L</sub>/F<sub>UU,T</sub> has median 7.5% (5–95%: 2.7–16.5%) and grows roughly linearly with q<sub>T</sub>/Q, from ≈ 2% at q<sub>T</sub>/Q = 0.05 to 15–20% at 0.2–0.25. Within the (x, z) slices it rises with p<sub>T</sub> in 49 of 50 (mean 4.5% at the lowest p<sub>T</sub> bin, 12.5% at the highest). Larger at x = 0.2 (11.5%) than at x = 0.35 (5.6%), flat in z. So F<sub>UU,L</sub> <b>broadens</b> the unsmeared spectrum, as naive power counting says. The width growth in <a href="#s3-t98">t98</a> is therefore <b>not</b> explained by a narrowing; its cause is open (interplay with the normalization/correlated errors, or the λ<sub>a</sub>–λ<sub>b</sub> correlation along the bound, are candidates, not checked). Median theory/data with 2001 at this point: 0.76 (π), 0.78 (K).</p>
+        <p><b>2. Unexpected: negative F<sub>UU,T</sub> predictions for K<sup>−</sup> at large z.</b> 16 points have F<sub>UU,T</sub> &lt; 0 (and 17 with 2041): all K<sup>−</sup>, 9 <code>p.k-</code> and 7 <code>d.k-</code>, z ≈ 0.53–0.70, x = 0.25 and 0.41, Q = 2.3–3.0, data positive. Theory/data for K<sup>−</sup> falls steadily with z, from ≈ 0.5–1.4 at z = 0.22 to ≈ 0 at z ≈ 0.53 and −0.2 to −1.1 at z ≈ 0.65–0.70. The f<sub>NP</sub> (sech) is positive, so the sign comes from the OPE side: the collinear FF for K<sup>−</sup> at large z (u→K<sup>−</sup> unfavoured = ū→K<sup>+</sup> of MAPFF10NNLOKAp, s→K<sup>−</sup> favoured) or the N3LO matching with large-z resummation. Not investigated further. These points are inside the cut and in the fit (p.K<sup>−</sup> 2.53, d.K<sup>−</sup> 3.53 in t97).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-kminus-check">
+          <summary><span class="badge done">done</span> Check: origin of the negative K<sup>−</sup> predictions at large z (no fit)</summary>
+          <div class="body">
+        <p>(AV request, 2026-12-22, run by me, harpy accessors at the t97 point, KPC INI; matching variants in scratch INI copies, the project INI untouched). Files: <code>AV_notes/Plots/Kminus_check/</code>. For K<sup>−</sup>: u→K<sup>−</sup> = ū→K<sup>+</sup> (unfavoured), s→K<sup>−</sup> = s̄→K<sup>+</sup> (favoured); FF hadron 2 = K<sup>+</sup> (MAPFF10NNLOKAp).</p>
+        <p><b>1. Collinear FF: not the cause.</b> MAPFF10 unfavoured kaon FFs (ū, d, d̄, s → K<sup>+</sup>) are negative at large z for low μ (μ = 1 GeV: z ≥ 0.5; μ = 2 GeV: z ≥ 0.55–0.6; μ = 3 GeV: z ≥ 0.7, tiny). But the FF OPE scale is μ<sub>OPE</sub> = C<sub>0</sub>z/b + 5 GeV ≥ 5 GeV, and at μ = 5, 6, 8 GeV all channels are positive up to z = 0.95. (The same holds for π<sup>+</sup> d̄ at μ = 1 GeV, small z.)</p>
+        <p><b>2. The matching order is the cause for the unfavoured channel.</b> Optimal TMDFF ū→K<sup>+</sup> in b-space:</p>
+        <table class="datatable">
+          <thead><tr><th>Matching (FF OPE)</th><th class="num">z = 0.55: b = 0.01 / 1 / 3</th><th class="num">z = 0.65: b = 0.01 / 1 / 3</th><th>sign</th></tr></thead>
+          <tbody>
+            <tr><td>N3LO + large-z resummation (current)</td><td class="num">+0.018 / −0.0003 / −0.0087</td><td class="num">+0.0042 / −0.0056 / −0.0142</td><td>negative for b ≳ 1</td></tr>
+            <tr><td>N3LO, no resummation</td><td class="num">+0.018 / −0.0021 / −0.0267</td><td class="num">+0.0042 / −0.0061 / −0.0200</td><td>negative for b ≳ 1 (more)</td></tr>
+            <tr><td>NNLO, no resummation</td><td class="num">+0.018 / +0.0105 / +0.0007</td><td class="num">+0.0042 / −0.0013 / −0.0072</td><td>negative at z = 0.65</td></tr>
+            <tr><td>NLO, no resummation</td><td class="num">+0.018 / +0.0208 / +0.0182</td><td class="num">+0.0042 / +0.0028 / +0.0012</td><td>positive</td></tr>
+            <tr><td>LO</td><td class="num">+0.020 / +0.0211 / +0.0190</td><td class="num">+0.0045 / +0.0040 / +0.0036</td><td>positive</td></tr>
+          </tbody>
+        </table>
+        <p>The unfavoured diagonal input is tiny at large z (z D<sub>ū→K<sup>+</sup></sub> ≈ 0.003 at z = 0.6, μ = 5, against 0.24 for s̄ and 0.05 for g), so from NNLO on the off-diagonal terms of the matching (from the large favoured and gluon FFs) dominate and are negative at b ≳ 1 GeV<sup>−1</sup>. Large-z resummation makes it <i>less</i> negative, not more. The f<sub>NP</sub> is a positive factor, so it cannot change the sign. In the cross-section, at x = 0.25–0.41 u(x) ≫ s(x), so u(x) D<sub>u→K<sup>−</sup></sub> dominates K<sup>−</sup> and the prediction turns negative for z ≳ 0.53.</p>
+        <p><b>3. A second effect, at all orders: the TMDFF grows with b at large z.</b> Favoured s̄→K<sup>+</sup> at z = 0.55 from b = 0.01 to 3: ×1.5 at LO, ×2.6 NLO, ×3.0 NNLO, ×3.9 N3LO + resummation (z = 0.65: up to ×6.3). At LO the growth sits at b &lt; 0.5, where μ<sub>OPE</sub> runs from ≈ 60 to ≈ 7 GeV and the large-z FF grows towards lower μ (DGLAP). Beyond that, with μ<sub>OPE</sub> ≈ 5 GeV fixed by the offset, the higher orders keep growing; consistent with the logs ln(μ<sub>OPE</sub>b/C<sub>0</sub>) ≈ ln(4.5 b) that the +5 GeV offset leaves unminimized at large b (not separated further). A b-profile that rises away from b = 0 has negative k<sub>T</sub> tails: s̄→K<sup>+</sup> at z = 0.55 is negative at k<sub>T</sub> ≈ 0.7–1.0 GeV at every order (LO −0.04, N3LO −0.35). In <a href="#s3-t97">t97</a>/<a href="#s3-t98">t98</a> the f<sub>NP</sub> smearing goes to zero at large z, so nothing damps this. Possibly related: the fit's "zero smearing at large z" may partly be the OPE growth (a b-space rise acts like extra narrowing in k<sub>T</sub>) doing the job.</p>
+        <p><b>Summary (mine):</b> the negative K<sup>−</sup> cross-sections come from the NNLO/N3LO matching of the <i>unfavoured</i> kaon TMDFF at large z and b ≳ 1 GeV<sup>−1</sup>, not from the collinear FFs (positive at μ ≥ 5 GeV) and not from f<sub>NP</sub>. Options are AV's call: e.g. a cut on K<sup>−</sup> (or unfavoured-dominated) points at z &gt; 0.5, a lower matching order for the FF, a different μ<sub>OPE</sub>/b* treatment at large b, or an f<sub>NP</sub> that suppresses large b more strongly at large z (against the t97 trend).</p>
+        <p id="s3-kminus-bstarx"><b>Follow-up: μ<sub>OPE</sub> and b* (2026-12-22).</b> With AV's ln z in the FF coefficients the parton-frame log is L = 2 ln(b*μ<sub>OPE</sub>/(C<sub>0</sub>z)); μ<sub>OPE</sub> = C<sub>0</sub>z/b + 5 GeV is canonical in its first term, but the z-independent offset makes L ≈ 2 ln(1 + 5b/(C<sub>0</sub>z)): ≈ 5.8 at z = 0.55, b = 3 (7.0 at z = 0.3). Two knobs: offset (line 166) and b* freezing speed (line 151, <code>ee=exp(-0.04d0*bT**2)</code>). AV changed bSTAR to freeze at the canonical point, <code>C0_const*x/muOPE</code> (line 155), c = 0.04 kept. Rerun of this check (<code>Kminus_check/kminus_ff_bstarx.out</code>): collinear identical, TMDFFs change by ≤ 0.1% at b ≤ 1, ≤ 2% at b = 3–4, ≤ 4% at b = 6; ū→K<sup>+</sup> still negative for b ≳ 1 at z ≥ 0.55 (z = 0.55, b = 3: −0.0089 vs −0.0087). As expected: at c = 0.04, b* ≈ b up to b ≈ 4 (e<sup>−0.04b²</sup> = 0.70 at b = 3), so the freeze point only matters beyond the region that drives the sign. The fix only bites together with a faster freeze (c ≈ 0.2–0.5).</p>
+        <p id="s3-kminus-c02"><b>Follow-up: b* freeze c = 0.04 → 0.2 (AV edit, line 151, with the z-freeze kept; offset 5 GeV).</b> Rerun (<code>Kminus_check/kminus_ff_c02.out</code>), K<sup>+</sup> TMDFFs at the t97 point; b ≤ 0.1 unchanged.</p>
+        <table class="datatable">
+          <thead><tr><th>quantity</th><th class="num">c = 0.04 (before)</th><th class="num">c = 0.2</th></tr></thead>
+          <tbody>
+            <tr><td>s̄→K<sup>+</sup>, z = 0.55: peak in b (× value at b = 0.01)</td><td class="num">b ≈ 3, ×3.9</td><td class="num">b ≈ 1.5, ×2.7</td></tr>
+            <tr><td>s̄→K<sup>+</sup>, z = 0.65: peak in b (×)</td><td class="num">b ≈ 3–4, ×6.3</td><td class="num">b ≈ 1.5, ×3.7</td></tr>
+            <tr><td>ū→K<sup>+</sup>, z = 0.55: sign</td><td class="num">&lt; 0 for b ≳ 1 (min −0.0095)</td><td class="num">&lt; 0 only b ≈ 1.2–2.5 (min −0.0016), &gt; 0 for b ≥ 3</td></tr>
+            <tr><td>ū→K<sup>+</sup>, z = 0.65: sign</td><td class="num">&lt; 0 for b ≳ 0.6 (min −0.0142)</td><td class="num">&lt; 0 for b ≈ 0.6–3.5 (min −0.0063), &gt; 0 for b ≥ 4</td></tr>
+            <tr><td>ū→K<sup>+</sup>, z = 0.70: sign</td><td class="num">&lt; 0 for b ≳ 0.5 (min −0.0124)</td><td class="num">&lt; 0 for b ≈ 0.5–3.5 (min −0.0053)</td></tr>
+            <tr><td>s̄→K<sup>+</sup> k<sub>T</sub> tail, z = 0.55, k<sub>T</sub> = 0.7 / 1.0</td><td class="num">−0.35 / −0.26</td><td class="num">+0.17 / +0.003</td></tr>
+            <tr><td>s̄→K<sup>+</sup> k<sub>T</sub> tail, z = 0.65, k<sub>T</sub> = 0.7 / 1.0</td><td class="num">−0.27 / −0.17</td><td class="num">+0.05 / −0.016</td></tr>
+          </tbody>
+        </table>
+        <p>Reading (mine): the faster freeze roughly halves the b-growth of the favoured FFs and pushes their negative k<sub>T</sub> tails out and down by an order of magnitude (they are now ≈ −0.03 to −0.05 at k<sub>T</sub> = 1.5–2, slightly larger than before there). The unfavoured ū→K<sup>+</sup> (= u→K<sup>−</sup>) is nearly cured at z = 0.55 and reduced by ≈ 2× at z ≥ 0.65, but still negative at b ≈ 0.6–3.5 there. The shape change is not small for other channels either (e.g. d̄→K<sup>+</sup> at z = 0.3, b = 2: 2.53 → 1.84), so FF parameters fitted with c = 0.04 are not directly comparable. Pions not checked. Whether the 16 negative K<sup>−</sup> cross-sections survive needs an evaluation (not run).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t99">
+          <summary><span class="badge done">done</span> t99 <code>H-M0-FUUL-bs02</code></summary>
+          <div class="body">
+        <p>(AV, 2026-12-22 ≈ 11:10; name mine, provisional): as <a href="#s3-t98">t98</a> (FF-M0, HERMES vmsub 192 pts with F<sub>UU,L</sub>, 2041; PDF/CS at t89; free x16, x17, x21, x22) but with the <b>OPE change in artemide</b> (AV edit, uncommitted, <code>src/Model/uTMDFF_model.f90</code>): b* freezes at C<sub>0</sub>z/μ<sub>OPE</sub> (line 155, was C<sub>0</sub>/μ<sub>OPE</sub>) and <code>ee=exp(-0.2d0*bT**2)</code> (line 151, was 0.04); μ<sub>OPE</sub> offset 5 GeV kept. Motivation: <a href="#s3-kminus-check">K<sup>−</sup> negativity</a> and the large-b log growth (<a href="#s3-kminus-c02">TMDFF check at c = 0.2</a>). Start point not recorded here.</p>
+        <p><b>Result</b> (DFO-LS, 22 calls, 816 s ≈ 37 s/call, flag 0): χ² = 969.25, χ²/N = <b>5.048</b> (192). <b>Δχ² = +392 vs t98</b> (577.28). Parameters: π λ<sub>a</sub> = 0 (lower limit), λ<sub>b</sub> = <b>0.1625</b> (t98 0.1772); K λ<sub>a</sub> = 0 (lower limit), λ<sub>b</sub> = <b>0.2097</b> (t98 0.2020). <b>Scale check</b>: spread 2.98, consistent; x21 capped. <b>Warning: x16 and x21 (λ<sub>a</sub> for π and K) both on the lower limit 0, so their σ mean little.</b> DY and A tables unchanged (FF only).</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N t98 → t99 (2041 fit)</th><th class="num">shift % t98 → t99</th><th class="num">t99 point, 2001 (cand.)</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">3.99 → <b>9.08</b></td><td class="num">2.7 → 8.7</td><td class="num">11.51</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">2.01 → <b>4.50</b></td><td class="num">1.4 → 3.5</td><td class="num">5.33</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.63 → 0.85</td><td class="num">−0.2 → 0.5</td><td class="num">1.01</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.60 → <b>1.70</b></td><td class="num">1.3 → 1.1</td><td class="num">1.72</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">7.29 → <b>14.34</b></td><td class="num">10.1 → 14.9</td><td class="num">17.51</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">3.72 → <b>6.01</b></td><td class="num">5.7 → 7.0</td><td class="num">7.52</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.45 → 0.85</td><td class="num">0.7 → 0.9</td><td class="num">1.11</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">3.36 → 3.06</td><td class="num">2.4 → 2.4</td><td class="num">3.35</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>3.01 → 5.05</b></td><td></td><td class="num">6.13</td></tr>
+            <tr><td>pions / kaons (χ²)</td><td class="num">96/96</td><td class="num">408 → 814 / 169 → 155</td><td></td><td></td></tr>
+            <tr><td>COMPASS (cand.), 2001</td><td class="num">390</td><td class="num">4.30 → 5.04</td><td class="num">18.5/17.8 → 26.8/24.7</td><td></td></tr>
+            <tr><td>COMPASS (cand.), 2041</td><td class="num">390</td><td class="num">5.36 → 5.73</td><td class="num">8.2/6.5 → 15.9/12.6</td><td></td></tr>
+            <tr><td>HERMES no-vmsub (cand.), 2001</td><td class="num">192</td><td class="num">4.79 → 7.00</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine, a hypothesis, not checked):</b> the K<sup>−</sup> sets improve (p.K<sup>−</sup> 2.60 → 1.70), as hoped from removing the negative u→K<sup>−</sup> region, but the pions collapse (χ² 408 → 814) and their normalization shifts triple. The fit reacts by <i>reducing</i> the pion smearing (λ<sub>b</sub> 0.177 → 0.162) with λ<sub>a</sub> pinned at 0 for both hadrons, i.e. it is pressed harder against "no smearing". A positive f<sub>NP</sub> can only broaden, so this looks like the OPE part at c = 0.2 is already broader in p<sub>T</sub> than the pion data want: with c = 0.04 the log-driven rise of the TMDFF in b (×3–6 at large z) acted as a built-in narrowing, the role the SV19/ART25 bump played explicitly. If that holds, regular f<sub>NP</sub> + "tame" OPE cannot fit HERMES pions, and the narrowing has to come from somewhere (OPE scale choice, power corrections, or a non-regular f<sub>NP</sub>). To test: residuals vs p<sub>T</sub> per (x, z) slice for pions (theory below data at low p<sub>T</sub> and above at high p<sub>T</sub> would confirm), and the pion TMDFF b-profile c = 0.04 vs 0.2 (not checked; only kaons were). Also only 22 calls, so the minimum is not explored far.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV decision (2026-12-22 ≈ 11:30):</b> OPE change reverted (b* freeze C<sub>0</sub>/μ<sub>OPE</sub>, c = 0.04, offset 5 GeV, i.e. back to the FF-M0 file as for t97/t98). The <a href="#s3-kminus-check">K<sup>−</sup> negativity</a> stays in mind, but AV doubts it affects the result much; it will also change once FF uncertainties are included.</p>
+          </div>
+        </details>
+                <details class="run" id="s3-t100">
+          <summary><span class="badge done">done</span> t100 <code>H-M0-LP</code></summary>
+          <div class="body">
+        <p>(AV, 2026-12-22 ≈ 11:36; name mine, provisional): <a href="#s3-study-plan">theory ladder</a>, <b>LP rung</b>. <code>RUN_CONFIGURATION="LP"</code> → INI <code>ART25_main.atmde</code>; HERMES vmsub 192 pts with <code>cutFuncSIDIS</code>, F<sub>UU,L</sub> off (proc 2001); FF-M0, start at the t91 point (<code>inARRAY_FF</code> as t97/t98), PDF/CS at t89. artemide back to the FF-M0 file (c = 0.04, C<sub>0</sub>/μ<sub>OPE</sub> freeze), harpy rebuilt 11:34. Direct comparison: <a href="#s3-t97">t97</a> (KPC, 2001, same start, same data).</p>
+        <p><b>Result</b> (DFO-LS, 25 calls, 65 s ≈ 2.6 s/call, flag 0): χ² = 898.33, χ²/N = <b>4.679</b> (192). <b>Δχ² = +207 vs KPC (t97, 691.51)</b>; at the common start point: LP 997.89 vs KPC 783.06 (+215). Parameters: π λ<sub>a</sub> = 0 (lower limit), λ<sub>b</sub> = <b>0.1483</b> (t97 0.1558); K λ<sub>a</sub> = 0 (lower limit), λ<sub>b</sub> = <b>0.1934</b> (t97 0.1830). The final tables and the scale check were not printed (the script stops on processes defined only for KPC); per-set χ² taken from <code>Logs/DY+SIDIS_calls.csv</code> (run 2026-12-22 11:36:19, call 25). <b>No scale check available; x16 and x21 on the lower limit 0.</b></p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N LP start → LP min (t100)</th><th class="num">KPC min (t97)</th><th class="num">KPC + F<sub>UU,L</sub> (t98)</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">8.26 → 7.24</td><td class="num">5.06</td><td class="num">3.99</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">4.51 → 3.55</td><td class="num">2.65</td><td class="num">2.01</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.84 → 0.71</td><td class="num">0.66</td><td class="num">0.63</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.47 → 2.55</td><td class="num">2.53</td><td class="num">2.60</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">14.22 → 12.85</td><td class="num">9.36</td><td class="num">7.29</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">6.09 → 5.69</td><td class="num">4.45</td><td class="num">3.72</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.97 → 0.76</td><td class="num">0.57</td><td class="num">0.45</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">4.22 → 4.07</td><td class="num">3.53</td><td class="num">3.36</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>5.20 → 4.68</b></td><td class="num"><b>3.60</b></td><td class="num"><b>3.01</b></td></tr>
+            <tr><td>pions / kaons (χ²)</td><td class="num">96/96</td><td class="num">794 / 204 → 704 / 194</td><td class="num">517 / 175</td><td class="num">408 / 169</td></tr>
+          </tbody>
+        </table>
+        <p><b>Ladder so far (FF-M0, HERMES vmsub):</b> LP 4.68 → KPC 3.60 (Δχ² −207) → KPC + F<sub>UU,L</sub> 3.01 (−114). Both steps act mostly on the pions (LP → KPC: pions −188, kaons −19). Fitted pion width grows along the ladder: λ<sub>b</sub> 0.148 → 0.156 → 0.177 (K: 0.193 → 0.183 → 0.202). λ<sub>a</sub> = 0 at every rung, so the "no smearing at z → 1" preference is not a KPC or F<sub>UU,L</sub> effect.</p>
+        <p><i>Correction (2026-12-22):</i> first logged with a "first call" of 1845 (9.609/pt); that table was printed at a different point, most likely the script's initial <code>inARRAY_FF</code> (line 49), not at the fit start. The fit start (call 1) is 997.89. AV on the INI difference: the LP INI uses <code>MAPFF10NNLOPIp</code>/<code>KAp</code>, the KPC INI the <code>_extended</code> sets; same FF fit, the extended version (from the FF authors) only covers smaller z in the grid. So no confound in the HERMES range.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV decision (2026-12-22 ≈ 11:50):</b> KPC with F<sub>UU,L</sub> is definitely a win (ladder LP 4.68 → KPC 3.60 → KPC + F<sub>UU,L</sub> 3.01). We continue in this setup (KPC, proc 2041, <code>ART25_SIDIS_KPC.atmde</code>); the remaining checks (mass options, bump-model reference ladder, etc.) later.</p>
+        <p id="s3-mass-flags"><b>INI mass flags (checked in artemide code 2026-12-22, read-only).</b> With KPC on, the qT flags of section <code>*C</code> (corrQT, exactX1Z1, exactZeta) are overwritten to true (<code>TMDX_SIDIS_point.f90:183-188</code>); the INI values matter only for LP (where <code>exactZeta = F</code>, so t100 ran without exact ζ). The mass flags of section <code>*E</code> are still read (<code>TMDX_SIDIS_bin.f90:158-167</code>) and zero M<sub>target</sub>/M<sub>product</sub> when false (<code>:715-724</code>, <code>:836-845</code>); the data carry M<sub>target</sub> = 0.938, M<sub>product</sub> = 0.139 (π), 0.494 (K).</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-22 ≈ 11:57):</b> mass flags in <code>ART25_SIDIS_KPC.atmde</code> switched to <b>T, T</b> (target and product mass in the kinematics); before they were F, F. <b>So all SIDIS fits up to t100 ran without hadron masses in the kinematics.</b> From the next run on, masses are on: that run is the "INI mass options" rung of the ladder (compare with <a href="#s3-t98">t98</a>). <code>ART25_main.atmde</code> (LP) still F, F.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t101">
+          <summary><span class="badge done">done</span> t101 <code>H-M0-FUUL-M</code></summary>
+          <div class="body">
+        <p>(AV, 2026-12-22, finished 12:18; name mine, provisional): <a href="#s3-study-plan">theory ladder</a>, <b>mass rung</b>. As <a href="#s3-t98">t98</a> (KPC, HERMES vmsub 192 pts, F<sub>UU,L</sub> in the fit, proc 2041; FF-M0; PDF/CS at t89; free x16, x17, x21, x22; same limits and scales) but with <b>M<sub>target</sub> = 0.938 and M<sub>product</sub> = 0.139/0.494 in the kinematics</b> (<a href="#s3-mass-flags"><code>*E</code> flags T, T</a>; F, F in all earlier fits). artemide FF-M0 file (c = 0.04). Start = the t91 point (from the call log, 2026-12-23: call 1 at x16 = x17 = 0.104116, x21 = x22 = 0.129601, χ² 730.60); scales 0.07, 0.07, 0.18, 0.18 (log scale-check block), limits (0, 5).</p>
+        <p><b>Result</b> (DFO-LS, 24 calls, 893 s ≈ 37 s/call, flag 0): χ² = 492.29, χ²/N = <b>2.564</b> (192). <b>Δχ² = −85 vs t98</b> (577.28). Parameters: π λ<sub>a</sub> = 0 (lower limit), λ<sub>b</sub> = <b>0.1998</b> (t98 0.1772); K λ<sub>a</sub> = <b>0.0906</b> (σ 0.028, ≈ 3σ from 0; t98 0.0166), λ<sub>b</sub> = <b>0.1999</b> (t98 0.2020). <b>Scale check</b>: spread 2.28, consistent; x21 capped. <b>Warning: x16 (π λ<sub>a</sub>) on the lower limit 0.</b> No negative-KPC-variable problem reported. DY and A tables unchanged.</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N t98 → t101 (2041 fit)</th><th class="num">shift % t98 → t101</th><th class="num">t101 point, 2001 (cand.)</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">3.99 → <b>3.57</b></td><td class="num">2.7 → 0.9</td><td class="num">4.26</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">2.01 → <b>1.55</b></td><td class="num">1.4 → 0.8</td><td class="num">1.96</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.63 → 0.63</td><td class="num">−0.2 → −0.2</td><td class="num">0.57</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.60 → 2.59</td><td class="num">1.3 → 1.3</td><td class="num">2.53</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">7.29 → <b>5.40</b></td><td class="num">10.1 → 8.2</td><td class="num">7.97</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">3.72 → <b>3.10</b></td><td class="num">5.7 → 5.1</td><td class="num">4.47</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.45 → 0.43</td><td class="num">0.7 → 0.6</td><td class="num">0.67</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">3.36 → 3.25</td><td class="num">2.4 → 2.4</td><td class="num">3.58</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>3.01 → 2.56</b></td><td></td><td class="num">3.25</td></tr>
+            <tr><td>pions / kaons (χ²)</td><td class="num">96/96</td><td class="num">408 → 327 / 169 → 165</td><td></td><td></td></tr>
+            <tr><td>COMPASS (cand.), 2001</td><td class="num">390</td><td class="num">4.30 → 3.99</td><td class="num">18.5/17.8 → 19.6/18.7</td><td></td></tr>
+            <tr><td>COMPASS (cand.), 2041</td><td class="num">390</td><td class="num">5.36 → 4.77</td><td class="num">8.2/6.5 → 9.3/7.4</td><td></td></tr>
+            <tr><td>HERMES no-vmsub (cand.), 2001</td><td class="num">192</td><td class="num">4.79 → 4.31</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine):</b> masses are a clear gain (−85), the third ladder step in a row that helps, again almost entirely in the pions (−81; normalization shifts drop, p.π<sup>+</sup> 2.7% → 0.9%). Unexpected: the kaons barely move (−4), although M<sub>K</sub>²/(z²Q²) is ≈ 12× M<sub>π</sub>²/(z²Q²); so the gain is likely from the <i>target</i> mass (same for π and K, larger where the pion sets are worst), not the product mass. Both flags were switched together, so this is not separated; a run with only <code>*E p1 = T</code> would tell. The pion width grows again (λ<sub>b</sub> 0.177 → 0.200, ladder: 0.148 → 0.156 → 0.177 → 0.200), and for the first time a hadron leaves the "no smearing at z = 1" limit: K λ<sub>a</sub> = 0.091, i.e. w<sub>K</sub>(z) = 0.091 z + 0.200 (1 − z). COMPASS (prediction) improves too (2001 4.30 → 3.99, 2041 5.36 → 4.77), the first step that helps COMPASS with F<sub>UU,L</sub>.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV decision (2026-12-22 ≈ 12:25):</b> keep masses ON (target and product) from now on; working setup = KPC + F<sub>UU,L</sub> + masses. The remembered problem with negative KPC variables is probably from some intermediate stage of the code; nothing seen in t101.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t102">
+          <summary><span class="badge done">done</span> t102 <code>H-M1</code></summary>
+          <div class="body">
+        <p>(AV, 2026-12-22 ≈ 12:36; name mine, provisional): first flavour step, model <a href="notes.html#np-model-ff-m1">FF-M1</a> (artemide rebuilt 12:35). Setup as <a href="#s3-t101">t101</a>: KPC, HERMES vmsub 192 pts with F<sub>UU,L</sub> (2041), masses on (<code>*E</code> T, T), PDF/CS at t89. Free: x16 (π fav), x17 (π unfav), x20 (π const), x21 (K u), x22 (K s̄), x23 (K rest), x25 (K const); x18 (π sea) fixed at 0.1998. Start <code>inARRAY_FF=[0.1998, 0.1998, 0.1998, 0, 0.0, 0.1999, 0.1999, 0.1999, 0, 0.0906, 0, 0]</code> = the t101 point in FF-M1 form; limits (0, 5) for the widths, (0, 1) for the constants; scales 0.1, 0.1, 0.22, 0.25, 0.25, 0.25, 0.5. <b>Wiring check:</b> the first call should give 492.29 (t101).</p>
+        <p><b>Result</b> (DFO-LS, 54 calls, 2006 s ≈ 37 s/call, flag 0; minimum at call 51): χ² = 487.98, χ²/N = <b>2.542</b> (192). <b>Wiring check passed</b>: call 1 = 492.290 (t101 492.29). <b>Δχ² = −4.3 vs t101</b> for 3 extra free parameters: no significant flavour dependence in HERMES at this level.</p>
+        <table class="datatable">
+          <thead><tr><th>Parameter</th><th class="num">t102</th><th class="num">σ at min</th><th class="num">t101 (FF-M0 form)</th></tr></thead>
+          <tbody>
+            <tr><td>π fav (u = d̄), x16</td><td class="num">0.2080</td><td class="num">0.0070</td><td class="num">0.1998</td></tr>
+            <tr><td>π unfav (d = ū), x17</td><td class="num">0.1916</td><td class="num">0.0068</td><td class="num">0.1998</td></tr>
+            <tr><td>π sea, x18 (fixed)</td><td class="num">0.1998</td><td class="num">—</td><td class="num">0.1998</td></tr>
+            <tr><td>π const, x20</td><td class="num">0 (limit)</td><td class="num">0.011</td><td class="num">0 (limit)</td></tr>
+            <tr><td>K u, x21</td><td class="num">0.2551</td><td class="num">0.021</td><td class="num">0.1999</td></tr>
+            <tr><td>K s̄, x22</td><td class="num">0.1777</td><td class="num"><b>0.77</b></td><td class="num">0.1999</td></tr>
+            <tr><td>K rest, x23</td><td class="num">0.2052</td><td class="num">0.019</td><td class="num">0.1999</td></tr>
+            <tr><td>K const, x25</td><td class="num">0.0190</td><td class="num">0.028</td><td class="num">0.0906</td></tr>
+          </tbody>
+        </table>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ²/N t101 → t102 (2041 fit)</th><th class="num">shift % t101 → t102</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">3.57 → 3.41</td><td class="num">0.9 → 1.7</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">1.55 → 1.71</td><td class="num">0.8 → 0.3</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">0.63 → 0.58</td><td class="num">−0.2 → −0.1</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">2.59 → 2.61</td><td class="num">1.3 → 1.3</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">5.40 → 5.47</td><td class="num">8.2 → 8.5</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">3.10 → 2.91</td><td class="num">5.1 → 4.9</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">0.43 → 0.41</td><td class="num">0.6 → 0.7</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">3.25 → 3.23</td><td class="num">2.4 → 2.1</td></tr>
+            <tr><td><b>HERMES vmsub</b></td><td class="num">192</td><td class="num"><b>2.56 → 2.54</b></td><td></td></tr>
+            <tr><td>pions / kaons (χ²)</td><td class="num">96/96</td><td class="num">327 → 324 / 165 → 164</td><td></td></tr>
+            <tr><td>HERMES vmsub (cand.), 2001</td><td class="num">192</td><td class="num">3.25 → 3.24</td><td></td></tr>
+            <tr><td>COMPASS (cand.), 2001 / 2041</td><td class="num">390</td><td class="num">3.99 → 4.05 / 4.77 → 4.86</td><td></td></tr>
+            <tr><td>HERMES no-vmsub (cand.), 2001</td><td class="num">192</td><td class="num">4.31 → 4.26</td><td></td></tr>
+          </tbody>
+        </table>
+        <p><b>Scale check</b>: spread of new/used = 10.0, exactly at the "consistent" threshold; x20, x22, x25 capped. <b>Warnings: x20 (π const) on the lower limit 0; x22 (K s̄) flat (σ 0.77 for a value 0.18, i.e. unconstrained); x25 (K const) compatible with 0.</b></p>
+        <p><b>Reading (mine):</b> HERMES does not resolve the flavour split. Pions: favoured 8% wider than unfavoured (0.208 vs 0.192), ≈ 1.7σ if uncorrelated (correlation not printed); the χ² moves between π<sup>+</sup> (better) and π<sup>−</sup>/d.π<sup>+</sup> (mixed), net −3. Kaons: the K constant from t101 (0.091) is traded for a wider u→K<sup>+</sup> (0.255): at the HERMES z both describe a wider favoured channel, so they are nearly degenerate; s̄→K<sup>+</sup> has no constraint at all (as expected: K<sup>+</sup> is u-dominated, K<sup>−</sup> unfavoured-dominated, s̄ enters only through small s(x)). Consistent with AV's ART25 experience that many flavours are indistinguishable. COMPASS prediction slightly worse (2001 3.99 → 4.05).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t103">
+          <summary><span class="badge done">stopped</span> t103 <code>H-M2</code></summary>
+          <div class="body">
+        <p>(AV, started 2026-12-22 13:37; name mine, provisional): model <a href="notes.html#np-model-ff-m2">FF-M2</a>, flavour blind, F = sech(w b/√p)<sup>p</sup> with w = λ(1−z)<sup>β</sup>/z, one (λ, β, p) per hadron. Setup as <a href="#s3-t101">t101</a>: KPC, HERMES vmsub 192 pts with F<sub>UU,L</sub> (2041), masses on (<code>*E</code> T, T), PDF/CS at t89. Free: x16–18 (π λ, β, p), x21–23 (K λ, β, p). Start <code>inARRAY_FF=[0.1998, 1.0, 1.0, 0, 0, 0.191, 0.4, 1.0, 0, 0, 0, 0]</code>; limits (0, 5) for λ and β, (0.25, 30) for p; scales 0.1, 0.3, 1 (π), 0.25, 0.3, 1 (K). DFO-LS rhobeg 0.1, rhoend 1e-3, maxfun 500.</p>
+        <p><b>Wiring check passed</b>: call 1 = 492.55; pion rows equal t101 (p.π<sup>+</sup> 85.80, p.π<sup>−</sup> 37.16, d.π<sup>+</sup> 129.57, d.π<sup>−</sup> 74.34 vs t101 3.574/1.548/5.399/3.098 × 24), kaon rows close (15.26/62.10/10.09/78.24 vs t101 15.02/62.09/10.22/78.10), as expected from the approximate kaon start.</p>
+        <p><b>Status 16:22</b> (AV asked why it runs so long; from the call log): 266 calls, 37.3 s/call (as t101/t102; no slowdown), so the time is the number of calls. t101 needed 24 calls, t102 54. Best χ² = <b>489.727</b> (χ²/N 2.551), reached by call ≈ 245 and flat since (changes ≤ 0.001). Δχ² −2.6 vs t101, +1.75 vs t102.</p>
+        <table class="datatable">
+          <thead><tr><th>Parameter</th><th class="num">start</th><th class="num">call 27</th><th class="num">call 58</th><th class="num">call 136</th><th class="num">call 210</th><th class="num">call 261 (best)</th></tr></thead>
+          <tbody>
+            <tr><td>π λ, x16</td><td class="num">0.1998</td><td class="num">0.2007</td><td class="num">0.1977</td><td class="num">0.1974</td><td class="num">0.1955</td><td class="num">0.1963</td></tr>
+            <tr><td>π β, x17</td><td class="num">1.0</td><td class="num">1.044</td><td class="num">1.037</td><td class="num">1.029</td><td class="num">1.009</td><td class="num">1.021</td></tr>
+            <tr><td>π p, x18</td><td class="num">1.0</td><td class="num">1.13</td><td class="num">1.27</td><td class="num">1.27</td><td class="num">1.29</td><td class="num">1.29</td></tr>
+            <tr><td>K λ, x21</td><td class="num">0.191</td><td class="num">0.161</td><td class="num">0.158</td><td class="num">0.155</td><td class="num">0.154</td><td class="num">0.154</td></tr>
+            <tr><td>K β, x22</td><td class="num">0.4</td><td class="num">0.195</td><td class="num">0.162</td><td class="num">0.116</td><td class="num">0.133</td><td class="num">0.118</td></tr>
+            <tr><td><b>K p, x23</b></td><td class="num">1.0</td><td class="num">5.2</td><td class="num">7.5</td><td class="num">9.7</td><td class="num">24.6</td><td class="num"><b>24.7</b></td></tr>
+            <tr><td>χ²</td><td class="num">492.55</td><td class="num">490.23</td><td class="num">490.01</td><td class="num">489.92</td><td class="num">489.75</td><td class="num">489.73</td></tr>
+          </tbody>
+        </table>
+        <p><b>Reading (mine):</b> the long run is the kaon p sliding along a flat direction. As p grows the kaon profile tends to the Gaussian exp(−w²b²/2) and HERMES kaons barely distinguish the two: p 5 → 25 buys 0.5 in χ², of which 0.07 for the last jump 11.8 → 24.6 (calls 208–210). Each such step re-expands the trust region, so DFO-LS does not reach rhoend; it will stop at maxfun 500 at the latest (≈ 234 more calls, ≈ 2.4 h, ≈ 18:50) and p<sub>K</sub> is likely to end near the upper limit 30. Pion parameters stable from call ≈ 60: β<sub>π</sub> ≈ 1 (the t101 (1−z)/z form is confirmed), p<sub>π</sub> ≈ 1.3 (slightly Gaussian-ward of sech). Kaon β ≈ 0.12: w<sub>K</sub> ≈ λ/z, nearly no (1−z) suppression (the t101 kaon constant λ<sub>a</sub> 0.09 did the same job). Gain over t101 is only −2.6 for 2 extra parameters. </p>
+        <p><b>Stopped by AV</b> (≈ 16:25, after call 271; no final table or scale check). Best point = <b>call 261</b>: χ² = <b>489.73</b>, χ²/N <b>2.551</b> (192). Parameters: π λ 0.1963, β 1.021, p 1.293; K λ 0.1542, β 0.118, p 24.67 (flat, not determined). Per set (χ²/N, t101 → t103): p.π<sup>+</sup> 3.57 → 3.67, p.π<sup>−</sup> 1.55 → 1.52, p.K<sup>+</sup> 0.63 → 0.61, p.K<sup>−</sup> 2.59 → 2.55, d.π<sup>+</sup> 5.40 → 5.32, d.π<sup>−</sup> 3.10 → 3.10, d.K<sup>+</sup> 0.43 → 0.43, d.K<sup>−</sup> 3.25 → 3.21. Values from <code>Logs/DY+SIDIS_calls.csv</code> (run of 13:37:11).</p>
+          </div>
+        </details>
+        <details class="run" id="s3-t104">
+          <summary><span class="badge done">done</span> t104 <code>H-M1-im</code></summary>
+          <div class="body">
+        <p>(AV, 2026-12-22 ≈ 16:30; name mine, provisional): AV goes back to the flavour model <a href="notes.html#np-model-ff-m1">FF-M1</a> (artemide model at 16:28 = the FF-M1 copy, apart from the commented-out <code>mixProfile</code> lines and function) to test the iMinuit runner, starting away from the t102 minimum so a trapped minimum would show up. Script <code>DY+SIDIS_fit_iminuit.py</code> (my copy of <code>DY+SIDIS_fit.py</code> on AV's request): same data, cuts, KPC, F<sub>UU,L</sub> (2041) and residuals; masses on (INI <code>*E</code> T, T); PDF/CS at t89. Minimizer: MIGRAD + HESSE on χ² = Σr² in scaled units u = x/s (as the <a href="stage-1-runs.html">t62</a> check), errors 0.1 (10% of each scale), tol = 0.1·N, strategy 1; prints values ± HESSE errors, a flag for parameters on a limit and the correlation matrix. Own log <code>Logs/DY+SIDIS_calls_iminuit.csv</code>.</p>
+        <table class="datatable">
+          <thead><tr><th>Parameter</th><th class="num">t104 start</th><th class="num">t102 min (DFO-LS)</th><th class="num">scale</th><th>limits</th></tr></thead>
+          <tbody>
+            <tr><td>π fav (u = d̄), x16</td><td class="num">0.18</td><td class="num">0.2080</td><td class="num">0.1</td><td>(0, 5)</td></tr>
+            <tr><td>π unfav (d = ū), x17</td><td class="num">0.22</td><td class="num">0.1916</td><td class="num">0.1</td><td>(0, 5)</td></tr>
+            <tr><td>π sea, x18 (fixed)</td><td class="num">0.1998</td><td class="num">0.1998</td><td class="num">—</td><td></td></tr>
+            <tr><td>π const, x20</td><td class="num">0.03</td><td class="num">0 (limit)</td><td class="num">0.22</td><td>(0, 1)</td></tr>
+            <tr><td>K u, x21</td><td class="num">0.22</td><td class="num">0.2551</td><td class="num">0.25</td><td>(0, 5)</td></tr>
+            <tr><td>K s̄, x22</td><td class="num">0.30</td><td class="num">0.1777</td><td class="num">0.25</td><td>(0, 5)</td></tr>
+            <tr><td>K rest, x23</td><td class="num">0.18</td><td class="num">0.2052</td><td class="num">0.25</td><td>(0, 5)</td></tr>
+            <tr><td>K const, x25</td><td class="num">0.05</td><td class="num">0.0190</td><td class="num">0.5</td><td>(0, 1)</td></tr>
+          </tbody>
+        </table>
+        <p><b>Started by AV ≈ 16:44</b> (process seen at the start of the script, before the first χ² call). Expected 200–350 calls at ≈ 37 s, i.e. 2–3.5 h.</p>
+        <p><b>What to compare:</b> χ² vs t102's 487.98; the parameters vs t102 in units of the HESSE errors; whether π const goes back to the limit 0 and K s̄ stays flat (t102 σ 0.77); number of calls and time vs DFO-LS (54 calls, 2006 s).</p>
+        <p><b>Result</b> (iMinuit, started 16:46:34, MIGRAD end + HESSE 19:18; valid = True; 245 calls = MIGRAD 195 + HESSE 50; 9094 s ≈ 37 s/call): χ² = <b>487.983</b>, χ²/N = <b>2.542</b> (192). Start χ² 530.76; 488.16 by call 100, 487.98 by call 200. <b>Same minimum as <a href="#s3-t102">t102</a></b> (DFO-LS 487.975, Δχ² +0.008, inside tol = 0.1·N): the fit is not trapped, and the two runners agree. Per-set χ²/N identical to t102 (3.41, 1.71, 0.58, 2.60, 5.47, 2.91, 0.41, 3.24); candidates too (COMPASS 2001 4.04, 2041 4.86).</p>
+        <table class="datatable">
+          <thead><tr><th>Parameter</th><th class="num">start</th><th class="num">t104 (iMinuit) ± HESSE</th><th class="num">t102 (DFO-LS)</th><th class="num">t102 σ (DFO-LS Jacobian)</th><th class="num">shift / HESSE σ</th></tr></thead>
+          <tbody>
+            <tr><td>π fav, x16</td><td class="num">0.18</td><td class="num">0.2080 ± 0.0070</td><td class="num">0.2080</td><td class="num">0.0070</td><td class="num">0.00</td></tr>
+            <tr><td>π unfav, x17</td><td class="num">0.22</td><td class="num">0.1916 ± 0.0067</td><td class="num">0.1916</td><td class="num">0.0068</td><td class="num">0.00</td></tr>
+            <tr><td>π const, x20</td><td class="num">0.03</td><td class="num">0 (limit) ± 0.0047</td><td class="num">0 (limit)</td><td class="num">0.011</td><td class="num">—</td></tr>
+            <tr><td>K u, x21</td><td class="num">0.22</td><td class="num">0.2526 ± 0.054</td><td class="num">0.2551</td><td class="num">0.021</td><td class="num">−0.05</td></tr>
+            <tr><td>K s̄, x22</td><td class="num">0.30</td><td class="num">0.174 ± 0.22</td><td class="num">0.178</td><td class="num">0.77</td><td class="num">−0.02</td></tr>
+            <tr><td>K rest, x23</td><td class="num">0.18</td><td class="num">0.2041 ± 0.029</td><td class="num">0.2052</td><td class="num">0.019</td><td class="num">−0.04</td></tr>
+            <tr><td>K const, x25</td><td class="num">0.05</td><td class="num">0.025 ± 0.081</td><td class="num">0.019</td><td class="num">0.028</td><td class="num">+0.08</td></tr>
+          </tbody>
+        </table>
+        <p><b>Correlations (HESSE):</b> pions decoupled from kaons (all |ρ| &lt; 0.03); π fav–unfav −0.03. Kaons: K const with K u <b>−0.92</b>, with K rest <b>−0.73</b>, with K s̄ −0.38; K u–K rest +0.62, K u–K s̄ +0.34. HESSE error of π const is not meaningful (parameter on the limit 0).</p>
+        <p><b>Reading (mine):</b> (1) iMinuit runner works and confirms DFO-LS; DFO-LS is 4.5× cheaper (54 vs 245 calls) for the same minimum. (2) π fav/unfav split: 0.2080 ± 0.0070 vs 0.1916 ± 0.0067 with ρ = −0.03, difference 0.016 ± 0.010 = <b>1.7σ</b>, as estimated in t102. (3) The K constant is nearly degenerate with the u→K<sup>+</sup> width (ρ −0.92): the t102 trade (const 0.09 → 0.02, K u 0.20 → 0.25) is this valley. (4) The DFO-LS end-of-fit σ (from its interpolated Jacobian, one parameter at a time) is not reliable for weak or correlated directions: too small for K u, K rest, K const (no correlations), too large for K s̄ (0.77 vs HESSE 0.22). For errors, HESSE (or the replicas) is the reference; the DFO-LS σ is fine for the scale check only.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-vmsub-check">
+          <summary><span class="badge done">done</span> Check: vmsub vs no-vmsub in the fitted HERMES bins (data only)</summary>
+          <div class="body">
+        <p>(AV discussion, 2026-12-23, read-only). Same 192 bins (t101 selection), no-vmsub/vmsub data ratio, mean per x bin and z range:</p>
+        <ul>
+          <li><b>Pions: 1.00–1.03 everywhere</b>, mean shift 0.03–0.07 σ<sub>unc</sub>. Errors equal (stat and syst ratio ≈ 1; d.π<sup>−</sup> syst 0.85).</li>
+          <li><b>K<sup>+</sup>: ≤ 1.04</b>.</li>
+          <li><b>K<sup>−</sup>: up to 1.18–1.19 at x 0.2–0.35, z 0.45–0.6</b> (φ → K<sup>+</sup>K<sup>−</sup>), ≈ 1.0 elsewhere. The vmsub K<sup>−</sup> sets carry a much larger syst (subtraction uncertainty): p.K<sup>−</sup> syst/xSec 41% vs 4.8% no-vmsub, d.K<sup>−</sup> 13% vs 11%, p.K<sup>+</sup> 28% vs 25%.</li>
+        </ul>
+        <p><b>Reading (mine):</b> after our cuts (x ≥ 0.2, Q ≳ 2.3) the exclusive vector-meson contribution, largest at low x / low Q² / z → 1, is mostly cut away, so for pions the choice is a 1–3% effect and cannot explain the large-z excess of the <a href="#s3-resid-t101">residual check</a> (40–100%). The practical difference is K<sup>−</sup>: the vmsub version de-weights p.K<sup>−</sup> through its 41% syst, which is why no-vmsub p.K<sup>−</sup> looks much worse in the end tables (8.97 vs 2.60 χ²/N). Caveat on those tables: the no-vmsub candidates are evaluated with 2001 (F<sub>UU,T</sub> only), the fitted vmsub sets with 2041, so they are not directly comparable.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV decision (2026-12-23):</b> we continue with vmsub. All papers use vmsub (where they say). AV: my theory argument for it (diffractive VM not described by TMD factorization) is not entirely right.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-compass-history">
+          <summary><span class="badge done">done</span> Check: COMPASS h<sup>±</sup> in the end tables of the HERMES fits (log reading)</summary>
+          <div class="body">
+        <p>(AV question, 2026-12-23; from the "tables at the best point" blocks of the call logs; COMPASS 2 × 195 pts, never in these fits.)</p>
+        <table class="datatable">
+          <thead><tr><th>Fit (HERMES)</th><th class="num">COMPASS 2001: h<sup>+</sup> / h<sup>−</sup> χ²/N</th><th class="num">shift %</th><th class="num">COMPASS 2041: h<sup>+</sup> / h<sup>−</sup></th><th class="num">shift %</th></tr></thead>
+          <tbody>
+            <tr><td>t91 (widths, 2001)</td><td class="num">4.73 / 4.07</td><td class="num">19.0 / 17.9</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>t97 (FF-M0, 2001)</td><td class="num">4.82 / 4.23</td><td class="num">17.9 / 17.3</td><td class="num">5.79 / 5.69</td><td class="num">7.7 / 6.0</td></tr>
+            <tr><td>t98 (+F<sub>UU,L</sub>)</td><td class="num">4.62 / 3.98</td><td class="num">18.5 / 17.8</td><td class="num">5.46 / 5.25</td><td class="num">8.2 / 6.5</td></tr>
+            <tr><td>t99 (OPE c = 0.2)</td><td class="num">5.39 / 4.69</td><td class="num">26.8 / 24.7</td><td class="num">5.94 / 5.51</td><td class="num">15.9 / 12.6</td></tr>
+            <tr><td>t101 (+masses)</td><td class="num">4.32 / 3.66</td><td class="num">19.6 / 18.7</td><td class="num">4.93 / 4.62</td><td class="num">9.3 / 7.4</td></tr>
+            <tr><td>t102 / t104 (FF-M1)</td><td class="num">4.34 / 3.76</td><td class="num">19.7 / 18.6</td><td class="num">4.93 / 4.79</td><td class="num">9.5 / 7.3</td></tr>
+          </tbody>
+        </table>
+        <p>For comparison, COMPASS fitted: t92 widths only 3.92; t95 COMPASS alone, λ1–λ10 bump model, 2.03 (shifts 6/5%); t96 with HERMES, COMPASS part 2.24.</p>
+        <p><b>Reading (mine):</b> (1) The HERMES-fitted models predict COMPASS at ≈ 4.0 (2001) / ≈ 4.8 (2041), almost independent of the FF model; the theory steps that helped HERMES (F<sub>UU,L</sub>, masses) help COMPASS too (2041: 5.7 → 4.8). (2) Data sit ≈ 19% above theory with 2001; F<sub>UU,L</sub> halves the shift (≈ 8%) but raises χ²/N by ≈ 0.6–0.9, so the normalization moves toward COMPASS while the shape moves away. (3) COMPASS alone wants a very different z-shape of the width (bump model, 2.03), which the regular FF-M0/M1 cannot give. (4) Hint only: COMPASS is a deuteron (<sup>6</sup>LiD, isoscalar) target, and the HERMES deuteron sets are also 10–20% above theory while the proton sets are not (<a href="#s3-resid-t101">residual check</a>); a common deuteron-normalization issue would fit both. (5) Standing caveat: COMPASS announced a missing systematic factor that changes the shape by up to +50% in some (Q, z) bins, so it stays a candidate.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-compass-resid">
+          <summary><span class="badge done">done</span> Check: COMPASS residual pattern at the t101 point (1 evaluation, no fit)</summary>
+          <div class="body">
+        <p>(AV request, 2026-12-23, run by me while t105 was running: 6 threads via a scratch INI copy <code>Plots/Residuals_t101/ART25_SIDIS_KPC_6threads.atmde</code>, otherwise = <code>ART25_SIDIS_KPC.atmde</code>; artemide build 08:38 = FF-M0, t101 point in FF-M0 form). COMPASS h<sup>±</sup> with <code>cutFuncSIDIS</code> and 2041, 2 × 195 pts. <b>Reproduces the t101 end table: 4.928 / 4.621</b> (my first try used the FF-M1 form of the point with the FF-M0 build and gave 4.28 / 3.80; discarded). Shifts +9.3% / +7.4%. Files: <code>residuals_compass_t101_eval.py</code>, <code>residuals_compass_t101_plot.py</code>, <code>residuals_compass_t101.csv</code>, <code>compass_pull_summary_t101.csv</code>. Bins: 6 x bins (0.013–0.4), Q ≈ 2.2 / 3.3 / 6.5, 4 z bins, up to 17 p<sub>T</sub> bins.</p>
+        <p><img src="Plots/Residuals_t101/compass_pullmap_t101.png" alt="COMPASS mean pull per (x,Q) and z" style="max-width:100%"></p>
+        <p><img src="Plots/Residuals_t101/compass_ratio_grid_t101.png" alt="COMPASS (data-shift)/theory vs pT, grid (x,Q) x z" style="max-width:100%"></p>
+        <p><img src="Plots/Residuals_t101/compass_pulls_vs_qTQ_t101.png" alt="COMPASS pulls vs qT/Q" style="max-width:100%"></p>
+        <p><b>1. A normalization trend in x, the same for h<sup>+</sup> and h<sup>−</sup>.</b> At x &lt; 0.1 and z 0.3–0.6 the data are 0.6–0.85 of the theory (mean pulls −2 to −5); at x 0.21–0.4 they are 1.2–1.6 above (mean pulls +1.6 to +2.9, at both Q ≈ 3.3 and 6.5). The HERMES fit only sees x ≥ 0.2, so nothing in it constrains this trend; it points to the x side (TMDPDF NP x-dependence, collinear PDF, or the x-dependence of the DIS normalization) rather than the FF.</p>
+        <p><b>2. Large z at low Q: data above theory, as in HERMES.</b> z 0.6–0.8, Q ≈ 2.2: ratio 1.2–1.6 at x 0.055–0.21 (mean pulls +1.9 to +2.9), also at Q ≈ 3.3 for x ≥ 0.1 (+1.5 to +2.2). Same direction as the HERMES large-z, low-Q excess of the <a href="#s3-resid-t101">residual check</a>.</p>
+        <p><b>3. p<sub>T</sub> shape.</b> Unlike HERMES, COMPASS shows p<sub>T</sub> trends: at low x the ratio falls with p<sub>T</sub> (data narrower than theory; strongest at x 0.013–0.02, z 0.4–0.6, ratio 1.3 → 0.45, Σpull²/N 41); at Q ≈ 6.5 (x ≥ 0.1, z 0.3–0.6) it rises to a maximum near p<sub>T</sub> ≈ 0.45 and falls at the largest p<sub>T</sub>. In pulls vs q<sub>T</sub>/Q: mostly positive up to 0.2, a negative tail above 0.2 (down to −10, mostly z 0.4–0.6). These shape changes are of the size of the announced missing COMPASS systematic (up to +50% in some (Q, z) bins), so I would not read them as physics yet.</p>
+        <p><b>Reading (mine):</b> items 1 and 2 are robust against a shape-only systematic: an x-dependent normalization that HERMES cannot see, and the same large-z low-Q excess as HERMES. Item 1 would make COMPASS a direct probe of the x side once it enters the fit; it also shows that a HERMES-only fit says nothing about x &lt; 0.2.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-gamma-factor">
+          <summary><span class="badge done">done</span> Check: the floating factor (1 + γ²/2x) in SIDIS normalization (code reading)</summary>
+          <div class="body">
+        <p>(AV question, 2026-12-23, read-only). γ = 2Mx/Q, so γ²/2x = 2M²x/Q². The factor multiplies F<sub>UU,T</sub> + εF<sub>UU,L</sub> in the Bacchetta et al. (2007) SIDIS cross-section; their DIS formula carries the same factor, and with F<sub>T</sub> = 2xF<sub>1</sub>, F<sub>L</sub> = (1+γ²)F<sub>2</sub> − 2xF<sub>1</sub> it equals the textbook DIS cross-section times (1 + γ²/2x) (my algebra), so in a multiplicity it cancels if used on both sides.</p>
+        <ul>
+          <li><b>artemide numerator</b> (<code>TMDX_SIDIS_point.f90</code>, <code>PreFactorKPC</code>, l. 340–384): π²α²/Q² · y²/(1−ε) / (J z) · H; J = <code>pJacobian</code> = √(1 − γ²(M<sub>h</sub>² + P<sub>⊥</sub>²)/(z²Q²)), ε exact (<code>eps_SIDIS</code>). <b>No (1 + γ²/2x).</b> (LP <code>PreFactor2</code>: same, plus the q<sub>T</sub>-correction fac1.)</li>
+          <li><b>DIS denominator</b> (thFactor; formula of <code>RefactorHERMES.f90</code> as quoted in the <code>HERMES3D.py</code> inspection note; the folder itself was not readable from this session): textbook 2πα²/(xQ⁴)[(1 + (1−y)² − 2x²y²M²/Q²)F<sub>2</sub> − y²F<sub>L</sub>]. <b>No (1 + γ²/2x).</b> Side remark: with F<sub>L</sub> = (1+γ²)F<sub>2</sub> − 2xF<sub>1</sub> the F<sub>2</sub> term has <i>+</i>γ²y²/2; the − sign corresponds to F<sub>L</sub> = F<sub>2</sub> − 2xF<sub>1</sub>. Either way a ≈ 0.5% effect at HERMES. (Present tables recomputed by V. Moos; that code not on disk.)</li>
+          <li><b>Parser</b> (<code>HERMES3D.py</code>): thFactor = bin volume / D15 only. <b>No factor.</b></li>
+        </ul>
+        <p><b>So the factor is absent on both sides: consistent.</b> If it belonged to one side only, its size (1 + 2M²x/Q²) in the fitted bins would be: HERMES 1.078–1.085 (Q² ∝ x at fixed y, so practically a constant 8% rescale, independent of z and p<sub>T</sub>; correlation with the residual ratio 0.08); COMPASS 1.006–1.057 (median 1.013), rising with x like the COMPASS x-trend but 10× smaller (data/theory 0.82 → 1.37 vs factor 1.01 → 1.03). With 4M²x/Q² (AV's form) the sizes double. Reading (mine): even if misplaced, it cannot produce the large-z excess (no z dependence) or the COMPASS x-trend (too small); at HERMES it would act as an ≈ 8% overall normalization, ±1 power moving protons and deuterons in opposite directions relative to 1.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-kpc-precision">
+          <summary><span class="badge running">exact running</span> Test: KPC integration precision, fast vs exact (<code>KPC_precision_test.py</code>)</summary>
+          <div class="body">
+        <p>(AV, 2026-12-23: "very important technical test".) The fits use TMDF_KPC in the approximate integration mode, which assumes a particular TMD shape and may lose precision or fail. The switch is compile-time: <code>#define INTEGRATION_MODE 2</code> (fast, current) / <code>1</code> (exact) in artemide <code>src/TMDF_KPC.f90</code>, l. 31–33 (AV changes and recompiles).</p>
+        <p>Script <code>KPC27/KPC_precision_test.py</code> (written by me on AV's request): evaluates the theory at the t101 point (FF-M0 build, INI <code>ART25_SIDIS_KPC.atmde</code>, MAPFF), no fit, with the cuts of <code>DY+SIDIS_fit.py</code> copied verbatim. <code>MODE</code> = "fast"/"exact" set at the top or as the first command-line argument; it only labels the output. Blocks:</p>
+        <ul>
+          <li><b>DY</b>: the fitted list without the Z-peak sets, except <code>A8_full_dy</code> (excluded as comments: CDF1/2, D0 ×3, CMS7/8, CMS13 y-bins, LHCb ×4, STAR510); kept: A8-46Q66, A8-116Q150, A8_full_dy, CMS13_dQ ×3, W sets ×3, PHE200, E288 ×3, E772, E605, E537-dQ.</li>
+          <li><b>DY-A4</b>: A8-A4 ×3 and A13_W±-A4 (CMS A4 sets as comments); numerator and weight saved separately.</li>
+          <li><b>SIDIS</b>: HERMES vmsub ×8 + COMPASS h<sup>±</sup>, proc 2041.</li>
+        </ul>
+        <p>Output in <code>KPC27/PrecisionTest/</code>: <code>DY_MODE.csv</code>, <code>DY-A4_MODE.csv</code>, <code>SIDIS_MODE.csv</code> (set, id, kinematics, data, σ<sub>unc</sub>, theory), <code>summary_MODE.csv</code> (χ² per set, time per block); each block is saved as soon as it is done; existing files are never overwritten.</p>
+        <p><b>Fast run</b> (AV, 2026-12-23, done 09:40; INTEGRATION_MODE 2): DY 415 pts in 4.2 s (χ²/N 0.752), A4 25 pts in 4.3 s (1.311), SIDIS 582 pts in 58.1 s (4.045). Reproduces the t101 end tables exactly (HERMES 85.80 / 37.16 / 15.03 / 62.08 / 129.57 / 74.34 / 10.21 / 78.10; COMPASS 4.928 / 4.621; DY rows as in the t105 output, e.g. A8_full_dy 1.904), so the setup is right.</p>
+        <p><b>Exact run</b> (AV, started ≈ 09:41): INTEGRATION_MODE 1 in <code>TMDF_KPC.f90</code> (checked), harpy <code>.so</code> rebuilt 09:40:58, <code>MODE = "exact"</code> in the script (AV's edit, compiles).</p>
+        <p><b>Exact run crashed</b>: still in the DY block after 56 min at 16 threads (fast: 4.2 s, so &gt; 800× slower), then "Segmentation fault (core dumped)"; no output written. Diagnosis (code reading): the exact branches use nested adaptive integrators, DY <code>Integrate_SA</code>(ω) ∘ <code>Integrate_SA</code>(θ), SIDIS <code>Integrate_GK</code> ∘ <code>Integrate_GK</code>; their recursions <code>SA_Rec</code>/<code>GK_Rec</code> (<code>Code/aTMDe_Integration.f90</code>) have no depth or evaluation limit, and <code>Integrate_SA</code> has no floor on eps = tol·|5-point estimate| (GK has eps ≥ zero = 1e-7), so a narrow peak missed by the 5 points gives eps ≈ 0 and near-endless subdivision. Segfault most likely stack exhaustion on an OpenMP thread (OMP_STACKSIZE unset; not proven). AV: "there should be limits for iteration of adaptive integration". Patch lines (depth argument, maxDepthAdaptive, eps floor in SA) handed to AV; artemide not touched by me.</p>
+        <p><b>Integrators</b> (exact / fast): DY SA∘SA / K15∘K15, SIDIS GK∘GK / K21∘K21; same integrands, only the rule differs. AV: the missing eps floor in <code>Integrate_SA</code> is a bug (AV added it; <code>Integrate_SA_2D</code> l. 204 still has none); eps is not halved per level (not needed: SA test is 15× stricter than the Simpson error, GK |K15−G7| is very pessimistic). <b>AV decision: switch the DY exact branch to GK</b> ("SA is a remnant of plays, GK is almost always better"). Caveat for the test: the first GK step on the full interval is exactly <code>Integrate_K15</code>, so for DY exact = fast identically wherever GK accepts at the first level; DY differences appear only where GK refines (SIDIS: K21 vs GK, no such identity).</p>
+        <p><b>Second exact run</b> (AV, .so 10:58:45 = DY GK∘GK + SA eps floor, no depth limit yet): still slow ("takes forever"); AV stops it.</p>
+        <p><b>artemide integration v3.06</b> (AV edit, <code>Code/aTMDe_Integration.f90</code> 12:20, read by me): (i) eps from the integral of |f| instead of |integral of f| (<code>Integrate_SA</code>: Σw|f<sub>i</sub>|; <code>Integrate_GK</code>, <code>Integrate_GK2041</code>: kAbs), so a cancelling integrand can no longer give eps ≈ 0, which is the likely cause of the first crash; (ii) GK floor <code>zeroGK = 1e-12</code> (was zero = 1e-7, which risked making DY exact = K15 for small integrands); the SA floor of 10:52 is gone again (not needed with (i) and (iii)); (iii) <code>maxDepthAdaptive = 30</code> in all recursive integrators (SA, SA_2D, GK, GK_array5, GK2041, Stroud35_55/56); (iv) SA_Rec and GK_Rec refine only if the error exceeds max(eps, tol·|local integral|), which can only loosen. Since the error test uses a fixed absolute eps, a bounded integrand stops refining after ≈ log<sub>2</sub>(max|f|·L/eps) levels anyway; the depth limit covers singular or noisy cases and bounds the stack.</p>
+        <p><b>Plan</b> (AV): stop the run; rebuild with INTEGRATION_MODE 2 and rerun the fast test as a cross-check of v3.06; rebuild with mode 1 and restart the exact run. The fast mode also uses the changed routines: <code>Integrate_SA</code> for all bin integrals (TMDX_DY_bin, TMDX_SIDIS_bin), <code>Integrate_GK</code> for the lepton cuts (LeptonCutsDY), <code>Integrate_GK_array5</code> for the twist-2 convolutions (only the depth limit). For positive integrands Σw|f| = |Σw f|, so the fast rerun is expected to agree with the 09:39 tables to ≲ tolerance (1e-4 relative); a larger change would point to the new code. The script writes new timestamped files; the 09:39 files stay.</p>
+        <p><b>Fast rerun with v3.06</b> (AV, 12:28–12:29, files <code>*_fast_20261223_1228xx/122922.csv</code>): <b>bit-identical</b> to the 09:39 tables, all 415 DY, 25 A4 (theory, numerator, weight) and 582 SIDIS points (difference exactly 0); χ² per set identical. So v3.06 changes nothing in the fast mode at this point.</p>
+        <p><b>Third "exact" run is not exact</b>: process started 12:29:25, the mode-1 <code>.so</code> was written 12:29:31, and the process maps the replaced library ("(deleted)" in /proc/PID/maps), i.e. the mode-2 build. Consistent with it: DY 4.2 s and A4 4.7 s, bit-identical to fast. The files <code>DY_exact.csv</code>, <code>DY-A4_exact.csv</code>, <code>summary_exact.csv</code> (12:29) are therefore fast results under the exact label. AV to restart it after the build is complete. (<code>SIDIS_exact.csv</code>, 12:30:36, from the same run, likewise.)</p>
+        <p><b>Fourth exact run</b> (AV, started 12:31:20, PID 3922217): maps the live <code>.so</code> of 12:31:19 (not deleted), INTEGRATION_MODE 1 in the source; no DY output after 40 s, so it really is exact. Its files will carry a timestamp suffix (<code>*_exact_20261223_*.csv</code>) because the mislabelled 12:29–12:30 <code>*_exact.csv</code> exist. Running overnight.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-power-corr">
+          <summary><span class="badge done">done</span> Check: is the excess of the form 1 + c/Q²? (data/theory arithmetic at t101, no evaluation)</summary>
+          <div class="body">
+        <p>(AV question, 2026-12-23: add missing power corrections, e.g. a factor (1 + …/Q²)?) Medians of data/theory without the shift, from the saved t101 residual CSVs; implied c = (r − 1) Q² in GeV².</p>
+        <ul>
+          <li><b>Large z, both experiments: consistent with c/Q², c ≈ 2–3.5 GeV².</b> HERMES pions z 0.6–0.8: r = 1.66 at Q² 5.2 and 1.37 at Q² 9.2 → c = 3.5 and 3.4. COMPASS z 0.6–0.8: c = 2.6 (x 0.013), 1.6 / 0.9 (x 0.055, Q 2.2 / 3.3), 2.4 / 4.0 (x 0.1, Q 2.2 / 3.3). HERMES z 0.45–0.6: c ≈ 1.2–1.8.</li>
+          <li><b>z dependence</b>: roughly c ≈ Λ² z/(1−z) with Λ² ≈ 1.5 GeV² (z 0.69 → 3.3, z 0.5 → 1.5, z 0.375 → 0.9); z/(1−z)/Q² is the inverse of the natural scale Q²(1−z)/z of the unobserved final state (my reading).</li>
+          <li><b>Not the COMPASS x-trend</b>: at z ≤ 0.4 and fixed x the COMPASS ratio <i>rises</i> with Q (x 0.1–0.21, z 0.4–0.6: 1.09 / 1.14 / 1.21 at Q 2.2 / 3.3 / 6.5; x 0.21–0.4: 1.32 / 1.49 at Q 3.3 / 6.5), the opposite of a positive 1/Q² term. Not the d/p offset either (flavour- and target-blind).</li>
+          <li><b>Caveats</b>: in HERMES Q and x are tied (Q ≈ 2.3 ↔ x 0.2–0.35, Q ≈ 3 ↔ x 0.35–0.6), so 1/Q² and x dependence are degenerate there; COMPASS large z is the only lever at fixed x, and it is noisy (the 0.9–4.0 spread). c ≈ 3 GeV² means +60% at Q² = 5: not a small correction, i.e. equally a sign that the region is outside the TMD regime (alternative: a z or (1−z)Q² cut).</li>
+          <li><b>Implementation note</b>: flat in p<sub>T</sub>, so it can be a per-point factor on the theory in the fit script (no artemide change); 1–2 parameters (Λ², optionally the power of 1/(1−z)).</li>
+        </ul>
+          </div>
+        </details>
+        <details class="run" id="s3-t105">
+          <summary><span class="badge done">done</span> t105 <code>H-M0-DSSpi</code></summary>
+          <div class="body">
+        <p>(AV, started 2026-12-23 ≈ 08:41; name mine, provisional): collinear-FF test. As <a href="#s3-t101">t101</a> (FF-M0, KPC, F<sub>UU,L</sub> 2041, masses T, T, HERMES vmsub 192 pts, PDF/CS at t89), but <b>pion FF = DSS22_NNLO_PionPlus</b> instead of MAPFF10NNLOPIp_extended. Kaons stay MAPFF10NNLOKAp_extended: DSS17 kaons are NLO only and, per AV, their grid does not reach the low z that KPC needs (MAPFF: z<sub>min</sub> 10<sup>−3</sup>; DSS22 pion: x<sub>min</sub> 10<sup>−8</sup>, Q<sub>min</sub> 1.3 GeV, harmless with μ<sub>OPE</sub> ≥ 5 GeV). INI <code>INI/ART25_SIDIS_KPC_DSS.atmde</code> (differs from <code>ART25_SIDIS_KPC.atmde</code> only in line 61). artemide model = FF-M0 (checked 2026-12-23: same as the FF-M0 copy up to factor order and comments), harpy rebuilt 08:38. Free x16, x17 (π λ<sub>a</sub>, λ<sub>b</sub>), x21, x22 (K); limits (0, 5); scales 0.07, 0.07, 0.18, 0.18; start = t101 minimum <code>inARRAY_FF=[0.0, 0.1998, 0, 0, 0, 0.0906, 0.1999, 0, 0, 0, 0, 0]</code>.</p>
+        <p><b>Wiring check for call 1:</b> the kaon rows must equal t101 exactly (same kaon FF, same NP point): p.K<sup>+</sup> 15.03, p.K<sup>−</sup> 62.08, d.K<sup>+</sup> 10.21, d.K<sup>−</sup> 78.10. The pion rows give the MAPFF → DSS change at fixed NP parameters (t101: p.π<sup>+</sup> 85.80, p.π<sup>−</sup> 37.16, d.π<sup>+</sup> 129.57, d.π<sup>−</sup> 74.34). Question for the result: does DSS change the large-z, low-Q pion excess of the <a href="#s3-resid-t101">residual check</a>?</p>
+        <p><b>Result</b> (DFO-LS, 26 calls, 1006 s ≈ 39 s/call, flag 0; run 08:44–09:00): χ² = <b>845.05</b>, χ²/N = <b>4.401</b> (192), <b>+353 vs t101</b> (492.29). <b>Wiring check passed</b>: kaon rows of call 1 = t101 exactly (15.029 / 62.082 / 10.214 / 78.102). Call 1 (MAPFF → DSS for pions at the fixed t101 NP point): χ² 1242.26 (+750). Parameters: π λ<sub>a</sub> = 0 (lower limit), <b>π λ<sub>b</sub> = 0.2778</b> (t101 0.1998, +39%); kaons unchanged (λ<sub>a</sub> 0.0906, λ<sub>b</sub> 0.1999), as expected (kaon FF and kaon data unchanged, pion and kaon parameters decoupled). Scale check: spread 2.21, consistent; x21 capped; x16 on the lower limit 0.</p>
+        <table class="datatable">
+          <thead><tr><th>Set (2041)</th><th class="num">t101 χ²</th><th class="num">t105 call 1 (DSS, t101 NP)</th><th class="num">t105 min χ²</th><th class="num">t105 shift %</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">85.8</td><td class="num">259.2</td><td class="num">269.1 (11.21/pt)</td><td class="num">+13.1</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">37.2</td><td class="num"><b>434.2</b></td><td class="num">98.8 (4.12)</td><td class="num">−3.0</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">129.6</td><td class="num">280.2</td><td class="num">286.1 (11.92)</td><td class="num">+13.1</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">74.3</td><td class="num">103.1</td><td class="num"><b>25.6 (1.07)</b></td><td class="num">+0.8</td></tr>
+            <tr><td>kaons (4 sets)</td><td class="num">165.4</td><td class="num">165.4</td><td class="num">165.5</td><td class="num">as t101</td></tr>
+            <tr><td><b>Total</b></td><td class="num"><b>492.3</b></td><td class="num"><b>1242.3</b></td><td class="num"><b>845.0</b></td><td></td></tr>
+          </tbody>
+        </table>
+        <p>COMPASS (candidates, 2041): h<sup>+</sup> 6.96 (t101 4.93), h<sup>−</sup> 4.35 (4.62); shifts +14.9% / −8.4% (t101 +9.3 / +7.4). 2001: h<sup>+</sup> 6.15, h<sup>−</sup> 2.58. DY and A tables unchanged.</p>
+        <p><b>Reading (mine):</b> DSS22 pions are much worse than MAPFF10 here, and the damage is a charge (favoured/unfavoured) pattern, not the large-z excess alone: at the fixed NP point π<sup>−</sup> on the proton blows up (37 → 434); the refit widens the pion profile by 39%, which repairs π<sup>−</sup> (d.π<sup>−</sup> even better than t101) but leaves π<sup>+</sup> about 13% under the data on both targets (shift +13%, χ²/N ≈ 11–12). COMPASS shows the same split (h<sup>+</sup> up +15%, h<sup>−</sup> down −8%). So within our framework the two NNLO pion FF sets differ by Δχ² ≈ 750 at fixed NP and 353 after the refit, far more than any FF-TMD model change: the collinear FF is the dominant uncertainty for the pion normalization, and a single width cannot absorb a π<sup>+</sup>/π<sup>−</sup> normalization difference. Whether the large-z, low-Q excess changes with DSS is not visible in per-set χ²; it would need the residual evaluation at the t105 point. MAPFF stays the better pion set.</p>
+        <p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV decision (2026-12-23):</b> we continue with MAPFF (pions and kaons), since we do not have better.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-resid-t101">
+          <summary><span class="badge done">done</span> Check: residual pattern at the t101 point (1 evaluation, no fit)</summary>
+          <div class="body">
+        <p>(AV request, 2026-12-22 ≈ 16:45, run by me; machine idle, t104 not yet started): HERMES vmsub 192 pts at the <a href="#s3-t101">t101</a> point, KPC, proc 2041, masses T, T. Point written in FF-M1 form (artemide build 16:30 = FF-M1, identical to FF-M0 here). <b>Reproduces t101: χ² = 492.29</b> (= Σ pull² 450.3 + nuisance penalty 42.0). pull = (data − theory − shift)/σ<sub>unc</sub>, shift = Cerynia nuisance-parameter systematic shift; ratio = (data − shift)/theory. Files: <code>Plots/Residuals_t101/</code> (<code>residuals_t101_eval.py</code>, <code>residuals_t101_plot.py</code>, <code>residuals_t101.csv</code>, <code>pull_summary_t101.csv</code>). After the cuts HERMES has only 2 x bins (0.2–0.35, Q ≈ 2.3; 0.35–0.6, Q ≈ 3.0), 6 z bins, 4 p<sub>T</sub> bins.</p>
+        <p><img src="Plots/Residuals_t101/ratio_vs_z_t101.png" alt="(data-shift)/theory vs z per set" style="max-width:100%"></p>
+        <p><img src="Plots/Residuals_t101/pulls_vs_z_t101.png" alt="pulls vs z per set" style="max-width:100%"></p>
+        <p><img src="Plots/Residuals_t101/pulls_vs_qTQ_t101.png" alt="pulls vs qT/Q per set" style="max-width:100%"></p>
+        <p><b>1. No p<sub>T</sub> (q<sub>T</sub>/Q) trend in any set.</b> Within each (x, z) bin the p<sub>T</sub> points move together. The TMD shape (widths) is not where the χ² is, which agrees with the FF-model changes (t102, t103) gaining less than 5.</p>
+        <p><b>2. Large z at low Q: theory too low in all pion and K<sup>−</sup> sets, flat in p<sub>T</sub>.</b> In the bin z ≈ 0.69, x 0.2–0.35 (Q ≈ 2.3), (data − shift)/theory = 1.43 (p.π<sup>+</sup>), 1.35 (p.π<sup>−</sup>), 1.71 (d.π<sup>+</sup>), 1.99 (d.π<sup>−</sup>); at the same z in the higher x bin (Q ≈ 3.0): 1.17, 1.06, 1.44, 1.68. K<sup>+</sup> ≈ 1.0 (p), 1.4 (d, large errors). <b>These 24 points (3 per set) carry Σ pull² ≈ 190 of 450 (42%).</b> A z- and Q-dependent normalization at the collinear level: candidates are the large-z FF at low μ, large-z (threshold) effects, a power correction growing with z at low Q, or the vector-meson subtraction (largest at large z, low Q for pions).</p>
+        <p><b>3. Deuteron above proton at all z.</b> Median ratio for z &lt; 0.6: p.π<sup>+</sup> 0.97, p.π<sup>−</sup> 0.96, p.K<sup>+</sup> 0.95, against d.π<sup>+</sup> 1.09, d.π<sup>−</sup> 1.21, d.K<sup>+</sup> 1.18, d.K<sup>−</sup> 1.55, on top of the deuteron shifts (+8.2% d.π<sup>+</sup>, +5.1% d.π<sup>−</sup>; proton ≤ 1.3%). Present in K<sup>+</sup> too, so not a pion-only effect: it looks like a target-level normalization. Read-only check: thFactor (1/DIS) for d is 1.18× that for p at the same bin (8.5e-5 vs 7.2e-5 at x 0.25, z 0.69), about the per-nucleon F<sub>2</sub><sup>p</sup>/F<sub>2</sub><sup>d</sup> ratio, so not obviously wrong; open: how the DIS-norm column was built for d, and whether h<sub>1</sub> = 12 in artemide is per nucleon in the same convention. (No normalization uncertainty in these files, normErr = [].)</p>
+        <p><b>4. K<sup>−</sup>: theory low everywhere, not only where it turns negative.</b> Pulls +1 to +2.5 at all z (Σ pull²/N 2.55 p, 3.16 d); theory ≤ 5% of data for 11 p.K<sup>−</sup> and 9 d.K<sup>−</sup> points (ratio not shown there). Connected to the <a href="#s3-kminus-check">unfavoured kaon TMDFF</a>.</p>
+        <p><b>5. Smaller:</b> a dip in the proton pions at z ≈ 0.35–0.45, x 0.35–0.6, lowest p<sub>T</sub> bin (ratio 0.63 p.π<sup>+</sup>, 0.72 p.π<sup>−</sup>, pulls −4/−2).</p>
+        <p><b>Reading (mine):</b> the remaining χ² is collinear-like (z, Q, target), not p<sub>T</sub>-shape. The two big items, the large-z low-Q excess and the deuteron offset, are what the next steps should target; the <a href="#s3-study-plan">study plan</a> items 3 (cut stability, z<sub>max</sub> or Q<sub>min</sub>) and 4 (nuisance term with z/Q dependence) test item 2 directly.</p>
+          </div>
+        </details>
+        <details class="run" id="s3-hermes-cov">
+          <summary><span class="badge done">done</span> Check: HERMES statistical covariance matrix (data only, no evaluation)</summary>
+          <div class="body">
+        <p>(AV question, 2026-12-23, read-only). <b>Yes, HERMES provides a full statistical covariance matrix</b> for every configuration, on disk in the original release: <code>/data/arTeMiDe_Repository/data/HERMES/hermes.{proton,deuteron}.zxpt-3D.{vmsub,no-vmsub}.mults/*.covmat_mults.list</code> (also for zQ2-3D). Format: rows <code>i j cov(π<sup>+</sup>) cov(π<sup>−</sup>) cov(K<sup>+</sup>) cov(K<sup>−</sup>)</code>, i, j = 0…335 = the bin index of the <code>mults_*.list</code> files and of the preprocessed tables we parse (<code>Multiplicity_norm_byVMoos/*.datnew_fortran</code>). One 336×336 matrix per hadron; no hadron–hadron or proton–deuteron correlations. HERMES usage note in the files: "The different bins are statistically correlated … the statistical covariance matrix … should be used"; "The systematic uncertainties should be treated as point-to-point".</p>
+        <p><b>Current DataLib treatment</b> (<code>OtherPrograms/DataParsing/SIDIS/HERMES3D.py</code>): stat (<code>uncorrErr_0</code>) and syst (<code>uncorrErr_1</code>) both uncorrelated; only the DIS-normalization error is correlated (<code>corrErr_0</code>), normErr = []. Checked: the stat errors are exactly √diag of the covariance (all 8 fitted sets). So the syst treatment follows HERMES; <b>the stat off-diagonal part is missing</b>. Cerynia has no full-covariance input (V = diag(uncorr²) + C Cᵀ), but the stat covariance could enter through <code>corrErr</code> columns (its eigen-decomposition), with no Cerynia change: a parser/definition decision for AV.</p>
+        <p><b>Size of the correlations in the fitted bins</b> (24 points per set, t101 selection): mostly small (mean |ρ| ≈ 0.03), but <b>neighbouring p<sub>T</sub> bins at the same (x, z) are anti-correlated, ρ ≈ −0.3 to −0.5</b> (down to −0.71 in p.K<sup>+</sup>); 3–8 pairs with |ρ| &gt; 0.3 per set, e.g. d.π<sup>+</sup> at x 0.41, z 0.69: −0.44, −0.49, −0.51 along p<sub>T</sub>. Positive correlations ≤ +0.22. Unfolding (p<sub>T</sub> migration) signature. Stat/syst ratio (median) 0.7–3 by set, so the stat part is not negligible. Expected effect (mine, not computed): anti-correlated neighbours make a common offset across p<sub>T</sub> <i>more</i> significant, so the large-z excess of the <a href="#s3-resid-t101">residual check</a> would not be softened; the p<sub>T</sub>-shape constraint would loosen.</p>
+        <p><b>File defect:</b> the matrices are symmetric to rounding except one entry in deuteron K<sup>+</sup>, (293, 300): −0.000398 vs −0.0792 (the latter would mean |ρ| = 4.5); both bins have p<sub>T</sub> ≈ 1 GeV, outside the fit. Symmetrize, e.g. take the smaller entry, before use.</p>
+        <p id="s3-hermes-cov-chi2"><b>χ² at the t101 point with the stat covariance</b> (AV request 2026-12-23; saved t101 theory from <code>residuals_t101.csv</code>, no harpy call, no refit; script <code>Plots/Residuals_t101/chi2_statcov_t101.py</code>, output <code>chi2_statcov_t101.csv</code>). V<sub>new</sub> = Cov<sub>stat</sub> (HERMES, symmetrized) + diag(syst²) + c cᵀ (DIS norm), against V<sub>old</sub> = diag(stat² + syst²) + c cᵀ. V<sub>old</sub> reproduces t101 set by set (492.29).</p>
+        <table class="datatable">
+          <thead><tr><th>Set</th><th class="num">N</th><th class="num">χ² old</th><th class="num">χ² with stat cov</th><th class="num">Δχ²</th></tr></thead>
+          <tbody>
+            <tr><td><code>hermes3D.p.pi+</code></td><td class="num">24</td><td class="num">85.8</td><td class="num">112.7</td><td class="num">+27.0</td></tr>
+            <tr><td><code>hermes3D.p.pi-</code></td><td class="num">24</td><td class="num">37.2</td><td class="num">41.7</td><td class="num">+4.5</td></tr>
+            <tr><td><code>hermes3D.p.k+</code></td><td class="num">24</td><td class="num">15.0</td><td class="num">14.0</td><td class="num">−1.0</td></tr>
+            <tr><td><code>hermes3D.p.k-</code></td><td class="num">24</td><td class="num">62.1</td><td class="num">75.9</td><td class="num">+13.8</td></tr>
+            <tr><td><code>hermes3D.d.pi+</code></td><td class="num">24</td><td class="num">129.6</td><td class="num">191.7</td><td class="num">+62.1</td></tr>
+            <tr><td><code>hermes3D.d.pi-</code></td><td class="num">24</td><td class="num">74.3</td><td class="num">86.5</td><td class="num">+12.2</td></tr>
+            <tr><td><code>hermes3D.d.k+</code></td><td class="num">24</td><td class="num">10.2</td><td class="num">10.9</td><td class="num">+0.7</td></tr>
+            <tr><td><code>hermes3D.d.k-</code></td><td class="num">24</td><td class="num">78.1</td><td class="num">127.2</td><td class="num">+49.1</td></tr>
+            <tr><td><b>Total</b></td><td class="num">192</td><td class="num"><b>492.3 (2.564)</b></td><td class="num"><b>660.6 (3.441)</b></td><td class="num"><b>+168.3</b></td></tr>
+          </tbody>
+        </table>
+        <p><b>Where it comes from.</b> About +91 of the +168 sits in the 24 large-z, low-x points of the <a href="#s3-resid-t101">residual check</a> (198 → 289); +78 in the other 168 points. Scaling the stat off-diagonals by ¼, ½, 1 gives Δχ² = +26, +61, +168: faster than linear, so a few nearly degenerate combinations dominate (smallest eigenvalue of V<sub>new</sub> 0.1–4% of the mean variance). These combinations are the p<sub>T</sub> sums at fixed (x, z): with the correlations, the stat error of the sum over the 7 p<sub>T</sub> bins is 0.5–0.9 of the uncorrelated value, ≈ 0.5 at the highest z (d.π<sup>+</sup>, p.π<sup>+</sup>, d.K<sup>−</sup> alike). The unfolding moves events between p<sub>T</sub> bins but not out of the (x, z) bin, so the p<sub>T</sub>-integrated multiplicity is statistically about 2× more precise than the uncorrelated errors say. The misses the residual check found (offsets flat in p<sub>T</sub>, largest at large z) are exactly in this direction, hence the increase.</p>
+        <p><b>Reading (mine):</b> with the covariance as HERMES prescribes, the large-z normalization problem weighs more, not less (as expected above); the p<sub>T</sub>-shape freedom is unchanged or looser. Fixed-parameter number: a refit with V<sub>new</sub> would move the FF parameters and recover part of the 168. Including it is a parser/definition decision (stat covariance as <code>corrErr</code> columns); not done.</p>
+          </div>
+        </details>
+      </div>
+    </details>
+  </div>
+</details>
+
+</main>
+
+<script src="notebook.js"></script>
+</body>
+</html>

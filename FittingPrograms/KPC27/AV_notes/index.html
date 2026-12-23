@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPC27 — fit notebook</title>
+
+<!-- Formulas: MathJax 3. Inline $...$ or \(...\), display $$...$$ or \[...\].
+     Numbered equations: \begin{equation}\label{eq:name} ... \end{equation}, cite with \eqref{eq:name}.
+     Needs internet access the first time the page loads (CDN). -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath:  [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<link rel="stylesheet" href="notebook.css">
+</head>
+
+<body>
+<nav id="toc">
+  <div class="pagenav">
+  <h2>Pages</h2>
+  <ul class="pages">
+    <li class="current"><a href="index.html">About &amp; plan</a></li>
+    <li><a href="stage-1.html">Stage 1: Unpolarized DY</a></li>
+    <li style="padding-left:12px"><a href="stage-1-runs.html">Stage 1 runs</a></li>
+    <li><a href="stage-2.html">Stage 2: + DY angular coefficient A4 · baseline t89</a></li>
+    <li><a href="stage-3.html">Stage 3: + SIDIS</a></li>
+    <li><a href="stage-4.html">Stage 4+: Further extensions</a></li>
+    <li><a href="overview.html">Results overview</a></li>
+    <li><a href="notes.html">Notes &amp; formulas</a></li>
+    <li><a href="log.html">Log</a></li>
+  </ul>
+  </div>
+  <h2>Contents</h2>
+  <ul id="toc-list"></ul>
+  <div class="tools">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+</nav>
+
+<main>
+<h1>KPC27 — fit notebook</h1>
+<p class="subtitle">DY + SIDIS TMD fit with kinematic power corrections · <code>FittingPrograms/KPC27</code></p>
+
+<!-- ======================================================================= -->
+<h2 id="about">About</h2>
+<p class="empty">Purpose, conventions and references go here.</p>
+
+<!-- ======================================================================= -->
+<h2 id="plan">Plan</h2>
+<div class="note">
+  The fit is built up in stages: each new stage adds data to the previous one.
+  The aim is to get good results at each stage before moving on to the next (it may not work).
+  Every stage starts with a revision of the data.
+</div>
+
+<div class="pagenav">
+<ul class="stage-list">
+  <li><span class="badge done">done</span> <a href="stage-1.html">Stage 1 — Unpolarized DY</a> (<a href="stage-1-runs.html">runs</a>)</li>
+  <li><span class="badge done">done</span> <a href="stage-2.html">Stage 2 — + DY angular coefficient A<sub>4</sub> · baseline t89</a></li>
+  <li><span class="badge running">running</span> <a href="stage-3.html">Stage 3 — + SIDIS</a></li>
+  <li><span class="badge planned">planned</span> <a href="stage-4.html">Stage 4+ — Further extensions</a></li>
+</ul>
+<p>Also: <a href="overview.html">Results overview</a> · <a href="notes.html">Notes &amp; formulas</a> · <a href="log.html">Log</a></p>
+</div>
+
+</main>
+
+<script src="notebook.js"></script>
+</body>
+</html>

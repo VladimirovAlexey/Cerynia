@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPC27 — Notes &amp; formulas</title>
+
+<!-- Formulas: MathJax 3. Inline $...$ or \(...\), display $$...$$ or \[...\].
+     Numbered equations: \begin{equation}\label{eq:name} ... \end{equation}, cite with \eqref{eq:name}.
+     Needs internet access the first time the page loads (CDN). -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath:  [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<link rel="stylesheet" href="notebook.css">
+</head>
+
+<body>
+<nav id="toc">
+  <div class="pagenav">
+  <h2>Pages</h2>
+  <ul class="pages">
+    <li><a href="index.html">About &amp; plan</a></li>
+    <li><a href="stage-1.html">Stage 1: Unpolarized DY</a></li>
+    <li style="padding-left:12px"><a href="stage-1-runs.html">Stage 1 runs</a></li>
+    <li><a href="stage-2.html">Stage 2: + DY angular coefficient A4 · baseline t89</a></li>
+    <li><a href="stage-3.html">Stage 3: + SIDIS</a></li>
+    <li><a href="stage-4.html">Stage 4+: Further extensions</a></li>
+    <li><a href="overview.html">Results overview</a></li>
+    <li class="current"><a href="notes.html">Notes &amp; formulas</a></li>
+    <li><a href="log.html">Log</a></li>
+  </ul>
+  </div>
+  <h2>Contents</h2>
+  <ul id="toc-list"></ul>
+  <div class="tools">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+</nav>
+
+<main><div class="pagenav">
+<h1>KPC27 — Notes &amp; formulas</h1>
+<p class="subtitle"><a href="index.html">KPC27 fit notebook</a> · Notes &amp; formulas</p>
+</div>
+
+<!-- ======================================================================= -->
+<h2 id="notes">Notes &amp; formulas</h2>
+
+<details class="notes-block" id="np-model-art25r">
+  <summary>NP model (ART25r: sech kernel + ART25r x-form, cosh<sup>−p</sup> b-shape) — current baseline</summary>
+  <div class="body">
+<p><b>ART25r: current model, baseline t65</b> (AV, 2026-12-21; name by AV). Code: <code>artemide/src/Model/TMDR_model.f90</code> (CS kernel “sech switch”, unchanged since 2026-12-18, as in <a href="#np-model-bern">the Bernstein test</a>) and <code>uTMDPDF_model.f90</code> (ART25r widths + function <code>mixProfile(w,bT,p)</code>); uncommitted changes by AV on artemide HEAD 1da97a8. <b>History:</b> built 2026-12-20 15:10 with the Gaussian admixture a<sub>2</sub> = λ11 (<code>mixProfile(w,bT,a1,a2)</code>), used for t65–t79 with a<sub>2</sub> = 0 except t68, t69; a<sub>2</sub> removed by AV on 2026-12-21 08:57 (“to keep parametrization simpler”). <b>Build:</b> on 2026-12-21 09:00 the 08:57 file was not yet compiled (harpy .so of 2026-12-20 15:10); results identical at a<sub>2</sub> = 0. Copy: <code>AV_notes/Models/ART25r/</code> (the 08:57 version, without a<sub>2</sub>; TMDR file identical to <code>ART25-csSech</code>).
+  The fit vector is \(x_0\ldots x_{15}\): \(x_{0\text{–}3}\) go to <code>setNPparameters_TMDR</code>, \(x_{4\text{–}15}=\lambda_{1\text{–}12}\) go to <code>setNPparameters_uTMDPDF</code>.</p>
+
+<h4>Collins–Soper kernel (TMDR)</h4>
+<p>As in <a href="#np-model-bern">the Bernstein test</a>: \(\mathcal{D}_{\rm NP}(b)=D_\infty\big(1-s(b)\big)+c_1\,b^2\ln\frac{b^2}{b^2+B_{\rm NP}^2}\,s(b)\), \(s(b)=1/\cosh(\kappa b)\), \(\kappa=\sqrt{2c_0/D_\infty}\); perturbative part with \(b^*=b/\sqrt{1+b^2/B_{\rm NP}^2}\). Saturation scale \(\sqrt{D_\infty/c_0}\) = 1.71 GeV<sup>−1</sup> at t65.</p>
+
+<h4>Unpolarized TMDPDF (uTMDPDF)</h4>
+<p>OPE part as in <a href="#np-model">ART25</a> (\(\mu_{\rm OPE}=C_0/b+5\) GeV, \(b^*_{\rm PDF}\) with \(e^{-0.04b^2}\)). For the proton:</p>
+\[
+f^{\rm NP}_f(x,b)=\Big[\cosh\Big(\frac{w_f\,b}{\sqrt p}\Big)\Big]^{-p},\qquad p=\lambda_{10},
+\]
+\[
+\begin{aligned}
+w_u&=\lambda_1(1-x)+\lambda_2\,x, & w_{\bar u}&=\lambda_1(1-x)+\lambda_5\,x,\\
+w_d&=\lambda_3(1-x)+\lambda_4\,x, & w_{\bar d}&=\lambda_3(1-x)+\lambda_6\,x,\\
+w_{\rm sea}&=\lambda_7(1-x)+\lambda_8\,x &&(s,\bar s,c,\bar c,b,\bar b),
+\end{aligned}
+\qquad f^{\rm NP}_g=e^{-0.25b^2}.
+\]
+<ul>
+  <li>x-form: ART25 widths with the exponents fixed to 1 (“ART25r”): small-x coefficient shared by quark and antiquark (λ1 for u/ū, λ3 for d/d̄), large-x coefficient per flavour; sea λ7/λ8. λ9, λ11, λ12 are not used.</li>
+  <li>b-shape: \(1-w^2b^2/2\) at small b for every p; large b \(2^pe^{-\sqrt p\,wb}\). p = 1 (baseline): sech(wb), the ART25 shape. p is kept as the large-b extension for tests (two-sided, <a href="stage-1-runs.html#nt-t67">t67</a>: 1.03). The former Gaussian admixture a<sub>2</sub> (t65–t79) was nearly degenerate with p (<a href="stage-1-runs.html#nt-t69">t69</a>) and is removed.</li>
+  <li>If any \(w_f<0\), all quark \(f^{\rm NP}\) are replaced by \(e^{-10b^2}\) (penalty).</li>
+</ul>
+
+<h4 id="np-params-art25r">Parameter table</h4>
+<table class="datatable">
+  <thead><tr><th>Fit</th><th>Code</th><th>Symbol</th><th>Meaning</th><th class="num">t65</th><th>Main setup (limits)</th></tr></thead>
+  <tbody>
+    <tr class="group"><td colspan="6">TMDR (<code>setNPparameters_TMDR</code>)</td></tr>
+    <tr><td>\(x_0\)</td><td>NPparam(1)</td><td>\(B_{\rm NP}\)</td><td>b* of the CS kernel; also in the log of \(\mathcal{D}_{\rm NP}\)</td><td class="num">1.2</td><td>fixed (1.0, 2.5); free gives 1.186 (<a href="stage-1-runs.html#nt-t66">t66</a>)</td></tr>
+    <tr><td>\(x_1\)</td><td>NPparam(2)</td><td>\(c_0\)</td><td>small-b \(b^2\) coefficient; sets κ</td><td class="num">0.07762</td><td>free (0.005, 0.3)</td></tr>
+    <tr><td>\(x_2\)</td><td>NPparam(3)</td><td>\(c_1\)</td><td>coefficient of \(b^2\ln(b^2/(b^2+B_{\rm NP}^2))\,s\)</td><td class="num">0.02862</td><td>free (−0.05, 0.2)</td></tr>
+    <tr><td>\(x_3\)</td><td>NPparam(4)</td><td>\(D_\infty\)</td><td>large-b value of \(\mathcal{D}_{\rm NP}\)</td><td class="num">0.2284</td><td>free (0.005, 3)</td></tr>
+    <tr class="group"><td colspan="6">uTMDPDF (<code>setNPparameters_uTMDPDF</code>)</td></tr>
+    <tr><td>\(x_4\)</td><td>\(\lambda_1\)</td><td></td><td>\(w_u,w_{\bar u}\): \((1-x)\)</td><td class="num">0.6589</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_5\)</td><td>\(\lambda_2\)</td><td></td><td>\(w_u\): \(x\)</td><td class="num">0.3425</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_6\)</td><td>\(\lambda_3\)</td><td></td><td>\(w_d,w_{\bar d}\): \((1-x)\)</td><td class="num">0.6158</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_7\)</td><td>\(\lambda_4\)</td><td></td><td>\(w_d\): \(x\)</td><td class="num">5.486</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_8\)</td><td>\(\lambda_5\)</td><td></td><td>\(w_{\bar u}\): \(x\)</td><td class="num">45.35</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_9\)</td><td>\(\lambda_6\)</td><td></td><td>\(w_{\bar d}\): \(x\)</td><td class="num">0.8612</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{10}\)</td><td>\(\lambda_7\)</td><td></td><td>\(w_{\rm sea}\): \((1-x)\)</td><td class="num">0.0397</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{11}\)</td><td>\(\lambda_8\)</td><td></td><td>\(w_{\rm sea}\): \(x\)</td><td class="num">7.652</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{12}\)</td><td>\(\lambda_9\)</td><td>—</td><td>not used</td><td class="num">0</td><td>fixed</td></tr>
+    <tr><td>\(x_{13}\)</td><td>\(\lambda_{10}\)</td><td>\(p\)</td><td>cosh<sup>−p</sup> exponent (1 = sech)</td><td class="num">1</td><td>fixed (0.25, 30); free gives 1.03 (<a href="stage-1-runs.html#nt-t67">t67</a>)</td></tr>
+    <tr><td>\(x_{14}\)</td><td>\(\lambda_{11}\)</td><td>—</td><td>not used (was a<sub>2</sub>, Gaussian admixture, in t65–t79; free gave 0.08, <a href="stage-1-runs.html#nt-t68">t68</a>)</td><td class="num">0</td><td>fixed</td></tr>
+    <tr><td>\(x_{15}\)</td><td>\(\lambda_{12}\)</td><td>—</td><td>not used (leftover 0.04)</td><td class="num">0.04</td><td>fixed</td></tr>
+  </tbody>
+</table>
+<p>No HESSE at t65 (AV: typical uncertainties known; at t62 σ(c<sub>0</sub>) 0.0024, σ(c<sub>1</sub>) 0.0013, σ(D<sub>∞</sub>) 0.030).</p>
+  </div>
+</details>
+
+<details class="notes-block" id="np-model-ff">
+  <summary>NP model for FF (FF-ART25) — Stage 3, SIDIS</summary>
+  <div class="body">
+<p><b>FF-ART25: TMDFF model for Stage 3</b> (recorded 2026-12-21, AV request). Code: <code>artemide/src/Model/uTMDFF_model.f90</code>, committed (artemide 46804ac, unchanged since 2026-06-24, no local changes). The file header says “SV19 [1912.06532]”, the FNP body is labelled “ART25”. Copy: <code>AV_notes/Models/FF-ART25/</code>. Set with <code>harpy.setNPparameters_uTMDFF</code> (12 parameters, INI <code>ART25_SIDIS_KPC.atmde</code>: λ length 12, 2 FF hadrons: 1 = π<sup>+</sup> MAPFF10NNLOPIp_extended, 2 = K<sup>+</sup> MAPFF10NNLOKAp_extended).</p>
+
+<h4>OPE part</h4>
+<p>As for the PDF: \(\mu_{\rm OPE}=C_0\,z/b+5\) GeV (capped at 99 GeV), \(b^*=b\,e^{-0.04b^2}+(1-e^{-0.04b^2})\,C_0/\mu_{\rm OPE}\). Coefficient function N3LO with large-x (large-z) resummation N3LO. In the model the variable called <code>x</code> is the FF momentum fraction z.</p>
+
+<h4>Non-perturbative part</h4>
+\[
+F(z,b)=\frac{1}{\cosh(\lambda_{\rm main}\,b/z)},\qquad
+F_i(z,b)=\Big(1+\lambda_i\,\frac{b^2}{z^2}\Big)F(z,b),
+\]
+<p>i.e. a sech in b/z for every flavour, multiplied by a flavour-dependent \(b^2/z^2\) correction. The gluon gets F alone.</p>
+<table class="datatable">
+  <thead><tr><th>Hadron</th><th>F (main)</th><th>favoured 1</th><th>favoured 2</th><th>unfavoured partner</th><th>sea (all others)</th></tr></thead>
+  <tbody>
+    <tr><td>π<sup>+</sup> (h = 1)</td><td>λ1</td><td>u: λ2</td><td>d̄: λ3</td><td>ū: λ9</td><td>λ4 (d, s, s̄, c, c̄, b, b̄)</td></tr>
+    <tr><td>K<sup>+</sup> (h = 2)</td><td>λ5</td><td>u: λ6</td><td>s̄: λ7</td><td>ū: λ10</td><td>λ8 (d, d̄, s, c, c̄, b, b̄)</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>π<sup>−</sup>, K<sup>−</sup>: the data use h<sub>2</sub> = −1, −2, i.e. the π<sup>+</sup>/K<sup>+</sup> array charge-conjugated (q ↔ q̄) in <code>uTMDFF.f90</code>. The explicit h = 3, 4 branches in the model are the same conjugates and are not used.</li>
+  <li>h = ±12 (COMPASS h<sup>±</sup>): sum of hadrons 1 + 2 (π + K) in <code>uTMDFF.f90</code>, each with its own FNP.</li>
+  <li>Any other hadron: \(F=1/\cosh(\lambda_1 b/z)\) for all quarks, gluon 0 (not used here).</li>
+  <li>λ11, λ12 not used. No positivity penalty: with λ<sub>i</sub> &lt; 0 the factor \(1+\lambda_i b^2/z^2\) changes sign at \(b=z/\sqrt{|\lambda_i|}\).</li>
+  <li>Large b: \(F_i\sim 2\lambda_i\,(b^2/z^2)\,e^{-\lambda_{\rm main}b/z}\); width set by λ<sub>main</sub>/z, so narrower in b (wider in p<sub>T</sub>) at small z.</li>
+</ul>
+
+<h4 id="np-params-ff">Parameter table</h4>
+<table class="datatable">
+  <thead><tr><th>Code</th><th>Meaning</th><th class="num">input (t90)</th></tr></thead>
+  <tbody>
+    <tr class="group"><td colspan="3">pion</td></tr>
+    <tr><td>λ1</td><td>π: sech width (all flavours, gluon)</td><td class="num">0.5</td></tr>
+    <tr><td>λ2</td><td>π<sup>+</sup>: u, b²/z² coefficient</td><td class="num">0</td></tr>
+    <tr><td>λ3</td><td>π<sup>+</sup>: d̄</td><td class="num">0</td></tr>
+    <tr><td>λ4</td><td>π: sea</td><td class="num">0</td></tr>
+    <tr><td>λ9</td><td>π<sup>+</sup>: ū (unfavoured)</td><td class="num">0</td></tr>
+    <tr class="group"><td colspan="3">kaon</td></tr>
+    <tr><td>λ5</td><td>K: sech width (all flavours, gluon)</td><td class="num">0.5</td></tr>
+    <tr><td>λ6</td><td>K<sup>+</sup>: u</td><td class="num">0</td></tr>
+    <tr><td>λ7</td><td>K<sup>+</sup>: s̄</td><td class="num">0</td></tr>
+    <tr><td>λ8</td><td>K: sea</td><td class="num">0</td></tr>
+    <tr><td>λ10</td><td>K<sup>+</sup>: ū (unfavoured)</td><td class="num">0</td></tr>
+    <tr class="group"><td colspan="3">unused</td></tr>
+    <tr><td>λ11, λ12</td><td>not used</td><td class="num">0</td></tr>
+  </tbody>
+</table>
+<p>10 active parameters (5 per hadron). Free/fixed choice and limits for the SIDIS fits: AV.</p>
+<p style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;"><b>AV (2026-12-21): this FF model is to be revised.</b> It worked very well in ART25 and SV19, but it has some non-physical behaviour that needs fixing. Whether that is possible is not yet known. Expect Stage 3 (SIDIS) to take longer than the DY stages. The current model is used as the starting point (<a href="stage-3.html#s3-t91">t91</a> on).</p>
+  </div>
+</details>
+
+<details class="notes-block" id="np-model-ff-m0">
+  <summary>NP model for FF (FF-M0: sech with z-dependent width, flavour-blind) — Stage 3 FF study</summary>
+  <div class="body">
+<p><b>FF-M0</b> (AV, 2026-12-22): first regular FF model of the <a href="stage-3.html#s3-study-plan">FF study</a>, replacing <a href="#np-model-ff">FF-ART25</a>. Code: <code>artemide/src/Model/uTMDFF_model.f90</code> (uncommitted in artemide; copy <code>AV_notes/Models/FF-M0/</code>, as of 2026-12-22 09:36). In the code the variable <code>x</code> is z. OPE part unchanged (as FF-ART25).</p>
+\[
+F(z,b)=\frac{1}{\cosh\big(w(z)\,b/z\big)},\qquad w(z)=\lambda_a\,z+\lambda_b\,(1-z),
+\]
+<p>i.e. the argument is λ<sub>a</sub> b + λ<sub>b</sub> (1−z)/z · b. Flavour-blind: the same F for all quarks of a hadron. Gluon slot exp(−10 b) (irrelevant for SIDIS at LO TMD).</p>
+<table class="datatable">
+  <thead><tr><th>Parameter</th><th>Meaning</th><th>Fit index</th><th class="num">start (t97)</th></tr></thead>
+  <tbody>
+    <tr><td>λ1</td><td>π, λ<sub>a</sub> (width at z = 1)</td><td>x16</td><td class="num">0.104116</td></tr>
+    <tr><td>λ2</td><td>π, λ<sub>b</sub></td><td>x17</td><td class="num">0.104116</td></tr>
+    <tr><td>λ6</td><td>K, λ<sub>a</sub></td><td>x21</td><td class="num">0.129601</td></tr>
+    <tr><td>λ7</td><td>K, λ<sub>b</sub></td><td>x22</td><td class="num">0.129601</td></tr>
+    <tr><td>λ3–λ5, λ8–λ12</td><td>not used</td><td>—</td><td class="num">0</td></tr>
+  </tbody>
+</table>
+<p><b>Limits of the shape</b> (the question of the M0 fit): λ<sub>b</sub> = 0 gives sech(λ<sub>a</sub> b), width constant in the parton's k<sub>T</sub>, so ⟨P<sub>⊥</sub>²⟩ ∝ z²; λ<sub>a</sub> = λ<sub>b</sub> gives sech(λ b/z), the FF-ART25 width without polynomial, ⟨P<sub>⊥</sub>²⟩ independent of z. Positive-definite and monotone in b for any w ≥ 0 (sech is a Gaussian mixture), so the cross-section is positive in the TMD region. Limits [0, 5]; λ = 0 allowed on purpose (pure-b limit).</p>
+<p><b>Planned flavour steps</b> (discussed 2026-12-22, AV's choice): M1 favoured / unfavoured per hadron (π: u = d̄ vs d = ū, sea; K: u, s̄, rest), M2 u→K<sup>+</sup> vs s̄→K<sup>+</sup> split. Isospin + charge conjugation fix u→π<sup>+</sup> = d̄→π<sup>+</sup> exactly, so these slots are one function.</p>
+  </div>
+</details>
+
+<details class="notes-block" id="np-model-ff-m1">
+  <summary>NP model for FF (FF-M1: flavour groups, width ∝ (1−z)/z plus a constant) — Stage 3 FF study</summary>
+  <div class="body">
+<p><b>FF-M1</b> (AV, 2026-12-22 ≈ 12:34): flavour step after <a href="#np-model-ff-m0">FF-M0</a>. Code: <code>artemide/src/Model/uTMDFF_model.f90</code> (uncommitted in artemide; copy <code>AV_notes/Models/FF-M1/</code>, as compiled 12:35). OPE part unchanged (c = 0.04, C<sub>0</sub>/μ<sub>OPE</sub> freeze, offset 5 GeV).</p>
+\[
+F_i(z,b)=\frac{1}{\cosh\big((\lambda_i\,(1-z)/z+\lambda_c)\,b\big)}
+\]
+<table class="datatable">
+  <thead><tr><th>Parameter</th><th>Meaning</th><th>Fit index</th><th class="num">start (t102)</th></tr></thead>
+  <tbody>
+    <tr><td>λ1</td><td>π: u = d̄ → π<sup>+</sup> (favoured)</td><td>x16</td><td class="num">0.1998</td></tr>
+    <tr><td>λ2</td><td>π: d = ū → π<sup>+</sup> (unfavoured)</td><td>x17</td><td class="num">0.1998</td></tr>
+    <tr><td>λ3</td><td>π: s, s̄, c, b (sea)</td><td>x18</td><td class="num">0.1998 (fixed in t102)</td></tr>
+    <tr><td>λ5</td><td>π: constant (width at z = 1)</td><td>x20</td><td class="num">0</td></tr>
+    <tr><td>λ6</td><td>K: u → K<sup>+</sup></td><td>x21</td><td class="num">0.1999</td></tr>
+    <tr><td>λ7</td><td>K: s̄ → K<sup>+</sup></td><td>x22</td><td class="num">0.1999</td></tr>
+    <tr><td>λ8</td><td>K: rest (ū, d, d̄, s, c, b; includes u → K<sup>−</sup>)</td><td>x23</td><td class="num">0.1999</td></tr>
+    <tr><td>λ10</td><td>K: constant</td><td>x25</td><td class="num">0.0906</td></tr>
+  </tbody>
+</table>
+<p>With λ<sub>1</sub> = λ<sub>2</sub> = λ<sub>3</sub> = λ<sub>b</sub> and λ<sub>5</sub> = λ<sub>a</sub> (same for K) it is exactly FF-M0 (sech(λ<sub>a</sub> b + λ<sub>b</sub> (1−z)/z · b)), so the t102 start equals the t101 point. Gluon slot exp(−10 b). The pion sea has little weight at HERMES (e<sub>s</sub>² = 1/9, small s(x), unfavoured), hence fixed in t102; AV option: tie it to λ<sub>2</sub>. λ8 carries the channel with the <a href="stage-3.html#s3-kminus-check">negative TMDFF</a> at z ≳ 0.55.</p>
+  </div>
+</details>
+
+<details class="notes-block" id="np-model-ff-m2">
+  <summary>NP model for FF (FF-M2: flavour blind, DY-like sech<sup>p</sup> profile, width λ(1−z)<sup>β</sup>/z) — Stage 3 FF study</summary>
+  <div class="body">
+<p><b>FF-M2</b> (AV, 2026-12-22 ≈ 13:32; kaon line typo <code>FNP3=FNP3=</code> fixed by 13:33): after <a href="#np-model-ff-m1">FF-M1</a> showed no flavour dependence in HERMES (<a href="stage-3.html#s3-t102">t102</a>), AV returned to one profile per hadron, with the tail shape opened as in the DY model (<code>mixProfile</code>). Code: <code>artemide/src/Model/uTMDFF_model.f90</code> (uncommitted in artemide; copy <code>AV_notes/Models/FF-M2/</code>). OPE part unchanged (c = 0.04, C<sub>0</sub>/μ<sub>OPE</sub> freeze, offset 5 GeV).</p>
+\[
+F(z,b)=\mathrm{sech}\!\left(\frac{w(z)\,b}{\sqrt{p}}\right)^{p},\qquad w(z)=\lambda\,\frac{(1-z)^{\beta}}{z}
+\]
+<table class="datatable">
+  <thead><tr><th>Parameter</th><th>Meaning</th><th>Fit index</th><th class="num">start (t103)</th></tr></thead>
+  <tbody>
+    <tr><td>λ1</td><td>π: λ</td><td>x16</td><td class="num">0.1998</td></tr>
+    <tr><td>λ2</td><td>π: β</td><td>x17</td><td class="num">1.0</td></tr>
+    <tr><td>λ3</td><td>π: p</td><td>x18</td><td class="num">1.0</td></tr>
+    <tr><td>λ6</td><td>K: λ</td><td>x21</td><td class="num">0.191</td></tr>
+    <tr><td>λ7</td><td>K: β</td><td>x22</td><td class="num">0.4</td></tr>
+    <tr><td>λ8</td><td>K: p</td><td>x23</td><td class="num">1.0</td></tr>
+  </tbody>
+</table>
+<p>Same flavour-blind profile for all quarks; gluon slot exp(−10 b). p = 1 gives the sech, p → ∞ the Gaussian exp(−w²b²/2); the small-b curvature (−w²b²/2) does not depend on p. At β = p = 1 the pion equals FF-M0 with λ<sub>a</sub> = 0, i.e. the t101 pion point exactly; the kaon start (λ 0.191, β 0.4) only approximates t101's w<sub>K</sub>(z) = 0.0906 z + 0.1999(1−z) over the HERMES z range.</p>
+  </div>
+</details>
+
+<details class="notes-block" id="np-model-bern">
+  <summary>NP model (test: sech kernel + Bernstein x-form, cosh<sup>−p</sup>)</summary>
+  <div class="body">
+<p><b>A test model, not a final choice</b> (AV, 2026-12-20). Used for t22–t64; replaced by <a href="#np-model-art25r">ART25r + mixProfile</a> from t65. Compiled into harpy since 2026-12-18 14:07 (used from <a href="stage-1-runs.html#run-fnpKPC27">t22</a> on, including the <a href="stage-1-runs.html#run-weekend">weekend queue</a>). Code: <code>artemide/src/Model/TMDR_model.f90</code> (CS kernel “sech switch”, as <a href="stage-1-runs.html#run-csSech">t17/t18</a>) and <code>uTMDPDF_model.f90</code> (KPC27 widths + cosh<sup>−p</sup> b-shape); both uncommitted changes by AV on artemide HEAD 1da97a8 (checked 2026-12-20). Older forms (ART23, ART25) are kept as comments in the same files; the TMDPDF form is labelled “KPC27” in the code comment. Copy: <code>AV_notes/Models/ART25-csSech-Bern/</code> (TMDR file identical to <code>ART25-csSech</code>).
+  The fit vector is \(x_0\ldots x_{15}\): \(x_{0\text{–}3}\) go to <code>setNPparameters_TMDR</code>, \(x_{4\text{–}15}=\lambda_{1\text{–}12}\) go to <code>setNPparameters_uTMDPDF</code>.</p>
+
+<h4>Collins–Soper kernel (TMDR)</h4>
+<p>Perturbative part and \(\mu_0(b)\) as in <a href="#np-model">ART25</a>, with \(b^*=b/\sqrt{1+b^2/B_{\rm NP}^2}\). The non-perturbative part is</p>
+\[
+\mathcal{D}_{\rm NP}(b)=D_\infty\big(1-s(b)\big)+c_1\,b^2\ln\frac{b^2}{b^2+B_{\rm NP}^2}\;s(b),\qquad
+s(b)=\frac{1}{\cosh(\kappa b)},\qquad \kappa=\sqrt{\frac{2c_0}{D_\infty}}.
+\]
+<p>Small b: \(\mathcal{D}_{\rm NP}\simeq c_0b^2+c_1b^2\ln(b^2/B_{\rm NP}^2)\). Large b: \(\mathcal{D}_{\rm NP}\to D_\infty\), approached exponentially, \(\sim e^{-\kappa b}\). Saturation scale \(\sqrt{D_\infty/c_0}=\sqrt2/\kappa\) (t22: 2.05 GeV<sup>−1</sup>). Code: <code>sech=1/cosh(sqrt(2*NPparam(2)/NPparam(4))*b)</code>, <code>DNP=NPparam(4)*(1-sech)+b*b*NPparam(3)*Log(b*b/(NPparam(1)**2+b*b))*sech</code>. Unlike ART25 there is no \(b^*\,b_{\rm SS}\) factor.</p>
+
+<h4>Unpolarized TMDPDF (uTMDPDF)</h4>
+<p>OPE part as in <a href="#np-model">ART25</a> (\(\mu_{\rm OPE}=C_0/b+5\) GeV, \(b^*_{\rm PDF}\) with \(e^{-0.04b^2}\); a = 0.04 kept by AV's decision of 2026-12-18). For the proton:</p>
+\[
+f^{\rm NP}_f(x,b)=\Big[\cosh\Big(\frac{w_f\,b}{\sqrt p}\Big)\Big]^{-p},\qquad p=\lambda_{10},
+\]
+\[
+\begin{aligned}
+w_u&=\lambda_1(1-x)^2+\lambda_2\,x(1-x)+\lambda_9\,x^2, & w_{\bar u}&=\lambda_1(1-x)^2+\lambda_5\,x(1-x)+\lambda_9\,x^2,\\
+w_d&=\lambda_3(1-x)^2+\lambda_4\,x(1-x)+\lambda_9\,x^2, & w_{\bar d}&=\lambda_3(1-x)^2+\lambda_6\,x(1-x)+\lambda_9\,x^2,\\
+w_{\rm sea}&=\lambda_7(1-x)^2+\lambda_8\,x(1-x)+\lambda_9\,x^2 &&(s,\bar s,c,\bar c,b,\bar b),
+\end{aligned}
+\]
+\[
+f^{\rm NP}_g=e^{-0.25b^2}.
+\]
+<ul>
+  <li>Bernstein basis in x: per flavour a small-x coefficient (u and ū share λ1, d and d̄ share λ3, sea λ7), a mid-x coefficient per flavour (λ2, λ4, λ5, λ6, λ8), and one common large-x coefficient λ9 (no factor 2 in the mid term).</li>
+  <li>b-shape: small b \(1-w^2b^2/2\) for every p; large b \(2^p e^{-\sqrt p\,wb}\). p = 1: sech(wb) (the ART25 shape); p → ∞: Gaussian \(e^{-w^2b^2/2}\).</li>
+  <li>If any \(w_f<0\), all quark \(f^{\rm NP}\) are replaced by \(e^{-10b^2}\) (penalty, as ART25). λ11, λ12 not used for the proton.</li>
+  <li>Relation to ART25 (λ5 = λ7 = 1): \(\lambda_s(1-x)+\lambda_Lx=\lambda_s(1-x)^2+(\lambda_s+\lambda_L)x(1-x)+\lambda_Lx^2\). ART25 ties each mid-x coefficient to the small- and large-x ones but keeps the large-x end flavour dependent; KPC27 frees the mid-x coefficient and makes the large-x end common. Neither model contains the other.</li>
+</ul>
+
+<h4 id="np-params-bern">Parameter table</h4>
+<table class="datatable">
+  <thead><tr><th>Fit</th><th>Code</th><th>Symbol</th><th>Meaning</th><th class="num">t22 (= t62)</th><th class="num">HESSE σ (t62)</th><th>Main setup (limits)</th></tr></thead>
+  <tbody>
+    <tr class="group"><td colspan="7">TMDR (<code>setNPparameters_TMDR</code>)</td></tr>
+    <tr><td>\(x_0\)</td><td>NPparam(1)</td><td>\(B_{\rm NP}\)</td><td>b* of the CS kernel; also in the log of \(\mathcal{D}_{\rm NP}\)</td><td class="num">1.5</td><td class="num">—</td><td>fixed (1.0, 2.5); AV 2026-12-20: 1.2 is better (t24: 1.186)</td></tr>
+    <tr><td>\(x_1\)</td><td>NPparam(2)</td><td>\(c_0\)</td><td>small-b \(b^2\) coefficient; sets κ</td><td class="num">0.05639</td><td class="num">0.0024</td><td>free (0.005, 0.3)</td></tr>
+    <tr><td>\(x_2\)</td><td>NPparam(3)</td><td>\(c_1\)</td><td>coefficient of \(b^2\ln(b^2/(b^2+B_{\rm NP}^2))\,s\)</td><td class="num">0.02442</td><td class="num">0.0013</td><td>free (−0.05, 0.2)</td></tr>
+    <tr><td>\(x_3\)</td><td>NPparam(4)</td><td>\(D_\infty\)</td><td>large-b value of \(\mathcal{D}_{\rm NP}\)</td><td class="num">0.2382</td><td class="num">0.030</td><td>free (0.005, 3)</td></tr>
+    <tr class="group"><td colspan="7">uTMDPDF (<code>setNPparameters_uTMDPDF</code>)</td></tr>
+    <tr><td>\(x_4\)</td><td>\(\lambda_1\)</td><td></td><td>\(w_u,w_{\bar u}\): \((1-x)^2\)</td><td class="num">0.7906</td><td class="num">0.067</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_5\)</td><td>\(\lambda_2\)</td><td></td><td>\(w_u\): \(x(1-x)\)</td><td class="num">0.0001</td><td class="num">— (limit)</td><td>free (0.0001, 100); on the lower limit at B<sub>NP</sub> = 1.5</td></tr>
+    <tr><td>\(x_6\)</td><td>\(\lambda_3\)</td><td></td><td>\(w_d,w_{\bar d}\): \((1-x)^2\)</td><td class="num">0.6644</td><td class="num">0.064</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_7\)</td><td>\(\lambda_4\)</td><td></td><td>\(w_d\): \(x(1-x)\)</td><td class="num">8.552</td><td class="num">0.63</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_8\)</td><td>\(\lambda_5\)</td><td></td><td>\(w_{\bar u}\): \(x(1-x)\)</td><td class="num">44.45</td><td class="num">4.4</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_9\)</td><td>\(\lambda_6\)</td><td></td><td>\(w_{\bar d}\): \(x(1-x)\)</td><td class="num">1.351</td><td class="num">0.34</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{10}\)</td><td>\(\lambda_7\)</td><td></td><td>\(w_{\rm sea}\): \((1-x)^2\)</td><td class="num">0.0322</td><td class="num">0.0056</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{11}\)</td><td>\(\lambda_8\)</td><td></td><td>\(w_{\rm sea}\): \(x(1-x)\)</td><td class="num">5.557</td><td class="num">1.4</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{12}\)</td><td>\(\lambda_9\)</td><td></td><td>all flavours: \(x^2\)</td><td class="num">1.015</td><td class="num">0.33</td><td>free (0.0001, 100)</td></tr>
+    <tr><td>\(x_{13}\)</td><td>\(\lambda_{10}\)</td><td>\(p\)</td><td>b-shape exponent (1 = sech, ∞ = Gaussian)</td><td class="num">1</td><td class="num">—</td><td>fixed (limits 0.25, 30 when free); AV 2026-12-20: p = 1</td></tr>
+    <tr><td>\(x_{14}\)</td><td>\(\lambda_{11}\)</td><td>—</td><td>not used for the proton</td><td class="num">0</td><td class="num">—</td><td>fixed</td></tr>
+    <tr><td>\(x_{15}\)</td><td>\(\lambda_{12}\)</td><td>—</td><td>not used (leftover 0.04)</td><td class="num">0.04</td><td class="num">—</td><td>fixed</td></tr>
+  </tbody>
+</table>
+<p>HESSE σ from iMinuit at the t22 minimum (<a href="stage-1-runs.html#wk-t62">t62</a>), data errors only; the PDF replica spread is 1–5× larger for the kernel parameters (<a href="stage-1-runs.html#wk-t61">block G</a>).</p>
+  </div>
+</details>
+
+<details class="notes-block" id="np-model">
+  <summary>NP model (ART25)</summary>
+  <div class="body">
+<p><i>Model used for t1–t15 (the kernel was changed for t16–t21 and the TMDPDF for t22 on; test model from t22 on: <a href="#np-model-bern">NP model (test: Bernstein x-form)</a>).</i></p>
+<p>The model compiled into harpy (<code>artemide/src/Model/TMDR_model.f90</code>, <code>uTMDPDF_model.f90</code>) was the ART25 model
+  (checked 2026-12-15 against <code>artemide/Models/ART25/Model</code>: identical except the I/O module and the gluon width,
+  \(e^{-0.25b^2}\) instead of \(e^{-0.5b^2}\)).
+  The fit vector is \(x_0\ldots x_{15}\): \(x_{0\text{–}3}\) go to <code>setNPparameters_TMDR</code>,
+  \(x_{4\text{–}15}=\lambda_{1\text{–}12}\) go to <code>setNPparameters_uTMDPDF</code>.</p>
+<p>Copies for tracking: <code>AV_notes/Models/&lt;model&gt;/</code>, one subfolder per model with its <code>TMDR_model.f90</code> and <code>uTMDPDF_model.f90</code>. <code>Models/ART25/</code> = the files used for t1–t14 (copied 2026-12-18 from artemide commit 26af912; see its README).</p>
+
+<h4>Collins–Soper kernel (TMDR)</h4>
+\[
+\mathcal{D}(\mu,b)=\mathcal{D}_{\rm pert}\big(\mu_0(b),b^*\big)+\int_{\mu_0(b)}^{\mu}\frac{d\mu'}{\mu'}\,\Gamma_{\rm cusp}(\mu')+\mathcal{D}_{\rm NP}(b),
+\]
+\[
+b^*=\frac{b}{\sqrt{1+b^2/B_{\rm NP}^2}},\qquad \mu_0(b)=\frac{C_0}{b^*},\qquad C_0=2e^{-\gamma_E},
+\]
+\[
+\mathcal{D}_{\rm NP}(b)=b^*\,b_{\rm SS}\Big[c_0+c_1\ln\frac{b^*}{B_{\rm NP}}\Big],\qquad
+b_{\rm SS}=\frac{b}{\big(1+b^6/20^6\big)^{1/6}}.
+\]
+<p>(\(b\) in GeV<sup>−1</sup>; \(\mu_0\) is capped at 1000 GeV. Convention: \(d\mathcal{D}/d\ln\mu=\Gamma_{\rm cusp}\).)</p>
+
+<h4>Unpolarized TMDPDF (uTMDPDF)</h4>
+<p>At the optimal point (ζ-prescription), for the proton:</p>
+\[
+F_f(x,b)=\big[C\otimes f\big](x,b^*_{\rm PDF};\mu_{\rm OPE})\;f^{\rm NP}_f(x,b),
+\]
+\[
+\mu_{\rm OPE}(b)=\frac{C_0}{b}+5\ \text{GeV},\qquad
+b^*_{\rm PDF}=b\,e^{-0.04b^2}+\big(1-e^{-0.04b^2}\big)\frac{C_0}{\mu_{\rm OPE}(b)},
+\]
+\[
+f^{\rm NP}_f(x,b)=\frac{1}{\cosh(w_f\,b)},\qquad
+\begin{aligned}
+w_u&=\lambda_1(1-x)^{\lambda_5}+\lambda_2\,x, & w_{\bar u}&=\lambda_1(1-x)+\lambda_6\,x,\\
+w_d&=\lambda_3(1-x)^{\lambda_7}+\lambda_4\,x, & w_{\bar d}&=\lambda_3(1-x)+\lambda_8\,x,\\
+w_{\rm sea}&=\lambda_9(1-x)+\lambda_{10}\,x &&(s,\bar s,c,\bar c,b,\bar b),
+\end{aligned}
+\]
+\[
+f^{\rm NP}_g=e^{-0.25b^2}.
+\]
+<p>If any \(w_f<0\), all quark \(f^{\rm NP}\) are replaced by \(e^{-10b^2}\) (a penalty that makes such points useless for the fit).
+  \(\lambda_{11},\lambda_{12}\) are not used for the proton. Note that \(\bar u\) shares \(\lambda_1\) with \(u\), and \(\bar d\) shares \(\lambda_3\) with \(d\).</p>
+
+<h4 id="np-params">Parameter table</h4>
+<table class="datatable">
+  <thead><tr><th>Fit</th><th>Code</th><th>Symbol</th><th>Meaning</th><th class="num">ART25 value</th><th>In <a href="stage-1-runs.html#run-preliminary">Run: preliminary</a></th></tr></thead>
+  <tbody>
+    <tr class="group"><td colspan="6">TMDR (<code>setNPparameters_TMDR</code>)</td></tr>
+    <tr><td>\(x_0\)</td><td>NPparam(1)</td><td>\(B_{\rm NP}\)</td><td>b* scale of the CS kernel (also in the log of \(\mathcal{D}_{\rm NP}\))</td><td class="num">1.5004</td><td>fixed (convention; correlated with \(c_0,c_1\))</td></tr>
+    <tr><td>\(x_1\)</td><td>NPparam(2)</td><td>\(c_0\)</td><td>\(\mathcal{D}_{\rm NP}\), coefficient of \(b^*b_{\rm SS}\)</td><td class="num">0.073018</td><td>free, limit (0.005, 0.11): larger values break the evolution guard at large b (see <a href="stage-1-runs.html#run-preliminary">Run: preliminary</a>, attempt 1)</td></tr>
+    <tr><td>\(x_2\)</td><td>NPparam(3)</td><td>\(c_1\)</td><td>\(\mathcal{D}_{\rm NP}\), coefficient of \(b^*b_{\rm SS}\ln(b^*/B_{\rm NP})\)</td><td class="num">0.038048</td><td>free</td></tr>
+    <tr><td>\(x_3\)</td><td>NPparam(4)</td><td>—</td><td>not used</td><td class="num">0</td><td>fixed (must be)</td></tr>
+    <tr class="group"><td colspan="6">uTMDPDF (<code>setNPparameters_uTMDPDF</code>)</td></tr>
+    <tr><td>\(x_4\)</td><td>\(\lambda_1\)</td><td></td><td>\(w_u,w_{\bar u}\): \((1-x)\) coefficient</td><td class="num">0.521462</td><td>free</td></tr>
+    <tr><td>\(x_5\)</td><td>\(\lambda_2\)</td><td></td><td>\(w_u\): \(x\) coefficient</td><td class="num">0.000206</td><td>free</td></tr>
+    <tr><td>\(x_6\)</td><td>\(\lambda_3\)</td><td></td><td>\(w_d,w_{\bar d}\): \((1-x)\) coefficient</td><td class="num">0.402948</td><td>free</td></tr>
+    <tr><td>\(x_7\)</td><td>\(\lambda_4\)</td><td></td><td>\(w_d\): \(x\) coefficient</td><td class="num">7.0219</td><td>free</td></tr>
+    <tr><td>\(x_8\)</td><td>\(\lambda_5\)</td><td></td><td>\(w_u\): exponent of \((1-x)\)</td><td class="num">1.0</td><td>fixed (as ART25 DY fit; freed in the old <code>ART25_KPC/DYonly-KPC-fit.py</code>)</td></tr>
+    <tr><td>\(x_9\)</td><td>\(\lambda_6\)</td><td></td><td>\(w_{\bar u}\): \(x\) coefficient</td><td class="num">20.4051</td><td>free</td></tr>
+    <tr><td>\(x_{10}\)</td><td>\(\lambda_7\)</td><td></td><td>\(w_d\): exponent of \((1-x)\)</td><td class="num">1.0</td><td>fixed (as \(x_8\))</td></tr>
+    <tr><td>\(x_{11}\)</td><td>\(\lambda_8\)</td><td></td><td>\(w_{\bar d}\): \(x\) coefficient</td><td class="num">0.000123</td><td>free</td></tr>
+    <tr><td>\(x_{12}\)</td><td>\(\lambda_9\)</td><td></td><td>\(w_{\rm sea}\): \((1-x)\) coefficient</td><td class="num">1.1037</td><td>free</td></tr>
+    <tr><td>\(x_{13}\)</td><td>\(\lambda_{10}\)</td><td></td><td>\(w_{\rm sea}\): \(x\) coefficient</td><td class="num">0.660734</td><td>free</td></tr>
+    <tr><td>\(x_{14}\)</td><td>\(\lambda_{11}\)</td><td>—</td><td>not used for the proton</td><td class="num">0</td><td>fixed (must be)</td></tr>
+    <tr><td>\(x_{15}\)</td><td>\(\lambda_{12}\)</td><td>—</td><td>not used (0.04 is a leftover of ART23's α; ART25 hardcodes \(e^{-0.04b^2}\) in \(b^*_{\rm PDF}\))</td><td class="num">0.04</td><td>fixed (must be)</td></tr>
+  </tbody>
+</table>
+  </div>
+</details>
+
+<h3 id="refs-to-cite">References to cite</h3>
+<p><b>DFO-LS</b>, if used for the final fits (so far it seems so, AV 2026-12-17; see <a href="stage-1-runs.html#run-minimizers">Run: old vs new minimizer</a>). Cite all three (AV, 2026-12-17):</p>
+<ol>
+  <li>C. Cartis, J. Fiala, B. Marteau and L. Roberts, <i>Improving the Flexibility and Robustness of Model-Based Derivative-Free Optimization Solvers</i>,
+    ACM Trans. Math. Softw. 45:3 (2019) 32, <a href="https://doi.org/10.1145/3338517">doi:10.1145/3338517</a> [<a href="https://arxiv.org/abs/1804.00154">arXiv:1804.00154</a>].</li>
+  <li>M. Hough and L. Roberts, <i>Model-Based Derivative-Free Methods for Convex-Constrained Optimization</i>,
+    SIAM J. Optim. 32:4 (2022) 2552, <a href="https://doi.org/10.1137/21M1460971">doi:10.1137/21M1460971</a> [<a href="https://arxiv.org/abs/2111.05443">arXiv:2111.05443</a>].</li>
+  <li>Y. Liu, K. H. Lam and L. Roberts, <i>Black-box Optimization Algorithms for Regularized Least-squares Problems</i>,
+    <a href="http://arxiv.org/abs/2407.14915">arXiv:2407.14915</a> (2024); published as <i>Regularized black-box optimization algorithms for least-squares problems</i>,
+    IMA J. Numer. Anal. (2025), <a href="https://doi.org/10.1093/imanum/draf093">doi:10.1093/imanum/draf093</a>.</li>
+</ol>
+<p class="empty">DFO-LS's own rule (package metadata, v1.6.5): always [1]; with constraints, including bounds, [1,2]; with a regularizer, [1,3].</p>
+
+</main>
+
+<script src="notebook.js"></script>
+</body>
+</html>

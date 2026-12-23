@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPC27 — Results overview</title>
+
+<!-- Formulas: MathJax 3. Inline $...$ or \(...\), display $$...$$ or \[...\].
+     Numbered equations: \begin{equation}\label{eq:name} ... \end{equation}, cite with \eqref{eq:name}.
+     Needs internet access the first time the page loads (CDN). -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath:  [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<link rel="stylesheet" href="notebook.css">
+</head>
+
+<body>
+<nav id="toc">
+  <div class="pagenav">
+  <h2>Pages</h2>
+  <ul class="pages">
+    <li><a href="index.html">About &amp; plan</a></li>
+    <li><a href="stage-1.html">Stage 1: Unpolarized DY</a></li>
+    <li style="padding-left:12px"><a href="stage-1-runs.html">Stage 1 runs</a></li>
+    <li><a href="stage-2.html">Stage 2: + DY angular coefficient A4 · baseline t89</a></li>
+    <li><a href="stage-3.html">Stage 3: + SIDIS</a></li>
+    <li><a href="stage-4.html">Stage 4+: Further extensions</a></li>
+    <li class="current"><a href="overview.html">Results overview</a></li>
+    <li><a href="notes.html">Notes &amp; formulas</a></li>
+    <li><a href="log.html">Log</a></li>
+  </ul>
+  </div>
+  <h2>Contents</h2>
+  <ul id="toc-list"></ul>
+  <div class="tools">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+</nav>
+
+<main><div class="pagenav">
+<h1>KPC27 — Results overview</h1>
+<p class="subtitle"><a href="index.html">KPC27 fit notebook</a> · Results overview</p>
+</div>
+
+<!-- ======================================================================= -->
+<h2 id="summary">Results overview</h2>
+<div id="benchmark" style="border-left:4px solid #2b7a3d;background:#f1f8f2;padding:0.4em 1em;margin:0.8em 0;">
+  <p><b>Stage 2 baseline from 2026-12-21: t89</b> (<a href="stage-2.html#s2-t89">Stage 2 fits</a>, DFO-LS; AV decision). Same model and setup as the Stage 1 baseline t65 (<a href="notes.html#np-model-art25r">ART25r</a>, B<sub>NP</sub> = 1.2, 11 free, KPC, MSHT20, large-x resummation), fitted to DY + A<sub>4</sub>. Compare every later test against it.</p>
+  <ul>
+    <li>Data: main DY list (691 pts, standard cut) + A<sub>4</sub> (8 sets, 33 pts: ATLAS 8 TeV Z <b>unregularised</b>, CMS 8/13 TeV Z, ATLAS 13 TeV W<sup>±</sup>); <b>724 pts, χ² = 696.40, χ²/N = 0.962</b>; DY 651.8/691, A<sub>4</sub> 44.6/33. Candidates: Stage 1 list 165 pts (A13-norm 62.1 /pt) + W A<sub>0</sub>/A<sub>2</sub> 8 pts (2.642).</li>
+    <li>Parameters: <code>[1.2, 0.0774868, 0.0282233, 0.236881, 0.655258, 0.330587, 0.614791, 5.53932, 44.5678, 0.83603, 0.0383789, 7.37422, 0, 1, 0, 0.04]</code>; scales <code>scale_full = [1, 0.0205, 0.01131, 0.1589, 0.3083, 0.884, 0.309, 8.593, 10, 1.29, 0.07307, 10, 1, 1, 1, 1]</code>. Within ~4% of t65 (Δχ² ≈ −0.1 on the same 724 pts); x8, x11 at the scale cap.</li>
+    <li>Fit script: <code>DY_only_fit.py</code> with one harpy call per residual (<code>setCALC = setA + setDYA_w + setFIT</code>, weight sets from <code>makeWeight</code>), ≈18 s/call; artemide v3.06 (W angular processes, simplified KPC kernels).</li>
+  </ul>
+  <details>
+    <summary>Stage 2 baseline t89: χ² per set (end-of-fit tables, 2026-12-21)</summary>
+    <table class="datatable">
+      <thead><tr><th>set</th><th class="num">N</th><th class="num">χ²/N</th><th class="num">χ²</th><th class="num">sys. shift %</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="5">Main DY (691 pts, χ² 651.8)</td></tr>
+        <tr><td>CDF1</td><td class="num">33</td><td class="num">0.720</td><td class="num">23.8</td><td class="num">8.1</td></tr>
+        <tr><td>CDF2</td><td class="num">45</td><td class="num">1.707</td><td class="num">76.8</td><td class="num">2.7</td></tr>
+        <tr><td>D01</td><td class="num">16</td><td class="num">0.664</td><td class="num">10.6</td><td class="num">0.0</td></tr>
+        <tr><td>D02</td><td class="num">9</td><td class="num">1.922</td><td class="num">17.3</td><td class="num">0.0</td></tr>
+        <tr><td>D02m</td><td class="num">4</td><td class="num">1.183</td><td class="num">4.7</td><td class="num">0.6</td></tr>
+        <tr><td>A8-46Q66</td><td class="num">5</td><td class="num">1.993</td><td class="num">10.0</td><td class="num">-3.2</td></tr>
+        <tr><td>A8-116Q150</td><td class="num">9</td><td class="num">0.422</td><td class="num">3.8</td><td class="num">0.5</td></tr>
+        <tr><td>A8_full_dy</td><td class="num">39</td><td class="num">1.904</td><td class="num">74.3</td><td class="num">1.2</td></tr>
+        <tr><td>CMS7</td><td class="num">8</td><td class="num">1.516</td><td class="num">12.1</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8</td><td class="num">8</td><td class="num">0.750</td><td class="num">6.0</td><td class="num">0.0</td></tr>
+        <tr><td>CMS13-00y04</td><td class="num">10</td><td class="num">2.126</td><td class="num">21.3</td><td class="num">-0.3</td></tr>
+        <tr><td>CMS13-04y08</td><td class="num">12</td><td class="num">0.730</td><td class="num">8.8</td><td class="num">0.2</td></tr>
+        <tr><td>CMS13-08y12</td><td class="num">13</td><td class="num">0.504</td><td class="num">6.6</td><td class="num">0.4</td></tr>
+        <tr><td>CMS13-12y16</td><td class="num">14</td><td class="num">0.387</td><td class="num">5.4</td><td class="num">1.1</td></tr>
+        <tr><td>CMS13-16y24</td><td class="num">15</td><td class="num">0.471</td><td class="num">7.1</td><td class="num">0.8</td></tr>
+        <tr><td>CMS13_dQ_106to170</td><td class="num">10</td><td class="num">1.162</td><td class="num">11.6</td><td class="num">-0.1</td></tr>
+        <tr><td>CMS13_dQ_170to350</td><td class="num">11</td><td class="num">0.411</td><td class="num">4.5</td><td class="num">0.1</td></tr>
+        <tr><td>CMS13_dQ_350to1000</td><td class="num">12</td><td class="num">0.679</td><td class="num">8.1</td><td class="num">-0.8</td></tr>
+        <tr><td>LHCb7</td><td class="num">10</td><td class="num">1.999</td><td class="num">20.0</td><td class="num">3.7</td></tr>
+        <tr><td>LHCb8</td><td class="num">9</td><td class="num">1.731</td><td class="num">15.6</td><td class="num">2.9</td></tr>
+        <tr><td>LHCb13_dy</td><td class="num">49</td><td class="num">1.172</td><td class="num">57.4</td><td class="num">3.7</td></tr>
+        <tr><td>LHCb5</td><td class="num">10</td><td class="num">1.721</td><td class="num">17.2</td><td class="num">6.2</td></tr>
+        <tr><td>A7_W-combined</td><td class="num">2</td><td class="num">3.379</td><td class="num">6.8</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8_W-electron</td><td class="num">2</td><td class="num">5.536</td><td class="num">11.1</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8_W-muon</td><td class="num">2</td><td class="num">2.111</td><td class="num">4.2</td><td class="num">0.0</td></tr>
+        <tr><td>PHE200</td><td class="num">3</td><td class="num">0.424</td><td class="num">1.3</td><td class="num">-6.0</td></tr>
+        <tr><td>STAR510</td><td class="num">11</td><td class="num">2.650</td><td class="num">29.1</td><td class="num">11.7</td></tr>
+        <tr><td>E288-200</td><td class="num">43</td><td class="num">0.381</td><td class="num">16.4</td><td class="num">34.3</td></tr>
+        <tr><td>E288-300</td><td class="num">53</td><td class="num">0.467</td><td class="num">24.8</td><td class="num">38.9</td></tr>
+        <tr><td>E288-400</td><td class="num">79</td><td class="num">0.644</td><td class="num">50.9</td><td class="num">40.9</td></tr>
+        <tr><td>E772</td><td class="num">35</td><td class="num">1.159</td><td class="num">40.6</td><td class="num">24.8</td></tr>
+        <tr><td>E605</td><td class="num">53</td><td class="num">0.398</td><td class="num">21.1</td><td class="num">42.1</td></tr>
+        <tr><td>E537-dQ</td><td class="num">57</td><td class="num">0.399</td><td class="num">22.7</td><td class="num">31.4</td></tr>
+        <tr class="group"><td colspan="5">A<sub>4</sub> (33 pts, χ² 44.6)</td></tr>
+        <tr><td>A8-A4-00y10</td><td class="num">7</td><td class="num">1.220</td><td class="num">8.5</td><td class="num">0.0</td></tr>
+        <tr><td>A8-A4-10y20</td><td class="num">7</td><td class="num">1.781</td><td class="num">12.5</td><td class="num">0.0</td></tr>
+        <tr><td>A8-A4-20y35</td><td class="num">7</td><td class="num">1.212</td><td class="num">8.5</td><td class="num">0.0</td></tr>
+        <tr><td>CMS13-A4</td><td class="num">4</td><td class="num">1.565</td><td class="num">6.3</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8-A4-00y10</td><td class="num">2</td><td class="num">0.842</td><td class="num">1.7</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8-A4-10y21</td><td class="num">2</td><td class="num">1.914</td><td class="num">3.8</td><td class="num">0.0</td></tr>
+        <tr><td>A13_Wp-A4</td><td class="num">2</td><td class="num">1.507</td><td class="num">3.0</td><td class="num">0.0</td></tr>
+        <tr><td>A13_Wm-A4</td><td class="num">2</td><td class="num">0.142</td><td class="num">0.3</td><td class="num">0.0</td></tr>
+        <tr class="group"><td colspan="5">Candidates (173 pts, χ² 629.9; not fitted)</td></tr>
+        <tr><td>A7-00y10</td><td class="num">5</td><td class="num">6.953</td><td class="num">34.8</td><td class="num">-0.1</td></tr>
+        <tr><td>A7-10y20</td><td class="num">5</td><td class="num">10.976</td><td class="num">54.9</td><td class="num">-0.1</td></tr>
+        <tr><td>A7-20y24</td><td class="num">8</td><td class="num">1.802</td><td class="num">14.4</td><td class="num">0.0</td></tr>
+        <tr><td>A8-00y04</td><td class="num">5</td><td class="num">6.187</td><td class="num">30.9</td><td class="num">0.4</td></tr>
+        <tr><td>A8-04y08</td><td class="num">5</td><td class="num">10.548</td><td class="num">52.7</td><td class="num">0.5</td></tr>
+        <tr><td>A8-08y12</td><td class="num">5</td><td class="num">5.994</td><td class="num">30.0</td><td class="num">0.7</td></tr>
+        <tr><td>A8-12y16</td><td class="num">5</td><td class="num">4.285</td><td class="num">21.4</td><td class="num">1.0</td></tr>
+        <tr><td>A8-16y20</td><td class="num">5</td><td class="num">2.436</td><td class="num">12.2</td><td class="num">1.9</td></tr>
+        <tr><td>A8-20y24</td><td class="num">5</td><td class="num">1.713</td><td class="num">8.6</td><td class="num">3.0</td></tr>
+        <tr><td>A7_W-electron</td><td class="num">2</td><td class="num">3.676</td><td class="num">7.4</td><td class="num">0.0</td></tr>
+        <tr><td>A7_W-muon</td><td class="num">2</td><td class="num">1.876</td><td class="num">3.8</td><td class="num">0.0</td></tr>
+        <tr><td>A13-norm</td><td class="num">5</td><td class="num">62.091</td><td class="num">310.5</td><td class="num">-0.0</td></tr>
+        <tr><td>E537-dxF</td><td class="num">108</td><td class="num">0.253</td><td class="num">27.3</td><td class="num">32.5</td></tr>
+        <tr><td>A13_Wp-A0</td><td class="num">2</td><td class="num">4.933</td><td class="num">9.9</td><td class="num">—</td></tr>
+        <tr><td>A13_Wm-A0</td><td class="num">2</td><td class="num">0.332</td><td class="num">0.7</td><td class="num">—</td></tr>
+        <tr><td>A13_Wp-A2</td><td class="num">2</td><td class="num">1.891</td><td class="num">3.8</td><td class="num">—</td></tr>
+        <tr><td>A13_Wm-A2</td><td class="num">2</td><td class="num">3.411</td><td class="num">6.8</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <p><i>Stage 1 baseline (2026-12-21):</i></p>
+  <p><b>Stage 1 baseline t65</b> (from 2026-12-21) (<a href="stage-1-runs.html#nt-t65">overnight queue</a>, DFO-LS; AV decision). Model <a href="notes.html#np-model-art25r">ART25r</a> (sech-switch CS kernel + ART25r widths, cosh<sup>−p</sup> with p = 1; a<sub>2</sub> removed from the model 2026-12-21, it was 0 at t65), B<sub>NP</sub> = 1.2, 11 free. Compare every later test against it.</p>
+  <ul>
+    <li>Data: main list of <code>DY_only_fit.py</code>, standard cut (δ &lt; 0.25, par = 0.5), 33 files, <b>691 pts, χ² = 652.25, χ²/N = 0.944</b>; core set (δ &lt; 0.15) 497 pts, χ² 464.72; candidates 165 pts, χ² 598.5 (A13-norm 59.5 /pt). Without A8_full_dy: 577.3 on 652 pts.</li>
+    <li>Parameters: <code>[1.2, 0.0776185, 0.0286204, 0.228418, 0.658882, 0.342487, 0.615768, 5.48631, 45.3501, 0.861241, 0.0396983, 7.65184, 0, 1, 0, 0.04]</code>; scales <code>scale_full = [1, 0.02062, 0.01133, 0.1566, 0.3076, 0.8814, 0.3085, 8.594, 10, 1.288, 0.07402, 10, 1, 1, 1, 1]</code>. Nothing on a limit; λ5, λ8 at the scale cap (10).</li>
+    <li>KPC, MSHT20_REP (central), large-x resummation on, INI <code>ART25_DY_KPC.atmde</code>; artemide model build 2026-12-20 15:10.</li>
+  </ul>
+    <details>
+    <summary>Baseline t65: χ² per set (AV's check with <code>DY_only_fit.py</code>, 2026-12-21)</summary>
+    <p>The t65 point evaluated by AV from <code>DY_only_fit.py</code> (2026-12-21): identical to the queue result (691 pts, χ²/N 0.944; candidates 3.627). Computed with the harpy build of 2026-12-20 15:10 (a<sub>2</sub> still in the code, at 0). Where it stands: fixed target well below 1 /pt but with 25–42% normalization shifts (E537-dxF among the candidates too); the worst sets are the W data (CMS8_W-electron 5.9, A7_W-combined 3.1, 2 pts each), STAR510 2.7 (shift 12%), CMS13-00y04 2.1, A8-46Q66 2.1, LHCb7/8/5 1.7–2.0 (shifts 3–6%), A8_full_dy 1.9, CDF2 1.7. Candidates: A13-norm 59.5 /pt and the A7/A8 central y-bins 6–11 /pt; forward y-bins (A7-20y24, A8-16y20, A8-20y24) 1.7–2.5.</p>
+    <table class="datatable">
+      <thead><tr><th>set</th><th class="num">N</th><th class="num">χ²/N</th><th class="num">χ²</th><th class="num">sys. shift %</th></tr></thead>
+      <tbody>
+        <tr><td>CDF1</td><td class="num">33</td><td class="num">0.722</td><td class="num">23.8</td><td class="num">8.1</td></tr>
+        <tr><td>CDF2</td><td class="num">45</td><td class="num">1.715</td><td class="num">77.2</td><td class="num">2.7</td></tr>
+        <tr><td>D01</td><td class="num">16</td><td class="num">0.665</td><td class="num">10.6</td><td class="num">0.0</td></tr>
+        <tr><td>D02</td><td class="num">9</td><td class="num">1.926</td><td class="num">17.3</td><td class="num">0.0</td></tr>
+        <tr><td>D02m</td><td class="num">4</td><td class="num">1.155</td><td class="num">4.6</td><td class="num">0.6</td></tr>
+        <tr><td>A8-46Q66</td><td class="num">5</td><td class="num">2.082</td><td class="num">10.4</td><td class="num">-3.3</td></tr>
+        <tr><td>A8-116Q150</td><td class="num">9</td><td class="num">0.421</td><td class="num">3.8</td><td class="num">0.5</td></tr>
+        <tr><td>A8_full_dy</td><td class="num">39</td><td class="num">1.922</td><td class="num">75.0</td><td class="num">1.2</td></tr>
+        <tr><td>CMS7</td><td class="num">8</td><td class="num">1.514</td><td class="num">12.1</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8</td><td class="num">8</td><td class="num">0.749</td><td class="num">6.0</td><td class="num">0.0</td></tr>
+        <tr><td>CMS13-00y04</td><td class="num">10</td><td class="num">2.120</td><td class="num">21.2</td><td class="num">-0.4</td></tr>
+        <tr><td>CMS13-04y08</td><td class="num">12</td><td class="num">0.723</td><td class="num">8.7</td><td class="num">0.1</td></tr>
+        <tr><td>CMS13-08y12</td><td class="num">13</td><td class="num">0.494</td><td class="num">6.4</td><td class="num">0.3</td></tr>
+        <tr><td>CMS13-12y16</td><td class="num">14</td><td class="num">0.391</td><td class="num">5.5</td><td class="num">1.0</td></tr>
+        <tr><td>CMS13-16y24</td><td class="num">15</td><td class="num">0.476</td><td class="num">7.1</td><td class="num">0.8</td></tr>
+        <tr><td>CMS13_dQ_106to170</td><td class="num">10</td><td class="num">1.178</td><td class="num">11.8</td><td class="num">-0.1</td></tr>
+        <tr><td>CMS13_dQ_170to350</td><td class="num">11</td><td class="num">0.410</td><td class="num">4.5</td><td class="num">0.1</td></tr>
+        <tr><td>CMS13_dQ_350to1000</td><td class="num">12</td><td class="num">0.678</td><td class="num">8.1</td><td class="num">-0.8</td></tr>
+        <tr><td>LHCb7</td><td class="num">10</td><td class="num">1.990</td><td class="num">19.9</td><td class="num">3.7</td></tr>
+        <tr><td>LHCb8</td><td class="num">9</td><td class="num">1.702</td><td class="num">15.3</td><td class="num">2.9</td></tr>
+        <tr><td>LHCb13_dy</td><td class="num">49</td><td class="num">1.165</td><td class="num">57.1</td><td class="num">3.7</td></tr>
+        <tr><td>LHCb5</td><td class="num">10</td><td class="num">1.721</td><td class="num">17.2</td><td class="num">6.2</td></tr>
+        <tr><td>PHE200</td><td class="num">3</td><td class="num">0.417</td><td class="num">1.3</td><td class="num">-5.8</td></tr>
+        <tr><td>STAR510</td><td class="num">11</td><td class="num">2.664</td><td class="num">29.3</td><td class="num">11.9</td></tr>
+        <tr><td>E288-200</td><td class="num">43</td><td class="num">0.377</td><td class="num">16.2</td><td class="num">34.6</td></tr>
+        <tr><td>E288-300</td><td class="num">53</td><td class="num">0.465</td><td class="num">24.6</td><td class="num">39.1</td></tr>
+        <tr><td>E288-400</td><td class="num">79</td><td class="num">0.636</td><td class="num">50.2</td><td class="num">41.1</td></tr>
+        <tr><td>E772</td><td class="num">35</td><td class="num">1.157</td><td class="num">40.5</td><td class="num">25.0</td></tr>
+        <tr><td>E605</td><td class="num">53</td><td class="num">0.396</td><td class="num">21.0</td><td class="num">42.2</td></tr>
+        <tr><td>E537-dQ</td><td class="num">57</td><td class="num">0.399</td><td class="num">22.7</td><td class="num">31.4</td></tr>
+        <tr><td>A7_W-combined</td><td class="num">2</td><td class="num">3.090</td><td class="num">6.2</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8_W-electron</td><td class="num">2</td><td class="num">5.916</td><td class="num">11.8</td><td class="num">0.0</td></tr>
+        <tr><td>CMS8_W-muon</td><td class="num">2</td><td class="num">2.256</td><td class="num">4.5</td><td class="num">0.0</td></tr>
+        <tr><td><b>Total</b></td><td class="num"><b>691</b></td><td class="num"><b>0.944</b></td><td class="num"><b>652.1</b></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>Candidates at t65:</p>
+    <table class="datatable">
+      <thead><tr><th>set</th><th class="num">N</th><th class="num">χ²/N</th><th class="num">χ²</th><th class="num">sys. shift %</th></tr></thead>
+      <tbody>
+        <tr><td>A7-00y10</td><td class="num">5</td><td class="num">6.994</td><td class="num">35.0</td><td class="num">-0.1</td></tr>
+        <tr><td>A7-10y20</td><td class="num">5</td><td class="num">11.167</td><td class="num">55.8</td><td class="num">-0.1</td></tr>
+        <tr><td>A7-20y24</td><td class="num">8</td><td class="num">1.819</td><td class="num">14.6</td><td class="num">0.0</td></tr>
+        <tr><td>A8-00y04</td><td class="num">5</td><td class="num">6.334</td><td class="num">31.7</td><td class="num">0.4</td></tr>
+        <tr><td>A8-04y08</td><td class="num">5</td><td class="num">10.554</td><td class="num">52.8</td><td class="num">0.5</td></tr>
+        <tr><td>A8-08y12</td><td class="num">5</td><td class="num">5.963</td><td class="num">29.8</td><td class="num">0.6</td></tr>
+        <tr><td>A8-12y16</td><td class="num">5</td><td class="num">4.475</td><td class="num">22.4</td><td class="num">1.0</td></tr>
+        <tr><td>A8-16y20</td><td class="num">5</td><td class="num">2.493</td><td class="num">12.5</td><td class="num">1.9</td></tr>
+        <tr><td>A8-20y24</td><td class="num">5</td><td class="num">1.738</td><td class="num">8.7</td><td class="num">3.0</td></tr>
+        <tr><td>A7_W-electron</td><td class="num">2</td><td class="num">3.421</td><td class="num">6.8</td><td class="num">0.0</td></tr>
+        <tr><td>A7_W-muon</td><td class="num">2</td><td class="num">1.677</td><td class="num">3.4</td><td class="num">0.0</td></tr>
+        <tr><td>A13-norm</td><td class="num">5</td><td class="num">59.531</td><td class="num">297.7</td><td class="num">-0.0</td></tr>
+        <tr><td>E537-dxF</td><td class="num">108</td><td class="num">0.254</td><td class="num">27.4</td><td class="num">32.4</td></tr>
+        <tr><td><b>Total</b></td><td class="num"><b>165</b></td><td class="num"><b>3.627</b></td><td class="num"><b>598.4</b></td><td></td></tr>
+      </tbody>
+    </table>
+  </details>
+  <p><i>Former benchmark (2026-12-17 to 2026-12-21):</i></p>
+  <p><b>Former benchmark t6</b> (<a href="stage-1-runs.html#run-main1">Run: main list (E537-dQ)</a>, DFO-LS, 2026-12-17; AV decision, replacing t5). Compare every later test against it.</p>
+  <ul>
+    <li>Data: main list of <code>DY_only_fit.py</code> (<code>setDY</code>), 33 files, <b>691 pts, χ² = 723.79, χ²/N = 1.047</b>; candidates 165 pts, χ²/N = 3.100.</li>
+    <li>Parameters: <code>[1.5004, 0.0713079, 0.0517122, 0, 0.503955, 0.0001, 0.586436, 7.04066, 1, 40.3916, 1, 0.754513, 0.723491, 0.0001, 0, 0.04]</code>; scales <code>scale_full = [1, 0.0105, 0.01856, 1, 0.3782, 1.255, 0.3227, 8.52, 1, 10, 1, 1.353, 0.7436, 10, 1, 1]</code>. λ<sub>2</sub>, λ<sub>10</sub> on the lower limit.</li>
+    <li>Data CSVs as of 2026-12-17 afternoon (LHCb5, A7_W, E537, D02m revised); INI as <a href="stage-1-runs.html#run-preliminary">Run: preliminary</a> (KPC); start ART25.</li>
+    <li>Former benchmark t5 (<a href="stage-1-runs.html#run-d02m">fitted with E537-dxF</a>, λ<sub>2</sub> = 0.147): 725.65 on the same 691 pts at its parameters.</li>
+  </ul>
+</div>
+<table class="datatable">
+  <thead><tr><th>Run</th><th>Minimizer</th><th class="num">N<sub>pt</sub></th><th class="num">χ²/N</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><a href="stage-1-runs.html#run-preliminary">preliminary</a></td><td>iMinuit</td><td class="num">659</td><td class="num">1.190</td><td>10 free; candidates (309 pts) 1.230 at fit result</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-minimizers">old vs new minimizer</a>: DFO-LS t1</td><td>DFO-LS (uncalibrated)</td><td class="num">659</td><td class="num">1.207</td><td>same setup as preliminary; 149 calls vs 1359; candidates 1.332; run 2026-12-16</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-minimizers">old vs new minimizer</a>: DFO-LS t2</td><td>DFO-LS (uncalibrated)</td><td class="num">659</td><td class="num">1.190</td><td>same minimum as iMinuit (χ² 783.88); 172 calls; λ<sub>1</sub>, λ<sub>8</sub>, λ<sub>10</sub> on lower limit</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-noA13">without A13-norm</a> (DFO-LS t3)</td><td>DFO-LS</td><td class="num">654</td><td class="num">1.080</td><td>same 654 pts with A13 in the fit: 1.154; A13-norm 59.2 at this minimum; λ<sub>2</sub>, λ<sub>10</sub> on lower limit</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-revised">revised data set</a> (DFO-LS t4)</td><td>DFO-LS</td><td class="num">687</td><td class="num">1.058</td><td>t3 + 3 CMS13_dQ high-Q sets; 74 calls; same minimum as t3 (common 654 pts: 705.9 vs 706.3); λ<sub>2</sub>, λ<sub>10</sub> on lower limit</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-d02m">+ E537-dxF, D02m (FSR)</a></td><td>DFO-LS</td><td class="num">742</td><td class="num">0.984</td><td>t5: t4 set − E537-dQ + E537-dxF + D02m; revised LHCb5, A7_W, E537, D02m CSVs; 88 calls from ART25; λ<sub>2</sub> 0.0001 → 0.147 ± 0.049, λ<sub>10</sub> still on lower limit; E537-dxF 0.254 but theory still negative at x<sub>F</sub> ≥ 0.7</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-largex">large-x off</a> (DFO-LS t7)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.030</td><td>INI _1 (large-x resummation off), ART25 start; χ² 711.62 vs 723.79 (t6, on); 109 calls; c<sub>0</sub> −9σ, λ<sub>8</sub> 0.76 → 0.26; λ<sub>2</sub>, λ<sub>10</sub> on lower limit; normalization shifts unchanged</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-main1">main list (E537-dQ)</a> (DFO-LS t6)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.047</td><td>new main script; 82 calls from ART25; χ² 723.79 vs 725.65 at t5 parameters; minimum = t4 again; λ<sub>2</sub>, λ<sub>10</sub> on lower limit; candidates 3.100 (165 pts)</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-symstart">symmetric start</a> (DFO-LS t8)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.048</td><td>t6 setup, start λ<sub>2</sub>=λ<sub>4</sub>=λ<sub>6</sub>=λ<sub>8</sub>=3.5; χ² 724.26 (t6 +0.47) at a <b>different point</b>: λ<sub>2</sub> 0 → 0.68, λ<sub>8</sub> 0.76 → limit, λ<sub>1</sub>, λ<sub>3</sub>, λ<sub>9</sub>, c<sub>1</sub> shift 9–17σ; λ<sub>4</sub> = 8.1 (asymmetry stays); E537-dQ shift 41%; reference for t9–t14</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-largex">large-x off, symmetric start</a> (DFO-LS t9)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.030</td><td>INI _1; χ² 711.62 = t7: same minimum from both starts</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-pdfs">PDF: MSHT20qed_nnlo</a> (t10)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.156</td><td>INI _2, symmetric start; +74.3 vs t8; λ<sub>4</sub>, λ<sub>8</sub> on limit, λ<sub>10</sub> = 12.7</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-pdfs">PDF: NNPDF40_nnlo_as_01180_1000</a> (t11)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.574</td><td>INI _3; +363.6 vs t8 (E288-400 +167, CDF2 +67); λ<sub>4</sub>, λ<sub>8</sub> on limit</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-pdfs">PDF: MSHT20xNNPDF40_NNLO</a> (t12)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.198</td><td>INI _4; +103.7 vs t8; λ<sub>4</sub>, λ<sub>8</sub> on limit</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-pdfs">PDF: CT18NNLO</a> (t13)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.216</td><td>INI _5; +116.0 vs t8; degenerate: λ<sub>3</sub>, λ<sub>4</sub>, λ<sub>8</sub>, λ<sub>9</sub> on limit (d NP switched off), spread 32.7</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-pdfs">PDF: HERAPDF20_NNLO_REP</a> (t14)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.299</td><td>INI _6; +173.2 vs t8; fixed-target shifts 60–80%; λ<sub>4</sub>, λ<sub>8</sub>, λ<sub>9</sub> on limit</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-tied">tied: λ<sub>2</sub>=λ<sub>4</sub>, λ<sub>6</sub>=λ<sub>8</sub></a> (DFO-LS t15)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.311</td><td>8 free, symmetric start; χ² 906.08 (+182 vs t6); λ<sub>1</sub>, λ<sub>3</sub>, λ<sub>10</sub> on limit (quark widths ∝ x); fixed-target shifts 75–96%; candidates 2.882 (A13-norm −140)</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-csC">CS kernel model C</a> (DFO-LS t16)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.964</td><td>ART25-csC, 11 free, symmetric start, 211 calls; χ² 665.97 (−57.8 vs t6); D<sub>∞</sub> = 0.230 ± 0.009, saturation ≈ 1.9 GeV<sup>−1</sup>; no parameter on a limit; sea λ<sub>9</sub> = 0.034, λ<sub>10</sub> = 6.7; candidates 3.803 (A13-norm, A7/A8 y-bins worse)</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-csSech">CS kernel sech switch</a> (DFO-LS t17)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.993</td><td>ART25-csSech, 11 free, 94 calls; χ² 685.88 (+20.0 vs t16, −37.9 vs t6); D<sub>∞</sub> = 0.057 (1.3σ above limit 0.05), κ = 1.5 GeV; λ<sub>10</sub> on limit, sea back to t6-like; candidates 2.770 (−171 vs t16)</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-csSech">CS kernel sech switch</a> (DFO-LS t18)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.969</td><td>ART25-csSech, D<sub>∞</sub> limit 0.005, 263 calls; χ² 669.91 (+4.1 vs t16, −16.0 vs t17); D<sub>∞</sub> = 0.216 ± 0.008, kernel = t16's to 0.01; no parameter on a limit; candidates 3.707</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-lp">LP instead of KPC</a> (DFO-LS t19)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.951</td><td>LP, sech kernel, 152 calls; χ² 657.48 (−12.4 vs t18); D<sub>∞</sub> = 0.252; λ<sub>10</sub> on limit (t17-type sea); collider shifts +2.5–5 points vs KPC; candidates 2.636</td></tr>
+    <tr><td><a href="stage-1-runs.html#smallb-bstar">OPE b* a = 0.02</a> (DFO-LS t20)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.011</td><td>sech kernel, KPC, a = 0.02; χ² 698.95 (+13.0 vs t17 in the same small-kernel valley, +29 vs t18); D<sub>∞</sub> = 0.040; λ<sub>10</sub> on limit; candidates 2.836</td></tr>
+    <tr><td><a href="stage-1-runs.html#smallb-bstar">OPE b* a = 0.08</a> (DFO-LS t21)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.973</td><td>sech kernel, KPC, a = 0.08, start t18; χ² 672.59 (+2.7 vs t18, same valley); D<sub>∞</sub> = 0.181; no parameter on a limit; candidates 2.960 (−123 vs t18, A13-norm 66.4 → 44.4 /pt)</td></tr>
+    <tr><td><a href="stage-1-runs.html#run-fnpKPC27">KPC27 f<sub>NP</sub>, p = 1</a> (DFO-LS t22)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.975</td><td>KPC27 f<sub>NP</sub> (Bernstein x-form, p = 1), sech kernel, 12 free, 168 calls; χ² 673.55 (+3.6 vs t18); D<sub>∞</sub> = 0.238; <b>λ<sub>2</sub> on limit</b>; candidates 4.577 (+143 vs t18, A13-norm 90/pt)</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t23">pfree</a> (t23)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.953</td><td>χ² 658.53 (-15.0 vs t22); λ8 on limit; candidates 1410</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t24">bnpfree</a> (t24)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.951</td><td>χ² 656.96 (-16.6 vs t22); candidates 686</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t25">LP</a> (t25)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.960</td><td>χ² 663.42 (-10.1 vs t22); λ8 on limit; candidates 439</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t26">pbnp</a> (t26)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.951</td><td>χ² 657.19 (-16.4 vs t22); candidates 728</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t27">ud_mid</a> (t27)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.031</td><td>χ² 712.44 (+38.9 vs t22); λ6 on limit; candidates 689</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t28">ubdb_mid</a> (t28)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.298</td><td>χ² 896.98 (+223.4 vs t22); λ2, λ4 on limit; candidates 798</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t29">qqbar_mid</a> (t29)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.294</td><td>χ² 894.35 (+220.8 vs t22); λ2, λ8 on limit; candidates 1591</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t30">ud_small</a> (t30)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.976</td><td>χ² 674.35 (+0.8 vs t22); candidates 711</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t31">univ_small</a> (t31)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.011</td><td>χ² 698.35 (+24.8 vs t22); candidates 563</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t32">flavourblind</a> (t32)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.792</td><td>χ² 1238.16 (+564.6 vs t22); candidates 1052</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t33">nolargex</a> (t33)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.984</td><td>χ² 680.08 (+6.5 vs t22); candidates 730</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t34">c1zero</a> (t34)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.020</td><td>χ² 705.07 (+31.5 vs t22); λ8 on limit; candidates 2145</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t35">dinf006</a> (t35)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.005</td><td>χ² 694.51 (+21.0 vs t22); candidates 600</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t36">dinf012</a> (t36)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.989</td><td>χ² 683.60 (+10.0 vs t22); candidates 538</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t37">start_t17</a> (t37)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.000</td><td>χ² 691.29 (+17.7 vs t22); λ8 on limit; candidates 443</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t38">collider</a> (t38)</td><td>DFO-LS</td><td class="num">368</td><td class="num">1.202</td><td>χ² 442.52; λ4, λ6, λ8 on limit; candidates 3110</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t39">plusA13</a> (t39)</td><td>DFO-LS</td><td class="num">696</td><td class="num">1.081</td><td>χ² 752.71; candidates 258</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t40">pluscand</a> (t40)</td><td>DFO-LS</td><td class="num">748</td><td class="num">1.205</td><td>χ² 901.18; candidates 179</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t63">cut_pure025</a> (t63)</td><td>DFO-LS</td><td class="num">744</td><td class="num">1.166</td><td>χ² 867.79; candidates 1148</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t64">cut_d020</a> (t64)</td><td>DFO-LS</td><td class="num">610</td><td class="num">0.907</td><td>χ² 553.06; λ8 on limit; candidates 1312</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t41">nolargexres</a> (t41)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.956</td><td>χ² 660.59 (-13.0 vs t22); λ2, λ8 on limit; candidates 1325</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t42">pdf_qed</a> (t42)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.984</td><td>χ² 679.80 (+6.2 vs t22); candidates 724</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t43">pdf_nnpdf</a> (t43)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.453</td><td>χ² 1003.92 (+330.4 vs t22); λ2 on limit; candidates 602</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t44">pdf_msht_nnpdf</a> (t44)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.036</td><td>χ² 715.59 (+42.0 vs t22); λ2, λ7 on limit; candidates 1725</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t45">pdf_ct18</a> (t45)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.968</td><td>χ² 668.88 (-4.7 vs t22); λ2 on limit; candidates 942</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t46">pdf_hera</a> (t46)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.181</td><td>χ² 816.12 (+142.6 vs t22); λ2, λ6 on limit; candidates 817</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t47">p05</a> (t47)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.953</td><td>χ² 658.59 (-15.0 vs t22); λ8 on limit; candidates 1415</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t48">p3</a> (t48)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.984</td><td>χ² 680.23 (+6.7 vs t22); candidates 596</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t49">p10</a> (t49)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.992</td><td>χ² 685.80 (+12.2 vs t22); candidates 560</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t50">LP_pfree</a> (t50)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.983</td><td>χ² 679.54 (+6.0 vs t22); <b>not converged</b> (RERUN suggested); above t25 by 16; candidates 661</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t51">LP_flavourblind</a> (t51)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.552</td><td>χ² 1072.50 (+398.9 vs t22); candidates 817</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t52">rep01</a> (t52)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.012</td><td>χ² 699.54 (+26.0 vs t22); λ2 on limit; candidates 1238</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t53">rep02</a> (t53)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.936</td><td>χ² 646.82 (-26.7 vs t22); candidates 869</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t54">rep03</a> (t54)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.970</td><td>χ² 670.53 (-3.0 vs t22); λ2 on limit; candidates 730</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t55">rep04</a> (t55)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.895</td><td>χ² 618.69 (-54.9 vs t22); λ2 on limit; candidates 1108</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t56">rep05</a> (t56)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.999</td><td>χ² 690.29 (+16.7 vs t22); λ2 on limit; candidates 1099</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t57">rep06</a> (t57)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.020</td><td>χ² 705.10 (+31.5 vs t22); candidates 1033</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t58">rep07</a> (t58)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.027</td><td>χ² 709.39 (+35.8 vs t22); λ2 on limit; candidates 920</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t59">rep08</a> (t59)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.019</td><td>χ² 704.04 (+30.5 vs t22); candidates 1001</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t60">rep09</a> (t60)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.886</td><td>χ² 612.31 (-61.2 vs t22); candidates 955</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t61">rep10</a> (t61)</td><td>DFO-LS</td><td class="num">691</td><td class="num">1.022</td><td>χ² 706.18 (+32.6 vs t22); λ2 on limit; candidates 845</td></tr>
+    <tr><td><a href="stage-1-runs.html#wk-t62">iminuit</a> (t62)</td><td>DFO-LS + iMinuit</td><td class="num">691</td><td class="num">0.975</td><td>χ² 673.55 (+0.0 vs t22); MIGRAD valid at the DFO-LS point (Δχ² −2·10<sup>−6</sup>); HESSE σ(D<sub>∞</sub>) 0.030; λ2 on limit; candidates 756</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t65">A1_B12</a> (t65)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.944</td><td>χ² 652.25; std +0.0, core +0.0 vs t65; D<sub>∞</sub> 0.228; candidates 598</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t66">A2_bnpfree</a> (t66)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.944</td><td>χ² 652.24; std -0.0, core -0.0 vs t65; D<sub>∞</sub> 0.231; candidates 599</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t67">B1_pfree</a> (t67)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.944</td><td>χ² 652.24; std -0.0, core -0.1 vs t65; D<sub>∞</sub> 0.228; candidates 594</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t68">B2_a2free</a> (t68)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.944</td><td>χ² 652.18; std -0.1, core -0.5 vs t65; D<sub>∞</sub> 0.227; candidates 589</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t69">B3_p_a2</a> (t69)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.941</td><td>χ² 650.49; std -1.8, core -4.3 vs t65; D<sub>∞</sub> 0.228; candidates 637; on limit x13=0.25</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t70">cFT0225</a> (t70)</td><td>DFO-LS</td><td class="num">665</td><td class="num">0.959</td><td>χ² 637.63; std +1.4, core -2.7 vs t65; D<sub>∞</sub> 0.257; candidates 639</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t71">cFT0200</a> (t71)</td><td>DFO-LS</td><td class="num">633</td><td class="num">0.970</td><td>χ² 613.73; std +6.0, core -9.2 vs t65; D<sub>∞</sub> 0.269; candidates 655</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t72">cFT0175</a> (t72)</td><td>DFO-LS</td><td class="num">598</td><td class="num">1.002</td><td>χ² 599.20; std +16.9, core -14.5 vs t65; D<sub>∞</sub> 0.271; candidates 652</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t73">cFT0150</a> (t73)</td><td>DFO-LS</td><td class="num">568</td><td class="num">1.021</td><td>χ² 579.77; std +45.3, core -19.0 vs t65; D<sub>∞</sub> 0.331; candidates 804</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t74">cFT0275</a> (t74)</td><td>DFO-LS</td><td class="num">720</td><td class="num">0.939</td><td>χ² 676.17; std +2.1, core +6.7 vs t65; D<sub>∞</sub> 0.207; candidates 582</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t75">cColl0200</a> (t75)</td><td>DFO-LS</td><td class="num">668</td><td class="num">0.900</td><td>χ² 601.02; std +1.6, core -6.3 vs t65; D<sub>∞</sub> 0.235; candidates 557</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t76">cColl0150</a> (t76)</td><td>DFO-LS</td><td class="num">620</td><td class="num">0.822</td><td>χ² 509.60; std +14.4, core -12.2 vs t65; D<sub>∞</sub> 0.175; candidates 528</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t77">noA8</a> (t77)</td><td>DFO-LS</td><td class="num">652</td><td class="num">0.841</td><td>χ² 548.13; std +129.8, core +161.4 vs t65; D<sub>∞</sub> 0.217; candidates 650</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t78">par025</a> (t78)</td><td>DFO-LS</td><td class="num">722</td><td class="num">1.062</td><td>χ² 766.80; std +11.7, core +17.1 vs t65; D<sub>∞</sub> 0.211; candidates 593</td></tr>
+    <tr><td><a href="stage-1-runs.html#nt-t79">par100</a> (t79)</td><td>DFO-LS</td><td class="num">655</td><td class="num">0.894</td><td>χ² 585.74; std +15.0, core +19.4 vs t65; D<sub>∞</sub> 0.355; candidates 1535; on limit x9=0.0001</td></tr>
+    <tr><td><a href="stage-1-runs.html#smallb-t80">muOPE+2</a> (t80)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.942</td><td>χ² 651.03 (−1.2 vs t65); candidates 501 (A13-norm 45.5 /pt); c<sub>0</sub> 0.0618, D<sub>∞</sub> 0.203</td></tr>
+    <tr><td><a href="stage-1-runs.html#smallb-t81">muOPE+8</a> (t81)</td><td>DFO-LS</td><td class="num">691</td><td class="num">0.942</td><td>χ² 650.58 (−1.7 vs t65); candidates 599; c<sub>0</sub> 0.0807, c<sub>1</sub> 0.0236, D<sub>∞</sub> 0.233</td></tr>
+    <tr><td><a href="stage-2.html#s2-t82">A4check@t65</a> (t82)</td><td>— (evaluation)</td><td class="num">33</td><td class="num">2.350</td><td>Stage 2 A<sub>4</sub> at t65: Z 74.2/29 (A8-A4 |y|&lt;2: 54.1/14), W 3.4/4; W A<sub>0</sub>/A<sub>2</sub> candidates 21.1/8</td></tr>
+    <tr><td><a href="stage-2.html#s2-t83">Wwindow@t65</a> (t83)</td><td>— (evaluation)</td><td class="num">691</td><td class="num">0.943</td><td>t65 with the W adaptive Q window: only W sets change (|Δχ²| ≤ 0.8 each), main −0.5</td></tr>
+    <tr><td><a href="stage-2.html#s2-t84">kernels@t65</a> (t84)</td><td>— (evaluation)</td><td class="num">691</td><td class="num">0.943</td><td>simplified ff kernels: all sets identical to t83 (A<sub>4</sub> 2.349, W A<sub>0</sub> 2.633)</td></tr>
+    <tr><td><a href="stage-2.html#s2-t85">A2fast@t65</a> (t85)</td><td>— (evaluation)</td><td class="num">8</td><td class="num">2.642</td><td>W A<sub>0</sub>/A<sub>2</sub> candidates with simplified kernels: 1.6 s (was minutes); values as t82</td></tr>
+    <tr><td><a href="stage-2.html#s2-t86">DY+A4</a> (t86)</td><td>DFO-LS</td><td class="num">724</td><td class="num">1.005</td><td>first Stage 2 fit: Δχ² −1.4 vs t65 (A<sub>4</sub> −2.6, DY +1.3); A<sub>4</sub> barely constrains</td></tr>
+    <tr><td><a href="stage-2.html#s2-t87">DY+A0A2A4</a> (t87)</td><td>DFO-LS</td><td class="num">732</td><td class="num">1.023</td><td>t86 + W A<sub>0</sub>, A<sub>2</sub>: = t86 + 21.1 (8 × 2.642); parameters unchanged, no pull</td></tr>
+    <tr><td><a href="stage-2.html#s2-t88">A4unreg@t65</a> (t88)</td><td>— (evaluation)</td><td class="num">33</td><td class="num">1.357</td><td>A<sub>4</sub> with unregularised ATLAS 8: A8-A4 4.09/3.65/1.17 → 1.22/1.80/1.22; _reg reproduce old values</td></tr>
+    <tr><td><a href="stage-2.html#s2-t89">DY+A4unreg</a> (t89)</td><td>DFO-LS</td><td class="num">724</td><td class="num">0.962</td><td>unregularised ATLAS 8 A<sub>4</sub>: Δχ² ≈ −0.1 vs t65, A<sub>4</sub> 1.350; parameters ≤4% from t65</td></tr>
+    <tr><td><a href="stage-3.html#s3-t90">SIDIS-input</a> (t90)</td><td>evaluation</td><td class="num">192</td><td class="num">20.68</td><td>Stage 3 start: HERMES vmsub at t65 PDF/CS + default FF; pions 23–52, kaons 3–8; candidates (COMPASS + no-vmsub) 13.02/582</td></tr>
+    <tr><td><a href="stage-3.html#s3-t91">H-widths</a> (t91)</td><td>DFO-LS</td><td class="num">192</td><td class="num">4.078</td><td>first SIDIS fit, FF widths only (DY/CS at t89): λ1 0.104, λ5 0.130; SIDIS candidates 4.617</td></tr>
+        <tr><td><a href="stage-3.html#s3-t92">C-widths</a> (t92)</td><td>DFO-LS</td><td class="num">390</td><td class="num">3.916</td><td>COMPASS, widths only: λ1 0.172, λ5 0.209; h<sup>+</sup>/h<sup>−</sup> 4.27/3.56, shifts 25/23%; HERMES no-vmsub (cand.) 7.38</td></tr>
+        <tr><td><a href="stage-3.html#s3-t93">CH-widths</a> (t93)</td><td>DFO-LS</td><td class="num">582</td><td class="num">4.199</td><td>COMPASS + HERMES, widths only: λ1 0.121, λ5 0.165; HERMES 4.29, COMPASS 4.16 (shifts 20/19%)</td></tr>
+        <tr><td><a href="stage-3.html#s3-t94">H-poly</a> (t94)</td><td>DFO-LS</td><td class="num">192</td><td class="num">3.549</td><td>HERMES, λ1–λ10: <b>λ7 = 10 on the upper limit</b>, scale check RERUN; local minimum (the t96 point gives HERMES 2.58); COMPASS at this point 41.3, shifts −33/−51%</td></tr>
+        <tr><td><a href="stage-3.html#s3-t95">C-poly</a> (t95)</td><td>DFO-LS</td><td class="num">390</td><td class="num">2.033</td><td>COMPASS, λ1–λ10: h<sup>+</sup>/h<sup>−</sup> 2.26/1.81, shifts 6/5%; λ3, λ4, λ7, λ10 = 0 (lower limit); scale check RERUN; HERMES no-vmsub (cand.) 6.84</td></tr>
+        <tr><td><a href="stage-3.html#s3-t96">CH-poly</a> (t96)</td><td>DFO-LS</td><td class="num">582</td><td class="num">2.353</td><td>COMPASS + HERMES, λ1–λ10: HERMES 2.58, COMPASS 2.24 (shifts 0.2/0.4%); λ1 0.570, λ5 0.584; λ3, λ4, λ7, λ10 = 0 (lower limit); scales consistent</td></tr>
+        <tr><td><a href="stage-3.html#s3-t97">H-M0</a> (t97)</td><td>DFO-LS</td><td class="num">192</td><td class="num">3.602</td><td>first regular FF model <a href="notes.html#np-model-ff-m0">FF-M0</a>, HERMES: λ<sub>a</sub> = 0 (limit) for π and K, λ<sub>b</sub> 0.156/0.183, i.e. sech(λ<sub>b</sub>(1−z)b/z); Δχ² −92 vs t91; with F<sub>UU,L</sub> (eval.) 3.14</td></tr>
+        <tr><td><a href="stage-3.html#s3-t98">H-M0-FUUL</a> (t98)</td><td>DFO-LS</td><td class="num">192</td><td class="num">3.007</td><td>FF-M0 with F<sub>UU,L</sub> in the fit (2041), HERMES: Δχ² −114 vs t97; λ<sub>a</sub> ≈ 0, λ<sub>b</sub> 0.177/0.202; HERMES at this point with 2001: 3.71</td></tr>
+        <tr><td><a href="stage-3.html#s3-t99">H-M0-FUUL-bs02</a> (t99)</td><td>DFO-LS</td><td class="num">192</td><td class="num">5.048</td><td>as t98 with OPE change (b* freeze at C<sub>0</sub>z/μ<sub>OPE</sub>, c = 0.2): Δχ² +392 vs t98; pions 408 → 814, kaons 169 → 155; λ<sub>a</sub> = 0 (π, K), λ<sub>b</sub> 0.162/0.210</td></tr>
+        <tr><td><a href="stage-3.html#s3-t100">H-M0-LP</a> (t100)</td><td>DFO-LS</td><td class="num">192</td><td class="num">4.679</td><td>theory ladder LP rung (FF-M0, HERMES, 2001): Δχ² +207 vs KPC (t97); ladder LP 4.68 → KPC 3.60 → +F<sub>UU,L</sub> 3.01; λ<sub>a</sub> = 0, λ<sub>b</sub> 0.148/0.193</td></tr>
+        <tr><td><a href="stage-3.html#s3-t101">H-M0-FUUL-M</a> (t101)</td><td>DFO-LS</td><td class="num">192</td><td class="num">2.564</td><td>KPC + F<sub>UU,L</sub> + masses (target and product): Δχ² −85 vs t98, mostly pions; K λ<sub>a</sub> = 0.091 (first off the limit); COMPASS prediction 2001 3.99, 2041 4.77</td></tr>
+        <tr><td><a href="stage-3.html#s3-t102">H-M1</a> (t102)</td><td>DFO-LS</td><td class="num">192</td><td class="num">2.542</td><td>flavour step FF-M1, setup as t101: Δχ² −4.3 for +3 parameters (not significant); π fav/unfav 0.208/0.192; K s̄ unconstrained; K const traded for wider u→K</td></tr>
+        <tr><td><a href="stage-3.html#s3-t103">H-M2</a> (t103)</td><td>DFO-LS</td><td class="num">192</td><td class="num">2.551</td><td>flavour blind FF-M2, sech<sup>p</sup> with w = λ(1−z)<sup>β</sup>/z; stopped by AV at call 271: −2.6 vs t101 for +2 parameters; π β 1.02, p 1.29; K β 0.12, p 24.7 undetermined (Gaussian limit)</td></tr>
+        <tr><td><a href="stage-3.html#s3-t104">H-M1-im</a> (t104)</td><td>iMinuit</td><td class="num">192</td><td class="num">2.542</td><td>iMinuit check on FF-M1 from a shifted start: same minimum as t102 (Δχ² +0.008, parameters within 0.1σ); 245 calls vs 54 (DFO-LS); K const ↔ K u ρ = −0.92; π fav−unfav 1.7σ</td></tr>
+        <tr><td><a href="stage-3.html#s3-t105">H-M0-DSSpi</a> (t105)</td><td>DFO-LS</td><td class="num">192</td><td class="num">4.401</td><td>as t101 with pion FF DSS22 NNLO (kaons MAPFF10): +353 vs t101; π<sup>+</sup> ≈ 13% under data (both targets), π<sup>−</sup> fine after a 39% wider pion profile; MAPFF stays the better pion set</td></tr>
+        <tr><td><a href="stage-3.html#s3-kpc-precision">KPC precision</a> (test)</td><td>evaluation</td><td class="num">—</td><td class="num">running</td><td>fast vs exact TMDF_KPC integration at the t101 point (DY, A4, HERMES, COMPASS)</td></tr>
+        <tr><td><a href="stage-3.html#s3-resid-t101">Residuals t101</a> (check)</td><td>evaluation</td><td class="num">192</td><td class="num">—</td><td>no p<sub>T</sub> trend; large-z low-Q excess (42% of χ² in 24 pts); deuteron 10–20% above proton; K<sup>−</sup> low everywhere</td></tr>
+        <tr><td><a href="stage-3.html#s3-fuul-check">F<sub>UU,L</sub> share</a> (check)</td><td>evaluation</td><td class="num">192</td><td class="num">—</td><td>at the t97 point: ε F<sub>UU,L</sub>/F<sub>UU,T</sub> median 7.5%, rising ≈ linearly with q<sub>T</sub>/Q (broadens); <b>16 K<sup>−</sup> points (z &gt; 0.5) with negative F<sub>UU,T</sub> prediction</b></td></tr>
+        <tr><td><a href="stage-3.html#s3-kminus-check">K<sup>−</sup> negativity</a> (check)</td><td>evaluation</td><td class="num">—</td><td class="num">—</td><td>origin: NNLO/N3LO matching of the unfavoured kaon TMDFF (u→K<sup>−</sup>) at z ≳ 0.55, b ≳ 1 GeV<sup>−1</sup>; LO/NLO positive; collinear FFs positive at μ<sub>OPE</sub> ≥ 5 GeV; also b-growth of all large-z TMDFFs</td></tr>
+  </tbody>
+</table>
+
+</main>
+
+<script src="notebook.js"></script>
+</body>
+</html>

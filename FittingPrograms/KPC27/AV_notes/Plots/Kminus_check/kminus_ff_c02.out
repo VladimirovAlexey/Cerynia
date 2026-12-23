@@ -1,0 +1,298 @@
+ aTMDe_setup: Reading setup file ...
+        path:[33m/data/arTeMiDe_Repository/Cerynia/FittingPrograms/KPC27/INI/ART25_SIDIS_KPC.atmde[0m
+ [32;1maTMDe_setup: constants-file loaded sucessfully.[0m
+ aTMDe_setup: Creating setup file ...
+ aTMDe_setup: Constans file is made.
+ artemide.control: initialization file is read. Initialization of modules ... 
+ --------------------------------------------- 
+ artemide.QCDinput: initialization started ... 
+[33m----- Loading Alpha_s from MSHT20_REP[0m
+ AlphaS_Qs values parsed succesfully
+ AlphaS_Vals values parsed succesfully
+AlphaS prepared with Effective LambdaQCD =   0.329125
+[33m----- Alpha_s from MSHT20_REP loaded. [0m[34m[ arXiv:2012.04684][0m
+[33m----- Loading PDF from MSHT20_REP[0m
+ Info-file for MSHT20_REP parsed successfully
+ MSHT20_RE.reader: replica    0 of MSHT20_REP loaded.
+[33m----- PDF MSHT20_REP loaded. [0m[34m[ arXiv:2012.04684][0m
+[33m----- Loading PDF from MAPFF10NNLOPIp_extended[0m
+ [31mUnknown entry in LHAPDF-info file :SetType[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :ThresholdUp[0m ... ignore
+ Info-file for MAPFF10NNLOPIp_extended parsed successfully
+ MAPFF10NN.reader: replica    0 of MAPFF10NNLOPIp_extended loaded.
+[33m----- PDF MAPFF10NNLOPIp_extended loaded. [0m[34m[ arXiv:xxxx.xxxxx][0m
+[33m----- Loading PDF from MAPFF10NNLOKAp_extended[0m
+ [31mUnknown entry in LHAPDF-info file :SetType[0m ... ignore
+ [31mUnknown entry in LHAPDF-info file :ThresholdUp[0m ... ignore
+ Info-file for MAPFF10NNLOKAp_extended parsed successfully
+ MAPFF10NN.reader: replica    0 of MAPFF10NNLOKAp_extended loaded.
+[33m----- PDF MAPFF10NNLOKAp_extended loaded. [0m[34m[ arXiv:xxxx.xxxxx][0m
+ [32m----- arTeMiDe.QCDinput v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.EWinput: initialization started ... 
+ [32m----- arTeMiDe.EWinput v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDPDFv3.06: initialization started ... 
+ Initialization of tables for Hankel transform over grid is done for uTMDPDF
+ [36m>>>  The model for uTMDPDF for ART23   <<<[0m
+ [32m----- arTeMiDe.uTMDPDF_model : .... initialized[0m
+ uTMDPDF: Ogata tables (transformation order    0) are prepared
+ TMDR Order set: N4LO
+ [36m>>>  The model for TMD evolution is ART23. Please, cite [1907.10356]&[2305.????]   <<<[0m
+ [32m----- arTeMiDe.TMDR v3.04: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDPDF_OPE v3.00: initialization started ... 
+ uTMDPDF_OPE Order set: N3LO
+ uTMDPDF_OPE Large-X order set: N3LO
+ [32m----- arTeMiDe.uTMDPDF_OPE v3.00: .... initialized[0m
+  
+ [32m----- arTeMiDe.uTMDPDF v3.06: .... initialized[0m
+  
+ --------------------------------------------- 
+ artemide.uTMDFF v3.06: initialization started ... 
+ Initialization of tables for Hankel transform over grid is done for uTMDFF
+ [36m>>>  The model for uTMDFF is SV19. Please, cite [1912.06532]   <<<[0m
+ [32m----- arTeMiDe.uTMDFF_model : .... initialized[0m
+ uTMDFF : Ogata tables (transformation order    0) are prepared
+ --------------------------------------------- 
+ artemide.uTMDFF_OPE v3.00: initialization started ... 
+ uTMDFF_OPE Order set: N3LO
+ uTMDFF_OPE Large-X order set: N3LO
+ [32m----- arTeMiDe.uTMDFF_OPE v3.00: .... initialized[0m
+  
+ [32m----- arTeMiDe.uTMDFF v3.06: .... initialized[0m
+  
+ TMDF   : Ogata tables (transformation order    0) are prepared
+ [32m----- arTeMiDe.TMDF v3.04: .... initialized[0m
+  
+     artemide.TMDX_DY: parallel evaluation of cross-sections is to be used
+     artemide.TMDX_DY: number of threads for parallel evaluation is set to           16
+ .. initializing TMDX_DY_bin (from TMDX-DY)
+ .. initializing TMDX_DY_point (from TMDX-DY-bin)
+     artemide.TMDX_DY: the used order is N4LO
+ [36m    artemide.TMDX_DY: using TMD factorization with KPC[0m
+ [36m                      Please, cite [2307.13054][0m
+ .. initializing TMDF (from TMDX-DY-1pt)
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+ [31m--   TMDF_KPC is in the approximate integration mode  --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m--   INTEGRATION_MODE in TMDF_KPC.f90, and recompile  --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMDF-KPC v3.06: .... initialized[0m
+  
+ [32m----- arTeMiDe.TMD_DY_1pt v3.05: .... initialized[0m
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+ [31m--   TMDX_DY is in the approximate integration mode   --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m-- INTEGRATION_MODE in TMDX_DY_bin.f90, and recompile --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMD_DY_bin v3.05: .... initialized[0m
+ [32m----- arTeMiDe.TMD_DY v3.05: .... initialized[0m
+     artemide.TMDX_SIDIS: parallel evaluation of cross-sections is to be used
+     artemide.TMDX_SIDIS: number of threads for parallel evaluation is set to           16
+ .. initializing TMDX_SIDIS_bin (from TMDX-SIDIS)
+ .. initializing TMDX_SIDIS_point (from TMDX-SIDIS-bin)
+     artemide.TMDX-SIDIS-1pt: the used order is N4LO
+ [36m    artemide.TMDX-SIDIS-1pt: using TMD factorization with KPC[0m
+ [36m                      Please, cite [2307.13054][0m
+ [32m----- arTeMiDe.TMDX-SIDIS-1pt v3.05: .... initialized[0m
+ [31m--------------------------------------------------------[0m
+ [31m----------------------  WARNING!  ----------------------[0m
+ [31m-- TMDX_SIDIS is in the approximate integration mode  --[0m
+ [31m--            Faster, but lower precision.            --[0m
+ [31m--    Switch to default version by changing flag      --[0m
+ [31m-- INTEGRATION_MODE in TMDX_SIDIS_bin.f90, recompile  --[0m
+ [31m--------------------------------------------------------[0m
+ [32m----- arTeMiDe.TMD_SIDIS v3.05: .... initialized[0m
+ [32m----- arTeMiDe.TMD_SIDIS v3.05: .... initialized[0m
+  artemide.control: Total number of NP parameters:          28
+artemide.control: set scale variations (c1,c2,c3,c4)= ( 1.00 1.00 1.00 1.00)
+ [33muTMDPDF: c4-variation is ignored. c4= 1.000000000    [0m
+ [33muTMDFF: c4-variation is ignored. c4= 1.000000000    [0m
+ [33mTMDR: c1-variation is ignored. c1= 1.000000000    [0m
+ TMDX_DY: c2 scale reset:   1.0000000000000000     
+ TMDX-SIDIS-1pt: scale variation constant c2 reset:   1.0000000000000000     
+ [32;1m artemide.control: initialization done.[0m
+
+=== 1) collinear FF z*D(z,mu) used by uTMDFF, hadron 2 (K+) and 1 (pi+)
+-- K+  mu = 1.0
+   z           sbar        ubar        dbar           g           d           u           s
+   0.22   1.171e+00   1.092e-01   6.570e-01   8.494e-01   6.563e-01   3.162e-01   1.089e-01
+   0.30   1.305e+00   5.102e-02   3.456e-01   2.045e-01   3.453e-01   2.967e-01   5.086e-02
+   0.40   1.074e+00   2.086e-02   8.174e-02   2.826e-02   8.164e-02   2.226e-01   2.080e-02
+   0.50   7.559e-01  -1.158e-04  -1.168e-03  -3.106e-02  -1.203e-03   1.503e-01  -1.375e-04
+   0.55   6.105e-01  -7.644e-03  -1.304e-02  -4.204e-02  -1.306e-02   1.196e-01  -7.657e-03
+   0.60   4.789e-01  -1.268e-02  -1.669e-02  -3.898e-02  -1.670e-02   9.358e-02  -1.268e-02
+   0.65   3.618e-01  -1.508e-02  -1.652e-02  -2.060e-02  -1.653e-02   7.226e-02  -1.509e-02
+   0.70   2.596e-01  -1.509e-02  -1.486e-02   9.773e-03  -1.486e-02   5.526e-02  -1.509e-02
+   0.75   1.737e-01  -1.315e-02  -1.248e-02   4.688e-02  -1.248e-02   4.185e-02  -1.315e-02
+-- K+  mu = 2.0
+   z           sbar        ubar        dbar           g           d           u           s
+   0.22   1.379e+00   1.384e-01   5.840e-01   5.109e-01   5.839e-01   3.859e-01   1.383e-01
+   0.30   1.251e+00   5.847e-02   2.527e-01   1.401e-01   2.526e-01   2.928e-01   5.844e-02
+   0.40   9.012e-01   2.482e-02   5.653e-02   4.140e-02   5.651e-02   1.975e-01   2.480e-02
+   0.50   5.771e-01   7.482e-03   5.279e-03   2.524e-02   5.272e-03   1.260e-01   7.478e-03
+   0.55   4.453e-01   2.459e-03  -8.306e-04   2.998e-02  -8.340e-04   9.873e-02   2.457e-03
+   0.60   3.332e-01  -5.897e-04  -2.440e-03   3.947e-02  -2.441e-03   7.640e-02  -5.908e-04
+   0.65   2.395e-01  -2.067e-03  -2.405e-03   5.051e-02  -2.406e-03   5.831e-02  -2.067e-03
+   0.70   1.630e-01  -2.396e-03  -1.977e-03   5.985e-02  -1.977e-03   4.370e-02  -2.397e-03
+   0.75   1.032e-01  -1.981e-03  -1.446e-03   6.501e-02  -1.446e-03   3.183e-02  -1.981e-03
+-- K+  mu = 3.0
+   z           sbar        ubar        dbar           g           d           u           s
+   0.22   1.415e+00   1.443e-01   5.479e-01   4.350e-01   5.478e-01   3.989e-01   1.443e-01
+   0.30   1.208e+00   6.153e-02   2.246e-01   1.354e-01   2.245e-01   2.875e-01   6.152e-02
+   0.40   8.304e-01   2.675e-02   5.092e-02   5.381e-02   5.092e-02   1.870e-01   2.674e-02
+   0.50   5.127e-01   9.722e-03   7.550e-03   4.097e-02   7.548e-03   1.162e-01   9.721e-03
+   0.55   3.884e-01   4.896e-03   2.280e-03   4.359e-02   2.278e-03   9.002e-02   4.895e-03
+   0.60   2.850e-01   1.885e-03   5.790e-04   4.823e-02   5.784e-04   6.881e-02   1.885e-03
+   0.65   2.006e-01   2.449e-04   1.303e-04   5.232e-02   1.301e-04   5.175e-02   2.447e-04
+   0.70   1.336e-01  -4.288e-04  -3.606e-06   5.385e-02  -3.715e-06   3.806e-02  -4.288e-04
+   0.75   8.258e-02  -4.859e-04  -4.610e-06   5.170e-02  -4.651e-06   2.705e-02  -4.859e-04
+-- pi+  mu = 1.0
+   z           sbar        ubar        dbar           g           d           u           s
+   0.22   2.914e+00   1.658e+00  -1.827e-01  -2.362e+00   1.658e+00   1.811e+00   2.914e+00
+   0.30   9.431e-01   5.981e-01   8.335e-01   9.931e-01   5.981e-01   1.127e+00   9.433e-01
+   0.40   3.746e-01   2.672e-01   5.397e-01   8.102e-01   2.673e-01   6.209e-01   3.747e-01
+   0.50   1.631e-01   1.520e-01   1.573e-01   4.606e-01   1.520e-01   3.329e-01   1.631e-01
+   0.55   1.045e-01   1.159e-01   5.841e-02   3.514e-01   1.159e-01   2.490e-01   1.045e-01
+   0.60   6.646e-02   8.858e-02   6.884e-03   3.425e-01   8.858e-02   1.900e-01   6.647e-02
+   0.65   4.326e-02   6.904e-02  -1.215e-02   3.965e-01   6.904e-02   1.492e-01   4.326e-02
+   0.70   2.847e-02   5.458e-02  -1.156e-02   4.098e-01   5.458e-02   1.200e-01   2.848e-02
+   0.75   1.820e-02   4.244e-02  -3.048e-03   3.512e-01   4.244e-02   9.657e-02   1.821e-02
+-- pi+  mu = 2.0
+   z           sbar        ubar        dbar           g           d           u           s
+   0.22   2.481e+00   1.580e+00   6.048e-01   6.604e-01   1.580e+00   1.913e+00   2.481e+00
+   0.30   9.028e-01   6.753e-01   9.239e-01   1.185e+00   6.753e-01   1.137e+00   9.029e-01
+   0.40   3.675e-01   3.078e-01   4.529e-01   6.567e-01   3.078e-01   5.738e-01   3.676e-01
+   0.50   1.604e-01   1.651e-01   1.357e-01   3.912e-01   1.651e-01   2.976e-01   1.604e-01
+   0.55   1.054e-01   1.218e-01   6.387e-02   3.238e-01   1.218e-01   2.189e-01   1.054e-01
+   0.60   6.883e-02   8.928e-02   2.688e-02   2.832e-01   8.928e-02   1.628e-01   6.883e-02
+   0.65   4.421e-02   6.466e-02   1.116e-02   2.415e-01   6.466e-02   1.217e-01   4.421e-02
+   0.70   2.733e-02   4.582e-02   7.037e-03   1.851e-01   4.583e-02   9.082e-02   2.733e-02
+   0.75   1.599e-02   3.129e-02   7.577e-03   1.235e-01   3.129e-02   6.653e-02   1.599e-02
+-- pi+  mu = 3.0
+   z           sbar        ubar        dbar           g           d           u           s
+   0.22   2.333e+00   1.551e+00   8.139e-01   1.184e+00   1.551e+00   1.923e+00   2.333e+00
+   0.30   8.627e-01   6.711e-01   9.056e-01   1.116e+00   6.711e-01   1.101e+00   8.627e-01
+   0.40   3.475e-01   3.019e-01   4.101e-01   5.773e-01   3.019e-01   5.382e-01   3.475e-01
+   0.50   1.488e-01   1.569e-01   1.218e-01   3.356e-01   1.569e-01   2.735e-01   1.488e-01
+   0.55   9.691e-02   1.136e-01   5.906e-02   2.701e-01   1.136e-01   1.987e-01   9.691e-02
+   0.60   6.240e-02   8.139e-02   2.689e-02   2.216e-01   8.139e-02   1.455e-01   6.240e-02
+   0.65   3.926e-02   5.739e-02   1.287e-02   1.736e-01   5.739e-02   1.067e-01   3.926e-02
+   0.70   2.366e-02   3.944e-02   8.502e-03   1.227e-01   3.944e-02   7.769e-02   2.366e-02
+   0.75   1.351e-02   2.604e-02   7.976e-03   7.641e-02   2.604e-02   5.531e-02   1.351e-02
+
+=== 2) optimal TMDFF in b-space, K+ (ubar = u->K-, sbar = s->K-, u = favoured)
+-- z = 0.3
+   b            ubar        sbar           u        dbar
+    0.01   6.281e-01   9.417e+00   2.405e+00   1.314e+00
+    0.05   6.318e-01   1.037e+01   2.578e+00   1.571e+00
+    0.10   6.048e-01   1.077e+01   2.624e+00   1.707e+00
+    0.20   5.427e-01   1.108e+01   2.624e+00   1.861e+00
+    0.30   4.845e-01   1.119e+01   2.590e+00   1.963e+00
+    0.50   3.872e-01   1.117e+01   2.498e+00   2.105e+00
+    0.70   3.132e-01   1.099e+01   2.399e+00   2.197e+00
+    1.00   2.374e-01   1.056e+01   2.251e+00   2.256e+00
+    1.50   1.755e-01   9.547e+00   2.001e+00   2.147e+00
+    2.00   1.603e-01   8.323e+00   1.751e+00   1.841e+00
+    3.00   1.822e-01   5.886e+00   1.297e+00   1.136e+00
+    4.00   1.824e-01   3.916e+00   9.187e-01   6.638e-01
+    6.00   9.498e-02   1.621e+00   3.992e-01   2.502e-01
+-- z = 0.55
+   b            ubar        sbar           u        dbar
+    0.01   1.834e-02   5.701e-01   1.531e-01   1.627e-02
+    0.05   2.106e-02   7.414e-01   1.913e-01   1.757e-02
+    0.10   2.127e-02   8.457e-01   2.125e-01   1.680e-02
+    0.20   1.957e-02   9.784e-01   2.372e-01   1.369e-02
+    0.30   1.701e-02   1.074e+00   2.532e-01   1.003e-02
+    0.50   1.169e-02   1.218e+00   2.756e-01   2.937e-03
+    0.70   7.100e-03   1.327e+00   2.914e-01  -3.041e-03
+    1.00   2.154e-03   1.443e+00   3.077e-01  -9.510e-03
+    1.50  -1.619e-03   1.519e+00   3.173e-01  -1.437e-02
+    2.00  -1.355e-03   1.467e+00   3.074e-01  -1.358e-02
+    3.00   6.406e-03   1.175e+00   2.591e-01  -2.436e-03
+    4.00   1.416e-02   8.899e-01   2.104e-01   8.452e-03
+    6.00   1.451e-02   6.170e-01   1.534e-01   1.112e-02
+-- z = 0.65
+   b            ubar        sbar           u        dbar
+    0.01   4.194e-03   1.732e-01   5.325e-02   4.683e-03
+    0.05   4.955e-03   2.415e-01   7.091e-02   5.374e-03
+    0.10   4.965e-03   2.861e-01   8.162e-02   5.288e-03
+    0.20   4.234e-03   3.465e-01   9.501e-02   4.367e-03
+    0.30   3.127e-03   3.924e-01   1.044e-01   3.073e-03
+    0.50   6.771e-04   4.656e-01   1.183e-01   2.502e-04
+    0.70  -1.581e-03   5.237e-01   1.287e-01  -2.360e-03
+    1.00  -4.189e-03   5.894e-01   1.401e-01  -5.422e-03
+    1.50  -6.325e-03   6.406e-01   1.486e-01  -7.961e-03
+    2.00  -6.150e-03   6.238e-01   1.451e-01  -7.692e-03
+    3.00  -1.713e-03   4.892e-01   1.205e-01  -2.388e-03
+    4.00   2.611e-03   3.630e-01   9.634e-02   2.564e-03
+    6.00   3.910e-03   2.679e-01   7.487e-02   4.117e-03
+-- z = 0.7
+   b            ubar        sbar           u        dbar
+    0.01   1.941e-03   8.915e-02   3.044e-02   2.493e-03
+    0.05   2.318e-03   1.291e-01   4.206e-02   2.977e-03
+    0.10   2.303e-03   1.561e-01   4.941e-02   3.013e-03
+    0.20   1.850e-03   1.938e-01   5.896e-02   2.606e-03
+    0.30   1.160e-03   2.233e-01   6.589e-02   1.934e-03
+    0.50  -4.188e-04   2.713e-01   7.646e-02   3.589e-04
+    0.70  -1.926e-03   3.105e-01   8.459e-02  -1.167e-03
+    1.00  -3.730e-03   3.558e-01   9.365e-02  -3.015e-03
+    1.50  -5.269e-03   3.927e-01   1.007e-01  -4.606e-03
+    2.00  -5.160e-03   3.832e-01   9.857e-02  -4.493e-03
+    3.00  -2.067e-03   2.951e-01   8.047e-02  -1.328e-03
+    4.00   8.508e-04   2.148e-01   6.307e-02   1.589e-03
+    6.00   1.827e-03   1.605e-01   4.955e-02   2.494e-03
+
+=== 3) optimal TMDFF in kT-space, K+
+-- z = 0.3
+   kT           ubar        sbar           u        dbar
+    0.05   7.357e-01   1.726e+01   3.995e+00   3.091e+00
+    0.10   6.778e-01   1.622e+01   3.742e+00   2.926e+00
+    0.20   4.958e-01   1.291e+01   2.937e+00   2.397e+00
+    0.30   3.059e-01   9.325e+00   2.074e+00   1.815e+00
+    0.50   6.840e-02   4.298e+00   8.894e-01   9.568e-01
+    0.70  -7.196e-03   1.891e+00   3.578e-01   4.884e-01
+    1.00  -6.703e-03   5.149e-01   9.390e-02   1.506e-01
+    1.50   1.712e-02   4.591e-02   2.424e-02  -1.524e-02
+    2.00   1.197e-02   3.900e-03   1.101e-02  -2.660e-02
+-- z = 0.55
+   kT           ubar        sbar           u        dbar
+    0.05   1.959e-01   9.623e+00   2.344e+00   1.394e-01
+    0.10   1.375e-01   7.137e+00   1.726e+00   9.471e-02
+    0.20   2.618e-02   2.363e+00   5.408e-01   9.759e-03
+    0.30  -1.855e-03   1.067e+00   2.224e-01  -1.086e-02
+    0.50  -1.162e-02   3.395e-01   5.324e-02  -1.576e-02
+    0.70  -7.433e-03   1.676e-01   2.356e-02  -9.664e-03
+    1.00  -1.758e-03   2.871e-03  -2.338e-03  -1.992e-03
+    1.50   1.517e-03  -5.478e-02  -9.343e-03   2.117e-03
+    2.00   7.170e-04  -3.039e-02  -5.190e-03   1.053e-03
+-- z = 0.65
+   kT           ubar        sbar           u        dbar
+    0.05   7.317e-02   5.862e+00   1.615e+00   7.613e-02
+    0.10   4.344e-02   3.830e+00   1.047e+00   4.482e-02
+    0.20  -4.907e-03   5.010e-01   1.169e-01  -6.075e-03
+    0.30  -6.063e-03   3.511e-01   7.692e-02  -7.219e-03
+    0.50  -6.777e-03   9.485e-02   1.103e-02  -7.752e-03
+    0.70  -3.997e-03   5.174e-02   5.404e-03  -4.581e-03
+    1.00  -9.928e-04  -1.623e-02  -6.106e-03  -1.128e-03
+    1.50   7.018e-04  -3.856e-02  -8.495e-03   8.229e-04
+    2.00   3.405e-04  -2.280e-02  -5.020e-03   4.241e-04
+-- z = 0.7
+   kT           ubar        sbar           u        dbar
+    0.05   3.955e-02   4.134e+00   1.261e+00   5.599e-02
+    0.10   2.133e-02   2.542e+00   7.691e-01   3.116e-02
+    0.20  -6.373e-03   9.968e-02   1.547e-02  -6.674e-03
+    0.30  -4.382e-03   2.185e-01   5.343e-02  -4.130e-03
+    0.50  -4.571e-03   4.027e-02   2.146e-03  -4.883e-03
+    0.70  -2.709e-03   2.074e-02   3.356e-04  -2.906e-03
+    1.00  -6.832e-04  -1.775e-02  -6.580e-03  -8.097e-04
+    1.50   4.656e-04  -2.985e-02  -7.653e-03   4.115e-04
+    2.00   2.364e-04  -1.818e-02  -4.644e-03   2.069e-04

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPC27 — Stage 1 — Unpolarized DY</title>
+
+<!-- Formulas: MathJax 3. Inline $...$ or \(...\), display $$...$$ or \[...\].
+     Numbered equations: \begin{equation}\label{eq:name} ... \end{equation}, cite with \eqref{eq:name}.
+     Needs internet access the first time the page loads (CDN). -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath:  [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'ams'
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<link rel="stylesheet" href="notebook.css">
+</head>
+
+<body>
+<nav id="toc">
+  <div class="pagenav">
+  <h2>Pages</h2>
+  <ul class="pages">
+    <li><a href="index.html">About &amp; plan</a></li>
+    <li class="current"><a href="stage-1.html">Stage 1: Unpolarized DY</a></li>
+    <li style="padding-left:12px"><a href="stage-1-runs.html">Stage 1 runs</a></li>
+    <li><a href="stage-2.html">Stage 2: + DY angular coefficient A4 · baseline t89</a></li>
+    <li><a href="stage-3.html">Stage 3: + SIDIS</a></li>
+    <li><a href="stage-4.html">Stage 4+: Further extensions</a></li>
+    <li><a href="overview.html">Results overview</a></li>
+    <li><a href="notes.html">Notes &amp; formulas</a></li>
+    <li><a href="log.html">Log</a></li>
+  </ul>
+  </div>
+  <h2>Contents</h2>
+  <ul id="toc-list"></ul>
+  <div class="tools">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+  </div>
+</nav>
+
+<main><div class="pagenav">
+<h1>KPC27 — Stage 1 — Unpolarized DY</h1>
+<p class="subtitle"><a href="index.html">KPC27 fit notebook</a> · Stage 1 — Unpolarized DY</p>
+</div>
+
+<details class="stage" id="stage-1" open>
+  <summary><span class="badge done">done</span> Stage 1 — Unpolarized DY</summary>
+  <div class="body">
+    <details class="section">
+      <summary>Data revision</summary>
+      <div class="body">
+        <details id="stage-1-data" open>
+          <summary><span class="badge running">in progress</span> Unpolarized DY data <span class="date">2026-12-15</span></summary>
+          <div class="body">
+            <p>Compared: the bibliography synopsis (<code>/data/WorkingFiles/TMD/Bibliography/TMD_data_core_papers.html</code>,
+              group "Unpolarized cross sections", 33 papers) against <code>DataLib/DY</code> and <code>DataLib/DY_W</code>.
+              Starting point: the DY list of ART23/ART25 (36 files incl. 2 W sets, identical in both, copied into the KPC27 scripts).</p>
+
+            <h4 id="dy-data-table">DataLib DY data sets</h4>
+            <p><b>N<sub>TMD</sub>/N</b> = points passing the ART25 DY cut function (as in <code>cutFuncDY</code> of the KPC27 scripts: roughly
+              $q_T/Q&lt;0.25$, Υ region removed) / all points in the file.
+              Ranges in the kinematics column are read from the files: Q and q<sub>T</sub> in GeV.
+              Fixed-target "y" fields: rapidity for E288, x<sub>F</sub> for E605, E772, E537.</p>
+            <p>
+              <span class="badge done">included</span> 33 files, 742 pts (<code>theData_preliminary</code> of <code>DY_only_fit_t1.py</code>, 2026-12-17: the 654 pts of the no-A13 run + 33 pts of the 3 CMS13_dQ high-Q sets; then E537-dQ (57) replaced by E537-dxF (108); then D02m (4) added; then E537-dxF swapped back to E537-dQ: <b>33 files, 691 pts</b>) · <a href="overview.html#benchmark">benchmark: t5</a> ·
+              <span class="badge running">in process</span> 1 measurement not yet in DataLib (ATLAS 2404.06204) ·
+              <span class="badge planned">pending decision</span> ·
+              <span class="badge failed">excluded</span>
+            </p>
+
+            <table class="datatable">
+              <thead>
+                <tr><th>Data set</th><th class="num">N<sub>TMD</sub>/N</th><th>Kinematics</th><th>Decision</th><th>Comments</th></tr>
+              </thead>
+              <tbody>
+                <tr class="group"><td colspan="5">Fixed target, proton beam</td></tr>
+                <tr><td><code>E288-200</code></td><td class="num">43/89</td><td>p+Cu, √s=19.4 GeV, Q=4–11, y=0.1–0.7</td><td><span class="badge done">included</span></td><td>PRD 23 (1981) 604. Nuclear target.</td></tr>
+                <tr><td><code>E288-300</code></td><td class="num">53/118</td><td>p+Cu, √s=23.7 GeV, Q=4–12, y=−0.09–0.51</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+                <tr><td><code>E288-400</code></td><td class="num">79/177</td><td>p+Cu, √s=27.4 GeV, Q=5–14, y=−0.27–0.33</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+                <tr><td><code>E605</code></td><td class="num">53/74</td><td>p+Cu, √s=38.8 GeV, Q=7–18, x<sub>F</sub>=−0.1–0.2</td><td><span class="badge done">included</span></td><td>PRD 43 (1991) 2815. Υ bin removed by the cut.</td></tr>
+                <tr><td><code>E772</code></td><td class="num">35/91</td><td>p+D, √s=38.8 GeV, Q=5–15, x<sub>F</sub>=0.1–0.3</td><td><span class="badge done">included</span></td><td>PRD 50 (1994) 3038 + erratum. Bins with Q&lt;10 removed by the cut ("seem broken").</td></tr>
+
+                <tr class="group"><td colspan="5">Fixed target, antiproton beam</td></tr>
+                <tr><td><code>E537-dQ</code></td><td class="num">57/137</td><td>p̄+W, √s=15.3 GeV, Q=4–9, x<sub>F</sub>=−0.1–1, Q-differential</td><td><span class="badge done">included</span></td><td><b>Final decision (AV, 2026-12-17, evening):</b> E537-dQ in <code>theData_preliminary</code>, E537-dxF to the candidates. Reason: the Poisson toy test (E537-dxF row) — the dxF points scatter far less than their counting errors (χ² not trustworthy), dQ passes; and dxF's constraint on λ<sub>2</sub> turned out weak in t5. Earlier the same day: replaced by <code>E537-dxF</code> for the run t5. PRD 38 (1988) 1377. Missed earlier: the p̄ beam probes proton TMDs, but no proton fit has used it. Nuclear target (W).
+                  <b>Inspected 2026-12-17 (AV_notes).</b> Source: HEPData record 23243, Table 2, d²σ/dM dp<sub>T</sub>² [nb/nucleon/GeV³], 10 Q bins 4–9 GeV, p<sub>T</sub>² bins of 0.5 GeV²; only stat-type errors, normErr 8% (old parsing).
+                  <b>Parser issue (xF window):</b> the parser integrates the theory over −0.1&lt;x<sub>F</sub>&lt;1.0, but the data equal the <code>E537-dxF</code> table integrated over <b>0&lt;x<sub>F</sub>&lt;1</b>: Σ<sub>Q</sub> vs Σ<sub>xF≥0</sub> agree to 1.003 overall (0.96–1.02 in the first p<sub>T</sub>² bins); including the −0.1–0 slice gives 1.31, from 0.1 gives 0.74. Not corrected (definition: AV's call).
+                  <b>Confirmed by the paper</b> (scan from INSPIRE's electronic version, read 2026-12-17): p. 1389, "dσ/dx<sub>F</sub> (all p<sub>T</sub> and 4&lt;M&lt;9 GeV/c²) and dσ/dM (all p<sub>T</sub> and x<sub>F</sub>&gt;0)"; the integrated cross section is also quoted "for x<sub>F</sub>&gt;0". The HEPData tables are the paper's Table III (values checked).
+                  Normalization in the paper (Sec. V.C, Table IV): cross sections per average nucleon (40% p, 60% n) assuming A<sup>1</sup>; overall systematic 8% ("conservative"), plus a separate ±11% from the A-dependence (α known to ±2%), plus "less than 10%" relative systematic between extreme values of the variables in the differential cross sections. Only the 8% is in normErr.
+                  Test at t4 (theory with x<sub>F</sub> 0–1, in memory only): χ² 33.0 → 29.8 (uncorrelated 31.5 → 22.6, normalization penalty 1.5 → 7.2); Σth/Σdata 0.87 → 0.68.
+                  Fit behaviour as parsed: χ²/N 0.58–0.73 in all runs, shift +6…+10%.
+                  Reference in parser/CSV reads "Phys.Rev.D 93 (1988) 1377": should be 38.
+                  <b>Corrected 2026-12-17</b> (AV's go, <code>DY/E537.py</code>): x<sub>F</sub> window 0–1 for dQ, normErr [0.08, 0.11] for both E537 sets, reference PRD 38, inspection note in the docstring. Re-run: dQ changed only in y_min, y_avg and thFactor (×1/1.1); dxF data unchanged; both headers now normErr 0.08,0.11. Runs up to t4 used the old dQ window and normErr.</td></tr>
+                <tr><td><code>E537-dxF</code></td><td class="num">108/154</td><td>same, x<sub>F</sub>-differential</td><td><span class="badge planned">candidate</span></td><td><b>Final decision (AV, 2026-12-17, evening):</b> moved to the candidates; E537-dQ back in the main list (see the statistics test below). Earlier the same day (used in t5): in <code>theData_preliminary</code> instead of E537-dQ. Reason (AV): the p̄ data matter for the flavour decomposition and x-dependence, which the Q projection integrates away; Q-dependence is covered by other data. Supported by the large-x test below (it is the set that constrains λ<sub>2</sub>). Same events as <code>E537-dQ</code> (another projection): use at most one of the two.
+                  <b>Inspected 2026-12-17 (AV_notes).</b> HEPData record 23243, Table 3, d²σ/dx<sub>F</sub>dp<sub>T</sub>² [nb/nucleon/GeV²], 4&lt;Q&lt;9 GeV, 11 x<sub>F</sub> bins −0.1…1.0. Parser windows consistent with the table.
+                  Fit behaviour (candidate, not fitted): χ²/N 0.39–0.54 in all runs, but shift +28…+30% against the 8% normErr. At t4: χ² 41.9 = 29.3 + 12.6 (normalization penalty); Σth/Σdata = 0.62, roughly flat in x<sub>F</sub> (0.56–0.73 for x<sub>F</sub>&lt;0.6).
+                  <b>Theory negative at large x<sub>F</sub>:</b> Σth/Σdata = 0.34, −0.02, −0.36 in the x<sub>F</sub> bins 0.6–0.7, 0.7–0.8, 0.8–0.9 (data there ≈0 with large errors, so χ² hardly sees it). Relevant for the large-x run.
+                  <b>Test 2026-12-17 (AV question: can the fit make the theory positive?)</b> Theory for the 108 dxF points at t4 with λ<sub>2</sub> (the u-quark width at x→1, <i>w<sub>u</sub></i>(x→1)=λ<sub>2</sub>; the p̄'s ū is the proton's u) varied, other parameters fixed:
+                  KPC at t4: negative theory in 39 points (2 per x<sub>F</sub> bin at the highest p<sub>T</sub>², most points for x<sub>F</sub>≥0.7); λ<sub>2</sub>=1: 6 negative (x<sub>F</sub>≥0.8 only); λ<sub>2</sub>=5: none. LP (ART25_main) at t4: 19 negative; λ<sub>2</sub>=1: none.
+                  So the negativity is not a KPC artefact: with λ<sub>2</sub> on its lower limit (t3, t4) the u-quark NP factor 1/cosh(w b) gives no large-b suppression as x→1, and the b-space profile transforms into an oscillating, partly negative q<sub>T</sub> spectrum. The NP parameters can cure it, and λ<sub>2</sub> is currently unconstrained by the fitted data: E537-dxF at large x<sub>F</sub> is the set that sees it.
+                  Caveat: at fixed λ's, raising λ<sub>2</sub> lowers the theory at mid x<sub>F</sub> (χ² 31.8 → 48 at λ<sub>2</sub>=1, KPC), so the outcome needs a real fit.
+                  <b>Statistics test 2026-12-17 (AV: is χ²/N = 0.25 trustworthy?)</b> The errors are pure counting errors: the implied event counts (xSec/err)² are integers (1, 2, 3, 4, 6, 8, 12, …), median ≈ 1 event per bin, 392 events in the 108 fitted bins (44 bins are zero). Poisson toys around the t5 theory (after shifts), with the same error rule (√n, one-event error for zero bins): expected uncorrelated χ² 69 (16–84%: 53–85), observed 20.9, P &lt; 0.001. The deficit is uniform: χ² 1.2–4.1 against 8–10 expected per x<sub>F</sub> bin for every bin from −0.1 to 0.5. So the points scatter about 1.8× less than their own Poisson errors allow: the central values look smoothed (or are correlated), and the χ² of this set is not a valid goodness-of-fit measure. Same test for E537-dQ (57 pts, 277 events, not fitted): observed 17.5, expected 30 (21–39), P = 0.07, compatible.
+                  With the dQ xF window corrected (row above) both projections agree: theory ≈30–40% below the E537 normalization (≈4σ of the 8% normErr); as parsed, dQ hides most of this.</td></tr>
+
+                <tr class="group"><td colspan="5">RHIC</td></tr>
+                <tr><td><code>PHE200</code></td><td class="num">3/12</td><td>pp, √s=200 GeV, Q=4.8–8.2, 1.2&lt;|y|&lt;2.2</td><td><span class="badge done">included</span></td><td>PHENIX, arXiv:1805.02448.</td></tr>
+                <tr><td><code>STAR510</code></td><td class="num">11/11</td><td>pp, √s=510 GeV, Q=73–114, |y|&lt;1</td><td><span class="badge done">included</span></td><td>STAR, arXiv:2308.15496.</td></tr>
+
+                <tr class="group"><td colspan="5">Tevatron (pp̄)</td></tr>
+                <tr><td><code>CDF1</code></td><td class="num">33/50</td><td>√s=1.8 TeV, Q=66–116, all y</td><td><span class="badge done">included</span></td><td>Run I, hep-ex/0001021.</td></tr>
+                <tr><td><code>CDF2</code></td><td class="num">45/82</td><td>√s=1.96 TeV, Q=66–116, all y</td><td><span class="badge done">included</span></td><td>Run II, arXiv:1207.7138.</td></tr>
+                <tr><td><code>D01</code></td><td class="num">16/26</td><td>√s=1.8 TeV, Q=75–105, all y</td><td><span class="badge done">included</span></td><td>Run I, hep-ex/9907009.</td></tr>
+                <tr><td><code>D02</code></td><td class="num">9/23</td><td>√s=1.96 TeV, Q=70–110, all y, normalized</td><td><span class="badge done">included</span></td><td>Run II ee, arXiv:0712.0803.</td></tr>
+                <tr><td><code>D02m</code></td><td class="num">4/13</td><td>√s=1.96 TeV, Q=65–115, μμ with fiducial cuts, normalized</td><td><span class="badge done">included</span></td><td><b>Decision (AV, 2026-12-17):</b> moved to <code>theData_preliminary</code> after the FSR correction. Run II μμ, arXiv:1006.0618. In ART25. Moved to the candidates (2026-12-15).
+                  <b>Inspected 2026-12-17 (AV_notes)</b> vs the paper (Table I). Parser block in <code>DY/Tevatron.py</code>. Fiducial cuts p<sub>T</sub><sup>μ</sup>&gt;15, |η|&lt;1.7, 65&lt;M&lt;115 ✓; normalized to the fiducial σ over all p<sub>T</sub> ✓; errors ✓: stat (~1.2%) → uncorrErr_0, uncorrelated syst. (0.1%) → uncorrErr_1, three sources correlated across all bins (1/p<sub>T</sub> resolution with sign flips ∓7.2, ∓1.5, ±4.3, ±5.9% in the TMD bins; muon efficiency; other selections) → corrErr_0..2.
+                  <b>Issue: the data are not Born level.</b> "By construction, the muons are considered after QED FSR"; Table I gives per-bin FSR factors (1.06, 1.01, 0.97, 0.95 in the 4 TMD bins) that the parser did not apply, while artemide is Born. <b>Corrected 2026-12-17 (AV's go):</b> <code>Tevatron.py</code> now multiplies xSec and all errors by the FSR factor of each bin (comment and inspection note in the parser); D02m.csv regenerated, only these 6 columns changed; CDF1, CDF2, D01, D02 identical.
+                  Test at t4 (in memory, data and errors × FSR factor): χ² 10.84 → 7.35 (uncorrelated 8.46 → 6.97, correlated penalty 2.39 → 0.38). Theory/data before shift: 1.07, 1.01, 0.96, 0.89 → 1.02, 1.01, 1.00, 0.95.
+                  Fit behaviour as parsed: χ²/N 2.71–3.24 in all runs (candidate).
+                  Paper's caveat: the unfolding is regularized, so statistical fluctuations are suppressed and the stat errors are bin-to-bin correlated (no matrix given).</td></tr>
+
+                <tr class="group"><td colspan="5">ATLAS</td></tr>
+                <tr><td><code>A7-00y10</code>, <code>-10y20</code>, <code>-20y24</code></td><td class="num">5+5+8 /78</td><td>√s=7 TeV, Q=66–116, |y| bins up to 2.4, normalized</td><td><span class="badge planned">pending decision</span></td><td>arXiv:1406.3660. Commented out in ART23/ART25. It was observed that these data may contradict A8. Checked vs paper: correct (<a href="#a7a8-check">check</a>). Under discussion 2026-12-17: excluded in ART for contradicting A13-norm, which is now itself out. Note (AV_notes): in these runs A7 moved <i>with</i> A13-norm: χ² 40.5/18 with A13 (preliminary) → 67.3/18 without (t3); A7-10y20 alone 7.3/pt in t3.</td></tr>
+                <tr><td><code>A8-00y04</code> … <code>A8-20y24</code> (6 files)</td><td class="num">30/120</td><td>√s=8 TeV, Q=66–116, |y| bins of 0.4 up to 2.4</td><td><span class="badge failed">excluded</span></td><td>arXiv:1512.02192, absolute. Checked vs paper: correct (<a href="#a7a8-check">check</a>). <b>AV 2026-12-17:</b> disregarded as a repetition of <code>A8_full_dy</code> (same 2012 Z-peak events).</td></tr>
+                <tr><td><code>A8-46Q66</code></td><td class="num">5/20</td><td>√s=8 TeV, Q=46–66, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+                <tr><td><code>A8-116Q150</code></td><td class="num">9/20</td><td>√s=8 TeV, Q=116–150, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>Same paper.</td></tr>
+                <tr><td><code>A8-*-norm</code> (8 files)</td><td class="num">—</td><td>as the absolute A8 sets</td><td><span class="badge failed">excluded</span></td><td>Normalized variants are ignored when an absolute variant exists.</td></tr>
+                <tr><td><code>A8_full_dy</code></td><td class="num">39/178</td><td>√s=8 TeV, Q=80–100, |y|&lt;3.6, full lepton phase space (no fiducial cuts)</td><td><span class="badge done">included</span></td><td>arXiv:2309.09318. Same 2012 events as A8 (Z-peak y-bins), so an alternative to them, not an addition. <b>AV 2026-12-17:</b> chosen over the A8 y-bins. Checked vs paper and full HEPData: correct; no covariance published, diagonal errors are the best possible (<a href="#a7a8-check">check</a>).</td></tr>
+                <tr><td><code>A13-norm</code></td><td class="num">5/44</td><td>√s=13 TeV, Q=66–116, |y|&lt;2.5, normalized</td><td><span class="badge planned">pending decision</span></td><td>arXiv:1912.02844. Only the normalized variant exists. Uncertainty treatment checked: correct (<a href="#a13norm-check">check</a>).
+                  Moved to the candidates (2026-12-17): suspected to damage the u-quark distribution by its precision (<a href="#a13-hypothesis">AV hypothesis</a>).</td></tr>
+
+                <tr class="group"><td colspan="5">CMS</td></tr>
+                <tr><td><code>CMS7</code></td><td class="num">8/18</td><td>√s=7 TeV, Q=60–120, |y|&lt;2.1, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1110.4973.</td></tr>
+                <tr><td><code>CMS8</code></td><td class="num">8/18</td><td>√s=8 TeV, Q=60–120, |y|&lt;2.1, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1606.05864 (Z part).</td></tr>
+                <tr><td><code>CMS8_full_dy</code></td><td class="num">0/50</td><td>√s=8 TeV, Q=81–101, |y| bins up to 2</td><td><span class="badge failed">excluded</span></td><td>arXiv:1504.03511. The first q<sub>T</sub> bin is [0, 20] GeV: nothing in the TMD regime.</td></tr>
+                <tr><td><code>CMS13-00y04</code> … <code>CMS13-16y24</code> (5 files)</td><td class="num">64/165</td><td>√s=13 TeV, Q=76–106, |y| bins up to 2.4</td><td><span class="badge done">included</span></td><td>arXiv:1909.04133, absolute.</td></tr>
+                <tr><td><code>CMS13-*-norm</code> (5 files)</td><td class="num">—</td><td>as the absolute CMS13 sets</td><td><span class="badge failed">excluded</span></td><td>Normalized variants are ignored when an absolute variant exists.</td></tr>
+                <tr><td><code>CMS13_dQ_50to76</code></td><td class="num">6/16</td><td>√s=13 TeV, Q=50–76, |y|&lt;2.4</td><td><span class="badge failed">excluded</span></td><td>Below the Z peak the data are very weird and do not fit anything. A correction factor seems to be missing. <a href="#cms13dq-check">Check 2026-12-15</a>: the data agree with the final paper within ~1% in the TMD region; the suspect is the QED-FSR correction (factors 1.00→0.74).</td></tr>
+                <tr><td><code>CMS13_dQ_76to106</code></td><td class="num">13/37</td><td>√s=13 TeV, Q=76–106, |y|&lt;2.4</td><td><span class="badge failed">excluded</span></td><td>The Z peak is in another set (<code>CMS13-*</code>). <a href="#cms13dq-check">Check 2026-12-15</a>: differences from the final paper ≤0.6% in the TMD region.</td></tr>
+                <tr><td><code>CMS13_dQ_106to170</code></td><td class="num">10/16</td><td>√s=13 TeV, Q=106–170, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>In ART25. Parsed from the preliminary CMS-PAS-SMP-20-003. <a href="#cms13dq-check">Checked 2026-12-15</a> against the final publication, EPJC 83 (2023) 628 [arXiv:2205.04897]: identical to rounding (≤0.13%). Moved to the candidates (2026-12-15): to be inspected against the fit.</td></tr>
+                <tr><td><code>CMS13_dQ_170to350</code></td><td class="num">11/13</td><td>√s=13 TeV, Q=170–350, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>As above. Moved to the candidates (2026-12-15): to be inspected against the fit.</td></tr>
+                <tr><td><code>CMS13_dQ_350to1000</code></td><td class="num">12/13</td><td>√s=13 TeV, Q=350–1000, |y|&lt;2.4</td><td><span class="badge done">included</span></td><td>As above. Moved to the candidates (2026-12-15): to be inspected against the fit.
+                  <b>Inspected 2026-12-17 (all three high-Q sets, AV_notes):</b> as candidates they are described well in all four fits
+                  (χ²/N 0.47–0.79, shifts 0.2–0.4%, −0.86% for 350–1000), and unchanged with or without A13-norm: neutral in the fiducial/full tension.
+                  Caveats: FSR factors in the TMD bins are 1.03–1.09 (model-dependent, from 2020 artemide; the 1.68 bin is outside the TMD region);
+                  errors are total minus lumi, all uncorrelated, so χ²/N&lt;1 and limited pull.
+                  <b>AV 2026-12-17: moved to preliminary.</b> Weak pull because of the errors, but they cover a Q region (106–1000 GeV) no other experiment reaches, so they guard against strange behaviour there.</td></tr>
+
+                <tr class="group"><td colspan="5">LHCb (forward, 2&lt;y&lt;4.5, Q=60–120)</td></tr>
+                <tr><td><code>LHCb5</code></td><td class="num">10/12</td><td>√s=5.02 TeV</td><td><span class="badge planned">pending decision</span></td><td>arXiv:2308.12940. To be added. Never used in TMD extractions. Already in the candidates list of <code>DY_only_fit.py</code> (2026-12-15). Since then in <code>setDY_preliminary</code> (all runs; status badge not yet updated by AV).
+                  <b>Inspected 2026-12-17 (AV_notes)</b> vs the paper (JHEP 02 (2024) 070) and HEPData Table 11:
+                  fiducial 60&lt;M&lt;120, p<sub>T</sub><sup>μ</sup>&gt;20, 2&lt;η<sup>μ</sup>&lt;4.5, Born level → <code>cutParams=[20,20,2,4.5]</code> ✓; values, stat, syst, lumi (2%) agree with the paper ✓. 3265 Z candidates: stat 6% per bin dominates.
+                  Correlations in the paper (Sec. 6.2, App. F): stat correlations small (≤0.18 between neighbours) → uncorrelated is fine; the <i>efficiency</i> syst (≈1.4% per bin, the largest) is 92–100% correlated (Table 17); background, alignment, closure, FSR "assumed 50% correlated"; lumi 100%.
+                  Parser: the whole syst split as 50% correlated (corrErr = uncorrErr = syst/√2). Approximation: e.g. bin 0–2.2 correlated 1.44% (paper-based ≈1.76%), uncorrelated 1.44% (≈1.03%); per-source numbers exist only in the paper (Table 8), not on HEPData. Small effect.
+                  <b>Parser updated 2026-12-17</b> (AV request): repository paths; syst split per source from Table 8 (typed into the parser): efficiency fully correlated (<code>corrErr_0</code>); background, FSR, closure, calibration, migration 50% each (<code>corrErr_1..5</code> = σ/√2, uncorrelated halves in quadrature → <code>uncorrErr_1</code>). Migration is not named in the paper's 50% statement: treated like the others (my choice, documented). Table 8 sums agree with the HEPData syst within its rounding (0.93–1.05). Sara's original docstring kept verbatim in the parser. Re-run the same day: 12 points, xSec, stat, kinematics unchanged; new columns <code>corrErr_1..5</code>; e.g. bin 0–2.2: correlated syst 1.44% → 1.76%, uncorrelated syst 1.44% → 1.03%. Runs up to t4 used the old treatment.
+                  <b>Behaviour in the fits:</b> χ²/N = 1.72–1.74 in all runs (preliminary, t1–t4), sys.shift ≈ +6%: insensitive to the NP parameters.
+                  At t4: χ² = 17.4 = 11.8 (uncorrelated) + 5.6 (nuisance penalty). Theory is ≈10% below the data (Σth/Σdata = 0.90); the nuisances move it up by 6% (2.5σ of the 2.4% correlated budget). After the shift no shape trend: pulls −0.7…+1.9, scattered.
+                  Same sign, smaller, for the other LHCb sets: Σth/Σdata = 0.955 (LHCb7), 0.962 (LHCb8), 0.952 (LHCb13_dy). The paper finds the integrated σ in agreement with NNLO (MCFM, ResBos, Powheg), so the deficit is on our theory side.</td></tr>
+                <tr><td><code>LHCb7</code></td><td class="num">10/14</td><td>√s=7 TeV</td><td><span class="badge done">included</span></td><td>arXiv:1505.07024.</td></tr>
+                <tr><td><code>LHCb8</code></td><td class="num">9/14</td><td>√s=8 TeV</td><td><span class="badge done">included</span></td><td>arXiv:1511.08039.</td></tr>
+                <tr><td><code>LHCb13(2016)</code></td><td class="num">11/14</td><td>√s=13 TeV</td><td><span class="badge failed">excluded</span></td><td>arXiv:1607.06495. Replaced by <code>LHCb13_dy</code>.</td></tr>
+                <tr><td><code>LHCb13(2021)</code></td><td class="num">9/14</td><td>√s=13 TeV, y-integrated</td><td><span class="badge failed">excluded</span></td><td>arXiv:2112.07458: the same measurement as <code>LHCb13_dy</code>, but only the p<sub>T</sub> spectrum integrated over 2&lt;y&lt;4.5. Same events, redundant.</td></tr>
+                <tr><td><code>LHCb13_dy</code></td><td class="num">49/70</td><td>√s=13 TeV, y bins</td><td><span class="badge done">included</span></td><td>arXiv:2112.07458, double-differential in (p<sub>T</sub>, y).</td></tr>
+
+                <tr class="group"><td colspan="5">W bosons (<code>DataLib/DY_W</code>)</td></tr>
+                <tr><td><code>A13_W+</code>, <code>A13_W-</code></td><td class="num">2/10 each</td><td>pp, √s=13 TeV, W<sup>±</sup>→ℓν, full lepton phase space, Born leptons, absolute (pb/GeV, one lepton flavour)</td><td><span class="badge planned">pending decision</span></td><td>arXiv:2509.13759, HEPData ins2970689. Parsed 2026-12-15 by <code>OtherPrograms/DataParsing/DY_W/ATLAS13_W.py</code>.
+                  proc_id 4 (W<sup>+</sup>) / 5 (W<sup>−</sup>); no cuts; y=±10; Q=20–300, ⟨Q⟩=80 (as <code>CMS_W.py</code>);
+                  normErr 0.92% (lumi), removed in quadrature from the symmetrized sys (assumed included there).
+                  TMD bins 0–8 and 8–17 GeV: stat 1.1/3.2% (W<sup>+</sup>), 1.9/4.1% (W<sup>−</sup>); statistical correlations not used (the correlation file was not in the download).
+                  First absolute W data: artemide's W normalization not yet tested in a fit. Integrated: ≈12.1 nb (W<sup>+</sup>), ≈9.0 nb (W<sup>−</sup>).
+                  To confirm: y- and Q-range choices, lumi-in-sys assumption.<br><b>Problem (2026-12-15):</b> with Q=20–300 and full y, the KPC computation calls x down to ~2·10<sup>−6</sup> (reported: x=8.77·10<sup>−6</sup>), below the KPC x-grid (x<sub>1</sub>x<sub>2</sub>≥Q²/s needs Q≳40 at 13 TeV). Narrowing Q (e.g. 40–300) would cut ~1% of the W line shape; not done, since these are only 2 TMD points per charge. Kept as pending decision.</td></tr>
+                <tr><td><code>A7_W-combined</code></td><td class="num">2/11</td><td>pp, √s=7 TeV, W→ℓν (e+μ combination), Born p<sub>T</sub>, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1108.6308, Table II. <b>Decision (AV, 2026-12-17):</b> fit the combined set, not the two channels, because it treats the correlated errors more accurately (reasoning below). p<sub>T</sub>(W) from the hadronic recoil.
+                  <b>Why combined:</b> the dominant uncertainty, the response-matrix syst. (2.4% e, 2.0% μ), is fully correlated between the e and μ channels. The ATLAS combination (χ² with the full covariance, χ²/dof = 13.0/13) takes this correlation into account; fitting e and μ as two independent sets would count it twice and overweight these data.
+                  What the combined set does <i>not</i> improve: the bin-to-bin correlations, which are not published for any of the three sets (HEPData gives only stat and total syst.), so in all cases syst. is treated as uncorrelated between bins; this is fair because ATLAS itself represents the response-matrix syst. as a diagonal covariance.
+                  <b>Inspected 2026-12-17 (AV_notes)</b> vs arXiv:1108.6308:
+                  fiducial volume (Born) p<sub>T</sub><sup>ℓ</sup>&gt;20, |η<sup>ℓ</sup>|&lt;2.4, p<sub>T</sub><sup>ν</sup>&gt;25, m<sub>T</sub>&gt;40 GeV, the same for e and μ (crack and |η<sub>e</sub>|&lt;2.47 only at reco level, corrected) → <code>cutParams=[25,20,−2.4,2.4]</code> ✓; m<sub>T</sub> cut not representable; artemide also applies |η|&lt;2.4 to the neutrino (not in the measurement).
+                  Data columns: Born ("propag.") ✓; stat → <code>uncorrErr_0</code>, syst → <code>uncorrErr_1</code> ✓ (combined: "sys" = total ⊖ stat). ATLAS itself represents the dominant response-matrix syst. (2.4% e, 2.0% μ) as a diagonal covariance, so the uncorrelated treatment is fair.
+                  Bin ratio 0–8/8–23 (one number per set, integral normalization): data combined 2.19±0.08, e 2.24±0.09, μ 2.16±0.08; theory ≈2.01 in all fits → data more peaked than theory (2.4σ), opposite in sign to CMS8_W (different bins).
+                  <b>Parser cleaned up 2026-12-17</b> (AV request): repository paths, docstring with the inspection result, common definitions in one block, Q window 60–100 → 20–300 GeV (same as CMS8_W). Re-run the same day: in all three CSVs only Q<sub>min</sub>, Q<sub>max</sub> and thFactor (×7, cancels in the normalization) changed; 11 points each, xSec and errors identical. Fits before this date used Q 60–100.</td></tr>
+                <tr><td><code>A7_W-electron</code>, <code>A7_W-muon</code></td><td class="num">2/11 each</td><td>pp, √s=7 TeV, W→eν / W→μν, Born p<sub>T</sub>, normalized</td><td><span class="badge failed">excluded</span></td><td>arXiv:1108.6308, Table I. <b>Decision (AV, 2026-12-17):</b> replaced by <code>A7_W-combined</code> (same events; the e–μ correlation of the response-matrix syst. is only accounted for in the combination, see the row above). Kept as candidates for comparison: the channels agree (bin ratio e 2.24±0.09, μ 2.16±0.08).</td></tr>
+                <tr><td><code>CMS8_W-electron</code>, <code>-muon</code></td><td class="num">2/13 each</td><td>pp, √s=8 TeV, W→ℓν, normalized</td><td><span class="badge done">included</span></td><td>arXiv:1606.05864. Both channels in <code>setDY_preliminary</code>.
+                  <b>Both channels, since no combination is published</b> (contrast with A7_W). Caveat (AV_notes): correlations between the e and μ channels (common syst., e.g. the SVD unfolding bias, hadronic recoil) are unknown, so they may be partly counted twice; with 2 points per set the effect on the fit is small.
+                  <b>Inspected 2026-12-17 (AV_notes):</b> the paper gives only the e and μ channels (W<sup>+</sup>+W<sup>−</sup>), no e+μ combination; also W<sup>−</sup>/W<sup>+</sup> and Z/W ratios (μ, Table 5; not in DataLib).
+                  Pre-FSR (Born), normalized; errors = total (stat ⊕ syst) → <code>uncorrErr_0</code> ✓. The largest syst. in the TMD bins is the SVD unfolding bias (0.8–1.7%), in reality correlated.
+                  With 2 TMD bins and integral normalization each set measures one number, the ratio bin(0–7.5)/bin(7.5–12.5): data e 1.151±0.025, μ 1.171±0.029 (consistent); theory ≈1.23 in all fits (3.3σ / 2.1σ).
+                  So e and μ say the same: the fitted W spectrum is too peaked at low q<sub>T</sub>.
+                  <b>Parser issue (CMS8_W-muon):</b> lepton |η| cut is 2.5; the paper's fiducial volume (Sec. 5) is p<sub>T</sub>&gt;25 (20) GeV, |η|&lt;2.5 (2.1) for e (μ). <b>Corrected 2026-12-17</b> (AV's go): muon cut now |η|&lt;2.1 in <code>CMS_W.py</code>, CSVs regenerated (only the muon cutParams_2/3 changed; electron identical); inspection note added to the parser header.
+                  The boson |y| window does not matter: artemide's <code>CutFactor</code> (<code>LeptonCutsDY.f90</code>) returns 0 for y outside [η<sub>min</sub>, η<sub>max</sub>] (AV, confirmed in the code).
+                  Side remark (AV_notes): the same η window is applied to <i>both</i> leptons, so for W also to the neutrino, whose η is not restricted in the measurement; the theory phase space for W is therefore smaller than the measured one (W with |y|&gt;η<sub>max</sub> and central charged lepton missing). Effect on the normalized shape not estimated.</td></tr>
+                <tr><td><code>CDF1_W</code></td><td class="num">6/20</td><td>pp̄, √s=1.8 TeV, W→eν, normalized</td><td><span class="badge failed">excluded</span></td><td>PRL 66 (1991) 2951. Dropped (was in ART25). Obsolete Run 0 data.</td></tr>
+                <tr><td><code>D01_W</code></td><td class="num">7/20</td><td>pp̄, √s=1.8 TeV, W→eν, normalized</td><td><span class="badge failed">excluded</span></td><td>PRL 80 (1998) 5498 [hep-ex/9803003]. Dropped (was in ART25). Detector-level shape, not corrected for resolution. The file header says "hep-ph/9803003".</td></tr>
+
+                <tr class="group"><td colspan="5">Pion beam (<code>DataLib/piDY</code>)</td></tr>
+                <tr><td><code>E537.pi.*</code>, <code>E615.pi.*</code> (4 files)</td><td class="num">—</td><td>π<sup>−</sup>+W, √s=15.3 and 21.8 GeV</td><td><span class="badge failed">excluded</span></td><td>Pion/kaon data are ignored in this fit.
+                  <b>E537 pion parser checked 2026-12-17 (AV_notes)</b> (<code>OtherPrograms/DataParsing/piDY/E537.py</code>; all five points <b>corrected the same day</b>, AV's go, see below):
+                  (1) same x<sub>F</sub> window issue as the p̄ set: <code>E537.pi.dQ</code> uses −0.1–1.0; vs the dxF table, x<sub>F</sub>≥0 gives 0.94–1.03 in the first 7 p<sub>T</sub>² bins, with −0.1–0 1.05–1.20 → 0–1;
+                  (2) normErr [0.08] only (paper: 8% + separate ±11% A-dependence; π<sup>−</sup> total σ syst. 0.009/0.107 = 8.4%);
+                  (3) <b>typo in the raw table</b> <code>pminus+W(dxF).dat</code> line 125 (x<sub>F</sub> 0.4–0.5, p<sub>T</sub>² 6.5–7.0): 0.88 ± 0.00905, the paper (Table III, p. 1389) has 0.880×10<sup>−3</sup> ± 0.905×10<sup>−3</sup>; the CSV inherits it;
+                  (4) comment says "400 GeV/c pi- beam": the beam is 125 GeV/c (s = 235.4 is consistent with 125);
+                  (5) reference "PRD 93" instead of 38.
+                  Correction: dQ x<sub>F</sub> window 0–1; normErr [0.08, 0.11]; the typo fixed inside the parser (<code>rawCorrections</code>, raw file untouched); comment 125 GeV/c; PRD 38; inspection note in the docstring. Re-run: <code>E537.pi.dQ</code> changed only in y_min, y_avg, thFactor (all 147 points); <code>E537.pi.dxF</code> only the one corrected point (xSec 0.88 → 0.00088, error 0.00905 → 0.000905).</td></tr>
+              </tbody>
+            </table>
+
+            <details id="cms13dq-check">
+              <summary><span class="badge done">done</span> Check: <code>CMS13_dQ_*</code> (PAS) vs the final paper <span class="date">2026-12-15</span></summary>
+              <div class="body">
+                <p>The PAS tables typed into <code>data/CMS/CMS13_*.dat</code> (CMS-PAS-SMP-20-003, parser
+                  <code>OtherPrograms/DataParsing/DY/CMS13_largeQ.py</code>) were compared bin by bin with the final publication:
+                  CMS, EPJC 83 (2023) 628 [arXiv:2205.04897], HEPData record ins2079374 (v1).
+                  The result is also written into the parser's header ("Result of inspection 15.12.2026").</p>
+
+                <p><b>Definitions of the final measurement</b> (HEPData + Rivet routine <code>CMS_2022_I2079374</code>):
+                  dressed leptons (photons within $\Delta R&lt;0.1$ added back), $|\eta|&lt;2.4$, $p_T&gt;20$ GeV, leading lepton $p_T&gt;25$ GeV,
+                  ee and μμ combined. Values are dσ/dp<sub>T</sub> in pb/GeV, divided by the bin width.
+                  The data are <i>not</i> corrected to Born level, so a QED-FSR correction of the theory is still needed.</p>
+
+                <table>
+                  <thead><tr><th>Set</th><th>Bins</th><th class="num">max |PAS/final − 1|</th><th class="num">max Δ(total error)</th><th>Note</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>106to170</code></td><td>16 = 16</td><td class="num">0.12%</td><td class="num">0.07 pp</td><td>Identical up to rounding.</td></tr>
+                    <tr><td><code>170to350</code></td><td>13 = 13</td><td class="num">0.13%</td><td class="num">0.05 pp</td><td>Identical up to rounding.</td></tr>
+                    <tr><td><code>350to1000</code></td><td>13 = 13</td><td class="num">0.12%</td><td class="num">0.08 pp</td><td>Identical up to rounding.</td></tr>
+                    <tr><td><code>76to106</code></td><td>37 = 37</td><td class="num">≤0.6% (TMD region), 4% (high q<sub>T</sub>)</td><td class="num">5.7 pp (high q<sub>T</sub>)</td><td>Errors at large q<sub>T</sub> reduced in the final paper.</td></tr>
+                    <tr><td><code>50to76</code></td><td>16 = 16</td><td class="num">0.3–1.2% (TMD region), 4–6% (q<sub>T</sub>&gt;85)</td><td class="num">3.9 pp (high q<sub>T</sub>)</td><td>PAS values slightly lower, within the ~2% errors.</td></tr>
+                  </tbody>
+                </table>
+
+                <p><b>Conclusions</b></p>
+                <ul>
+                  <li>The three high-mass sets used in the fit are effectively the final data.</li>
+                  <li>The data do not explain the poor description of <code>50to76</code>.
+                    The theory there is multiplied by QED-FSR factors (nofsr/fsr) computed by CMS (L. Moureaux)
+                    from 2020 artemide predictions folded with CMS MadGraph migration maps between mass bins
+                    (<code>data/CMS/CMS-fsr-corrections/</code>). In the TMD-region bins of 50–76 they fall from 1.00 to 0.74 (q<sub>T</sub> = 0–12 GeV):
+                    large and model-dependent, the most likely culprit.</li>
+                  <li>In <code>106to170</code> the FSR factor of the 85–160 GeV bin is 1.68 (neighbours ≈1.04–1.11), probably a fluctuation.
+                    That bin is outside the TMD region.</li>
+                  <li>The 9 unlabelled breakdown columns of the .dat files are: data stat., unfolding stat., unfolding model, luminosity,
+                    lepton energy, efficiency, backgrounds, jet energy, others.</li>
+                  <li>Possible improvements: HEPData has a full covariance matrix for each source (the parser treats everything except luminosity as uncorrelated),
+                    and a per-bin luminosity uncertainty of 1.2–1.9% (the parser uses a flat 1.2%).</li>
+                </ul>
+              </div>
+            </details>
+            <details id="a13norm-check">
+              <summary><span class="badge done">done</span> Check: <code>A13-norm</code> uncertainty treatment vs the paper <span class="date">2026-12-17</span></summary>
+              <div class="body">
+                <p>Motivation: χ²/N ≈ 5.8 (iMinuit) / 6.5 (DFO-LS t1) for this set in <a href="stage-1-runs.html#run-preliminary">Run: preliminary</a>.
+                  Parser <code>OtherPrograms/DataParsing/DY/ATLAS13.py</code> checked against ATLAS, EPJC 80 (2020) 616 [arXiv:1912.02844], Sec. 4, 5.1, Tables 3–4.
+                  The result is also written into the parser's header ("Result of inspection 17.12.2026").</p>
+
+                <table class="datatable">
+                  <thead><tr><th></th><th>Paper</th><th>Parser</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td>Correlated</td><td>"Corr." column (bin-to-bin correlated syst., reduced by 1/σ<sub>fid</sub>)</td><td><code>corrErr_0</code>, one fully correlated source</td><td>✓</td></tr>
+                    <tr><td>Uncorrelated</td><td>"Uncorr." column (data + MC stat. + uncorrelated syst.)</td><td><code>uncorrErr_0</code></td><td>✓</td></tr>
+                    <tr><td>Luminosity</td><td>2.1%, only for absolute measurements</td><td><code>normErr = []</code></td><td>✓</td></tr>
+                    <tr><td>Level</td><td>Born; k<sub>dr</sub> per bin to go to dressed</td><td>group 0 (Born); k<sub>dr</sub> (group 1) unused</td><td>✓</td></tr>
+                    <tr><td>Fiducial cuts</td><td>p<sub>T</sub><sup>ℓ</sup> &gt; 27 GeV, |η<sup>ℓ</sup>| &lt; 2.5, m<sub>ℓℓ</sub> = 66–116 GeV</td><td><code>cutParams=[27,27,-2.5,2.5]</code>, Q = 66–116</td><td>✓</td></tr>
+                    <tr><td>Values</td><td>Table 4</td><td>spot-check at low q<sub>T</sub></td><td>✓</td></tr>
+                  </tbody>
+                </table>
+
+                <p><b>Conclusions</b></p>
+                <ul>
+                  <li>The uncertainties are treated correctly, as far as the published information allows (only the Corr./Uncorr. totals; no breakdown by source in the paper).</li>
+                  <li>The high χ² comes from the precision of the data (0.05–0.18% per point: a ~0.3% shape mismatch already gives χ²/N of several units), not from the error treatment.
+                    Agrees with AV's remark that these data are extremely precise and hard to fit.</li>
+                  <li>Remarks (not parser errors):
+                    (1) for a normalized spectrum the true correlated shifts change sign across q<sub>T</sub>; a single same-sign source acts like a normalization change,
+                    which the "integral" normalization removes (hence sys.shift = 0.000%).
+                    (2) <code>normalizationMethod="integral"</code> rescales the theory to the data integral over the 5 points passing the cut (q<sub>T</sub> = 0–10 GeV),
+                    while the data are normalized to the full σ<sub>fid</sub>; the fluctuation of the in-window data sum is not in the covariance.</li>
+                  <li>HEPData error in the last bin (900–2500 GeV): 2.51767·10<sup>−6</sup> vs 1.5735·10<sup>−9</sup> in the paper; ratio = 1600 = bin width
+                    (not divided by the bin width). Irrelevant for the fit.</li>
+                  <li>Absolute values: only the integrated fiducial cross section (Table 3, Born, combined: 736.2 ± 0.2 (stat) ± 6.4 (sys) ± 15.5 (lumi) pb).
+                    The differential spectrum is published only normalized; nothing absolute in <code>data/ATLAS/</code>.
+                    Possible approximate absolute set: normalized × σ<sub>fid</sub> with normErr = [0.87% sys, 2.1% lumi] (correlation with the shape errors not published).</li>
+                  <li>Open: HEPData record ins1768911 could not be read (automated access refused): check by hand for extra tables (absolute, per channel, breakdown by source).</li>
+                </ul>
+                <p id="a13-hypothesis"><b>AV hypothesis (2026-12-17):</b> A13-norm damages the u-quark distribution: it is so precise that it outweighs the rest of the data.</p>
+                <p><b>Evidence from the DFO-LS call log</b> (<code>Logs/DFOLS_calls_t1.csv</code>, per-set χ² at every call; AV_notes):</p>
+                <table class="datatable">
+                  <thead><tr><th></th><th class="num">λ<sub>1</sub></th><th class="num">λ<sub>2</sub></th><th class="num">λ<sub>6</sub></th><th class="num">χ²(A13-norm)</th><th class="num">χ² total</th></tr></thead>
+                  <tbody>
+                    <tr><td>ART25 start</td><td class="num">0.521</td><td class="num">0.0002</td><td class="num">20.4</td><td class="num">345</td><td class="num">1462</td></tr>
+                    <tr><td>DFO-LS t1</td><td class="num">0.231</td><td class="num">0.0007</td><td class="num">35.0</td><td class="num">32.4</td><td class="num">795.7</td></tr>
+                    <tr><td>iMinuit</td><td class="num">0.014</td><td class="num">0.654</td><td class="num">37.7</td><td class="num">29.0</td><td class="num">≈ 784.2</td></tr>
+                    <tr><td>DFO-LS t2</td><td class="num">0.0001 (limit)</td><td class="num">0.669</td><td class="num">37.6</td><td class="num">29.0</td><td class="num">783.9</td></tr>
+                  </tbody>
+                </table>
+                <ul>
+                  <li>At the ART25 start the 5 A13-norm points give χ² = 345 of 1462 (a quarter of the total from &lt;1% of the points).</li>
+                  <li>Along the fit the total drops by ≈ 678; the A13-norm drop is ≈ 316, i.e. ≈ 47% of the whole improvement.</li>
+                  <li>The better A13-norm is described, the closer λ<sub>1</sub> goes to 0; at the best minimum it is on its limit: w<sub>u</sub> = λ<sub>1</sub>(1−x)+λ<sub>2</sub>x → 0 at small x, i.e. 1/cosh(w<sub>u</sub>b) → 1: no NP suppression of the u-quark at small x.</li>
+                  <li>Caveat: this is the minimizer path (A13 and λ<sub>1</sub> move together, but other sets also improve). A fit without A13-norm would decide.</li>
+                </ul>
+                <p><b>Test (2026-12-17):</b> <a href="stage-1-runs.html#run-noA13">Run: without A13-norm</a>. Without A13-norm λ<sub>1</sub> returns to its ART25 value (0.519) and λ<sub>2</sub> → 0;
+                  the other 654 points gain Δχ² = −48.6, A13-norm itself rises to χ²/N = 59. The A8/A7 y-binned candidates get worse together with A13-norm (see the run comments).</p>
+              </div>
+            </details>
+            <details id="a7a8-check">
+              <summary><span class="badge done">done</span> Check: <code>A7</code>, <code>A8</code> (fiducial) and <code>A8_full_dy</code> vs the papers <span class="date">2026-12-17</span></summary>
+              <div class="body">
+                <p>Motivation: <a href="stage-1-runs.html#run-noA13">Run: without A13-norm</a> showed A8_full_dy improving while the A8/A7 y-bins get worse.
+                  Parsers <code>DY/ATLAS7.py</code>, <code>DY/ATLAS8.py</code>, <code>DY/ATLAS8_full_dy.py</code> and their raw files checked against
+                  ATLAS JHEP 09 (2014) 145 [arXiv:1406.3660] (Sec. 7–8, Tables 1–3), EPJC 76 (2016) 291 [arXiv:1512.02192] (Tables 20–31) and EPJC 84 (2024) 315 [arXiv:2309.09318] (Sec. 2–5, Table 3, Fig. 7).
+                  Not written into the parser headers (needs AV's statement).</p>
+
+                <table class="datatable">
+                  <thead><tr><th></th><th>A7 y-bins (1406.3660)</th><th>A8 y-bins, A8-46Q66, A8-116Q150 (1512.02192)</th><th>A8_full_dy (2309.09318)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Observable</td><td>(1/σ<sub>fid</sub>)dσ/dp<sub>T</sub>, each |y| bin normalized to itself; <code>isNormalized=True</code> ✓</td>
+                      <td>absolute dσ/dp<sub>T</sub> [pb/GeV] integrated over the |y| bin (<code>_abs</code> files) ✓</td>
+                      <td>absolute dσ/dp<sub>T</sub> [pb/GeV] integrated over the |y| bin: Σ over all bins = 1055.8 pb vs σ<sub>Z</sub> = 1055.3 pb in the paper ✓</td></tr>
+                    <tr><td>Column used</td><td>Born of each |y| bin (raw offsets 3, 17, 31) ✓; values match Table 3 ✓</td>
+                      <td>"Combination Born" (offset 38) ✓</td><td>single value per point ✓</td></tr>
+                    <tr><td>Level</td><td>Born ✓</td><td>Born ✓</td><td>Born (defined at Born level) ✓</td></tr>
+                    <tr><td>Kinematics</td><td>p<sub>T</sub><sup>ℓ</sup>&gt;20 GeV, |η<sup>ℓ</sup>|&lt;2.4, 66–116 GeV (Sec. 7) ✓</td>
+                      <td>66–116 / 46–66 / 116–150 GeV ✓; cuts [20,20,−2.4,2.4] as in old parsing (selection section not re-read)</td>
+                      <td>80–100 GeV, |y|&lt;3.6, full lepton phase space → <code>includeCuts=False</code> ✓</td></tr>
+                    <tr><td>thFactor</td><td>×2 for |y| bins (irrelevant: integral normalization)</td><td>×2 for |y| bins ✓; ×1 for the |y|&lt;2.4 mass sidebands ✓</td><td>×2 for |y| bins ✓ (confirmed by the σ<sub>Z</sub> sum)</td></tr>
+                    <tr><td>Uncertainties</td><td>stat → <code>uncorrErr_0</code>, uncorr. syst → <code>uncorrErr_1</code>, corr. syst → <code>corrErr_0</code> ✓</td>
+                      <td>same three-way split ✓ (from the "Statistical / Uncorrelated / Correlated" columns)</td>
+                      <td>"tot" (stat ⊕ syst) → <code>uncorrErr_0</code>, all treated as uncorrelated</td></tr>
+                    <tr><td>Normalization error</td><td><code>normErr=[]</code> ✓ (normalized)</td><td>lumi 2.8% → <code>normErr=[0.028]</code> ✓</td><td>lumi 1.8% → <code>normErr=[0.018]</code> ✓</td></tr>
+                  </tbody>
+                </table>
+
+                <p><b>Conclusions</b>: no parsing error found. Definitions agree with the papers. Points to be aware of (treatment, not errors):</p>
+                <ul>
+                  <li><b>A8_full_dy, HEPData re-checked (2026-12-17)</b> after AV downloaded the whole record (ins/hepdata 144246 v2) into <code>data/ATLAS/2309.09318/</code>: Tables 1–10 only.
+                    Tables 1–8 (p<sub>T</sub> per |y| bin, "tot" and "lumi") are identical to the parser input <code>ATLAS8_full_merged.json</code> (890 numbers, exact).
+                    Table 9 = dσ/d|y| (the 0&lt;|y|&lt;0.4 row is missing; includes N<sup>3</sup>LO predictions), Table 10 = normalized p<sub>T</sub> for |y|&lt;1.6. Not used.</li>
+                  <li><b>A8_full_dy, correlations:</b> the record has <i>no</i> covariance/correlation table and no breakdown by source, although the paper says the full covariance is in HEPData.
+                    So the diagonal "tot" (stat ⊕ syst, as uncorrelated) is the best possible with the published information. "tot" is dominated by data and MC statistics; the lepton systematics (0.2–0.4%) are in fact correlated across bins.</li>
+                  <li><b>A8_full_dy, size of "tot": resolved.</b> The paper's Table 3 (0.6% at |y|&lt;0.4) gives the separate ee<sub>CC</sub> and μμ<sub>CC</sub> channels; the combination ≈ 0.6%/√2 ≈ 0.42%, in line with "tot" = 0.33–0.42%.</li>
+                  <li><b>A8_full_dy, reproducibility:</b> the HEPData tables are now in <code>data/ATLAS/2309.09318/</code>, but the parser still reads <code>ATLAS8_full_merged.json</code> via <code>/home/sara/...</code> paths
+                    (<code>data/ATLAS/A8_full_dy.csv</code> is the processed parser output, not input).
+                    <b>Done 2026-12-17 (AV's go):</b> <code>ATLAS8_full_dy.py</code> now reads <code>data/ATLAS/2309.09318/Table1–8.csv</code> with repository paths; definitions unchanged, output expected identical (to be re-run by AV).</li>
+                  <li><b>A8 (fiducial), luminosity:</b> the 2.8% is common to all 8 sets, but each set has its own normErr nuisance: in the fits the A8 y-bins shift independently (sys.shift 1.4–3.2%).
+                    Same for the correlated systematics across |y| bins (one source per set). The paper gives no cross-|y| correlation in the tables.</li>
+                  <li><b>A7:</b> the correlated systematics (≈0.35%, almost flat in p<sub>T</sub>, from unfolding) are one same-sign source per set; with the integral normalization this is mostly removed,
+                    so A7 is effectively fitted with stat ⊕ uncorr ≈ 0.3–0.5% errors (the same situation as A13-norm). The stat. covariance from unfolding/normalization mentioned in the paper is not published in the tables.</li>
+                </ul>
+
+                <p id="cuts-pattern"><b>Observation (AV_notes): lepton cuts vs full phase space.</b> In <a href="stage-1-runs.html#run-noA13">Run: without A13-norm</a> the χ² change splits by <code>includeCuts</code>:
+                  sets <i>without</i> lepton cuts (Tevatron, A8_full_dy, PHE200, fixed target) Δχ² = −68.2; fitted sets <i>with</i> cuts (A8 sidebands, CMS, LHCb, STAR, W) Δχ² = +19.7;
+                  fiducial candidates A8 y-bins +53.5, A7 y-bins +27.0; A13-norm (cuts) +266.9.
+                  A8_full_dy and the A8 y-bins are the same 2012 data, measured fully vs fiducially, and pull in opposite directions.
+                  So the tension looks like "fiducial (with lepton cuts) vs full phase space" rather than A13-norm alone. Possible origin on the theory side: the lepton-cut factor
+                  (LP TMD factorization: only the 1+cos²θ structure, no angular coefficients A<sub>0</sub>, A<sub>2</sub>,… and fiducial power corrections at q<sub>T</sub>≠0). Not tested.</p>
+              </div>
+            </details>
+
+            <h4>In the bibliography, not in DataLib</h4>
+            <table class="datatable">
+              <thead><tr><th>Measurement</th><th>Kinematics</th><th>Decision</th><th>Comments</th></tr></thead>
+              <tbody>
+            
+                <tr><td>ATLAS, arXiv:2404.06204</td><td>W and Z p<sub>T</sub>, 5.02 and 13 TeV, low pile-up</td><td><span class="badge running">in process</span></td><td>No HEPData record. To be parsed into DataLib. Tables not on HEPData. Requested from ATLAS on 21.10.2026: they promised to upload them, but nothing has appeared. Wrote again to the group conveners on 15.12.2026; waiting for an answer. Digitizing the figure PDFs was considered and rejected.</td></tr>
+                <tr><td>UA2, Z.Phys.C 47 (1990) 523</td><td>W and Z p<sub>T</sub>, pp̄, 630 GeV</td><td><span class="badge failed">excluded</span></td><td>Huge uncertainties compared with the LHC data.</td></tr>
+                <tr><td>ISR R209 (Paradiso, PhD thesis)</td><td>pp, √s=62 GeV, Q=5–11</td><td><span class="badge failed">excluded</span></td><td>No official data.</td></tr>
+                <tr><td>NA10, NA3</td><td>π/K beams</td><td><span class="badge failed">excluded</span></td><td>Pion/kaon data are ignored in this fit.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </details>
+    <details class="section" id="stage-1-fits">
+      <summary>Runs</summary>
+      <div class="body">
+        <table class="datatable">
+          <thead><tr><th>#</th><th>Run</th><th>Status</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>Preliminary run</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-preliminary">Run: preliminary</a></td></tr>
+            <tr><td class="num">2</td><td>Large-x: switch on/off</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-largex">Run: large-x on/off</a> (t7 / t9: χ²/N 1.030 vs 1.047 on; same minimum from both starts)</td></tr>
+            <tr><td class="num">3</td><td>Different PDF sets</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-pdfs">Run: different PDF sets</a> (t10–t14: all +74…+364 vs MSHT20_REP; normalization shifts not reduced; u/d structure PDF-dependent)</td></tr>
+            <tr><td class="num">4</td><td>Old vs new minimizer (decision: DFO-LS main, final check with iMinuit later)</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-minimizers">Run: old vs new minimizer</a></td></tr>
+            <tr><td class="num">5</td><td>Without A13-norm</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-noA13">Run: without A13-norm</a></td></tr>
+            <tr><td class="num">6</td><td>Revised data set (+ CMS13 high-Q)</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-revised">Run: revised data set</a></td></tr>
+            <tr><td class="num">8</td><td>Tied large-x widths: λ<sub>2</sub> = λ<sub>4</sub>, λ<sub>6</sub> = λ<sub>8</sub></td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-tied">Run: tied large-x widths</a> (t15: +182 vs t6; λ<sub>1</sub>, λ<sub>3</sub> → 0; fixed-target shifts 75–96%)</td></tr>
+            <tr><td class="num">13</td><td>OPE b*: vary the damping parameter a (resummation kept)</td><td><span class="badge done">closed</span></td><td><a href="stage-1-runs.html#smallb-bstar">Runs: small-b prescriptions (a)</a> (a = 0.01 fails the large-x guard; t20 a = 0.02: +13 vs t17 in the same valley, cost in fixed target; t21 a = 0.08 from t18: +2.7 main, A13-norm −110. Closed: AV keeps a = 0.04)</td></tr>
+            <tr><td class="num">14</td><td>Variations of μ<sub>OPE</sub></td><td><span class="badge done">closed</span></td><td><a href="stage-1-runs.html#smallb-muope">Runs: small-b prescriptions (b)</a> (<a href="stage-1-runs.html#smallb-t80">t80</a> +2 GeV: χ² −1.2, candidates −97, c<sub>0</sub> −20%; <a href="stage-1-runs.html#smallb-t81">t81</a> +8 GeV: χ² −1.7, small smooth changes. Closed: AV keeps +5 GeV (n<sub>f</sub> = 5 for all b; +2 contains a b-threshold effect))</td></tr>
+            <tr><td class="num">15</td><td>B<sub>NP</sub> in different places</td><td><span class="badge planned">planned</span></td><td><a href="stage-1-runs.html#smallb-bnp">Runs: small-b prescriptions (c)</a></td></tr>
+            <tr><td class="num">16</td><td>New f<sub>NP</sub>: Bernstein x-form + cosh<sup>−p</sup> b-shape (KPC27 model)</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-fnpKPC27">Run: KPC27 f<sub>NP</sub></a> (t22: χ²/N 0.975, +3.6 vs t18 for +1 parameter; λ<sub>2</sub> on its limit; candidates +143, A13-norm 90/pt)</td></tr>
+            <tr><td class="num">17</td><td>Weekend queue on the KPC27 model: b-shape/B<sub>NP</sub>, flavour ties, kernel profiles and valleys, data sets, PDFs, p profile, LP, MSHT20 replicas, iMinuit check</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-weekend">Runs: weekend queue</a> (t23–t64, all exit 0; p free −15 (p = 0.54), B<sub>NP</sub> free −17 (1.19), LP −10, large-x res. off −13, CT18 −4.7; q/q̄ ties +220, flavour-blind +565 and no normalization shifts; second D<sub>∞</sub> valley +18; iMinuit confirms t22; replica σ(D<sub>∞</sub>) = HESSE σ; t50 to rerun)</td></tr>
+            <tr><td class="num">18</td><td>Large-b cross-check: node multiplier g(b) on the b-shape (flavour-independent nodes at b ≈ 2, 3, 5, 8 GeV<sup>−1</sup>)</td><td><span class="badge planned">planned</span></td><td><a href="stage-1-runs.html#largeb-nodes">Planned check: large-b node multiplier</a> (AV, 2026-12-20: a fixed large-b form makes the uncertainty band unnaturally small; needs a model build)</td></tr>
+            <tr><td class="num">19</td><td>Overnight queue on ART25r + mixProfile (B<sub>NP</sub> = 1.2): baseline, B<sub>NP</sub> free, large-b shape (p, a<sub>2</sub>), cut study (δ band diagnostic, fixed-target/collider δ<sub>max</sub> scans, par scan), without A8_full_dy</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-night1220">Runs: overnight queue 2026-12-20</a> (t65–t79, all exit 0; t65: 652.25, best so far, −4.7 vs t24; B<sub>NP</sub> free 1.186, p free 1.03, a<sub>2</sub> free 0.08, p+a<sub>2</sub> flat (−1.8); fixed-target δ<sub>max</sub> drives D<sub>∞</sub> 0.21–0.33; par 0.5 best; without A8_full_dy rest −29, A13-norm halves)</td></tr>
+            <tr><td class="num">20</td><td>Uncertainty budget on the baseline (t65, ART25r): (1) MSHT20_REP replicas, indices drawn at random (AV: the replicas may be ordered along an error direction); (2) cut variations δ<sub>FT</sub> = 0.2 and δ<sub>coll</sub> = 0.2 (<a href="stage-1-runs.html#nt-t71">t71</a>, <a href="stage-1-runs.html#nt-t75">t75</a> as reference); (3) μ<sub>OPE</sub> offset +8 GeV (<a href="stage-1-runs.html#smallb-t81">t81</a>); (4) scale variation c<sub>4</sub> = 0.5 and 2 in μ<sub>OPE</sub> = C<sub>0</sub>c<sub>4</sub>/b + 5 GeV (artemide c4, no model edit); (5) large-b extension: p free (<a href="stage-1-runs.html#nt-t67">t67</a>), later the node multiplier (row 18)</td><td><span class="badge planned">planned</span></td><td>AV, 2026-12-21: added to the plan. Run together on the final baseline; 2 fits for c<sub>4</sub>, replica count to be set.</td></tr>
+            <tr><td class="num">12</td><td>LP instead of KPC</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-lp">Run: LP instead of KPC</a> (t19: χ²/N 0.951, −12 vs t18; KPC raises theory ~3% LHC, ~5% E288; fixed-target deficit same)</td></tr>
+            <tr><td class="num">11</td><td>Q-dependence of the fixed-target deficit</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-qdep">Check: Q- and x<sub>F</sub>-dependence</a> (no 1/Q² fall-off; constant ≈ 1.7 for heavy targets, 1.35 for D, 0.94 for PHENIX)</td></tr>
+            <tr><td class="num">10</td><td>Minimal-width test (what fixes the fixed-target shift?)</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-minwidth">Check: minimal-width test</a> (no ceiling; steep shape wall: zero E288 shift at half widths costs ~+4 700)</td></tr>
+            <tr><td class="num">9</td><td>CS kernel constant at large b: model C, then sinh-type</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-csC">Run: CS kernel model C</a> (t16: χ²/N 0.964, −58 vs t6; D<sub>∞</sub> = 0.230 ± 0.009); <a href="stage-1-runs.html#run-csSech">Run: sech switch</a> (t17: χ²/N 0.993, +20 vs t16, secondary minimum; t18: χ²/N 0.969, +4 vs t16, same configuration as t16)</td></tr>
+            <tr><td class="num">7</td><td>Symmetric start (another minimum?)</td><td><span class="badge done">done</span></td><td><a href="stage-1-runs.html#run-symstart">Run: symmetric start</a> (t8: different point, same χ² as t6, +0.47)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</details>
+
+</main>
+
+<script src="notebook.js"></script>
+</body>
+</html>

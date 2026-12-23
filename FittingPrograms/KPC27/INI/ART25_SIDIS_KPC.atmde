@@ -466,9 +466,9 @@
  
 *E   : ---- Interpretation of the external kinematics ----
 *p1  : Include target mass into definitions of kinematical varibles
- F
+ T
 *p2  : Include product mass into definitions of kinematical varibles
- F
+ T
  
  
 # ---------------------------------------------------------------------------

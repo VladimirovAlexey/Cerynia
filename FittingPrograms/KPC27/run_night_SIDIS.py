@@ -26,6 +26,10 @@ For each run a copy of DY+SIDIS_fit.py is made (DY+SIDIS_fit.py itself is not mo
   - the test cells (chi2 tables at the input point) are removed,
   - block PARAMS before the DFO-LS cell: DATA_CONFIGURATION="SIDIS", the SIDIS data of the run
     (setSIDIS), start and scales from the parent result (see CHAINING), free parameters,
+  - block MAINLOG after the end-of-fit tables (only if the run does not fit all of HERMES vmsub):
+    the HERMES vmsub sets missing from the run's data, F_UU,T (2001) at the best point, printed
+    and written into the run's log. (Fixed 2026-12-22: the night of 2026-12-21 redefined setSIDIS
+    for the COMPASS-only runs t92/t95, so their logs had no HERMES vmsub 2001 table.)
   - block RESULT at the end: Logs/result_SIDIS_<stamp>_<name>.json (minimum, scale_full of
     its scale check, free mask, chi2, N).
   The end-of-fit tables of DY+SIDIS_fit.py (DY, A, SIDIS, candidates, SIDIS with F_UU,L) are
@@ -87,13 +91,15 @@ ANCHOR_LOG    = 'logFile=THIS_DIR+"/Logs/DY+SIDIS_calls.csv"'
 ANCHOR_TESTS  = "#%%\nharpy.setNPparameters_TMDR(inARRAY_TMDR)"     # first test cell
 ANCHOR_PARCEL = "#%%\ninARRAY_TMDR="                                # parameter cell
 ANCHOR_DFOLS  = "#%%\n#######################################\n# DFO-LS: free parameters and scaling"
+ANCHOR_SCALE  = "#%%\n#######################################\n# After a fit: scales at the minimum"  # scale-check cell
 ANCHOR_END    = 'print("\\n".join(lines))'                          # last line of the scale check
 
 def check_anchors(src):
-    for a in (ANCHOR_LOG, ANCHOR_TESTS, ANCHOR_PARCEL, ANCHOR_DFOLS, ANCHOR_END):
+    for a in (ANCHOR_LOG, ANCHOR_TESTS, ANCHOR_PARCEL, ANCHOR_DFOLS, ANCHOR_SCALE, ANCHOR_END):
         if src.count(a) != 1:
             raise RuntimeError(f"anchor {a.splitlines()[-1]!r} found {src.count(a)} times in {MAIN}")
-    if not (src.index(ANCHOR_TESTS) < src.index(ANCHOR_PARCEL) < src.index(ANCHOR_DFOLS) < src.index(ANCHOR_END)):
+    if not (src.index(ANCHOR_TESTS) < src.index(ANCHOR_PARCEL) < src.index(ANCHOR_DFOLS)
+            < src.index(ANCHOR_SCALE) < src.index(ANCHOR_END)):
         raise RuntimeError(f"anchors out of order in {MAIN}")
 
 def PARAMS(stamp, v):
@@ -130,6 +136,28 @@ print('run_night_SIDIS: free =', [i for i in range({NPAR}) if paramToMin[i]], ' 
 
 '''
 
+def MAINLOG(missing):
+    ### HERMES vmsub (the main SIDIS list of DY+SIDIS_fit.py) that is not fitted in this run:
+    ### F_UU,T table at the best point, so every run's log has it (in the fit table or here)
+    return f'''
+#%%
+#### run_night_SIDIS.py: main-list SIDIS data not fitted in this run, F_UU,T (2001) at the best point
+harpy.setNPparameters_TMDR(list(x_best[0:4]))
+harpy.setNPparameters_uTMDPDF(list(x_best[4:16]))
+harpy.setNPparameters_uTMDFF(list(x_best[16:28]))
+setSIDIS_main=loadData({missing!r},["DataLib/unpolSIDIS/"]).cut(cutFuncSIDIS)
+setSIDIS_main.prepare()
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    print("### HERMES vmsub (proc_id 2001 = F_UU,T), not in the fit of this run:")
+    Cerynia.harpyInterface.print_chi2_table(setSIDIS_main,sys_shift=True)
+print(buf.getvalue(), end="")
+with open(logFile, "a") as f:
+    f.write(f"# --- run_night_SIDIS: HERMES vmsub not in this fit, at the best point {{time.strftime('%Y-%m-%d %H:%M:%S')}} ---\\n")
+    f.write("".join("#   "+l+"\\n" for l in buf.getvalue().splitlines()))
+
+'''
+
 def RESULT(stamp, name):
     return f'''
 #%%
@@ -146,6 +174,9 @@ def make_copy(src, v, stamp):
     s = src.replace(ANCHOR_LOG, f'logFile=THIS_DIR+"/Logs/DY+SIDIS_calls_{stamp}_{name}.csv"')
     s = s[:s.index(ANCHOR_TESTS)] + s[s.index(ANCHOR_PARCEL):]      # drop the test cells
     s = s.replace(ANCHOR_DFOLS, PARAMS(stamp, v) + ANCHOR_DFOLS)
+    missing = [n for n in HERMES if n not in v['data']]
+    if missing:                                                   # right after the end-of-fit tables
+        s = s.replace(ANCHOR_SCALE, MAINLOG(missing) + ANCHOR_SCALE)
     s = s + "\n" + RESULT(stamp, name)
     ast.parse(s)
     return name, s

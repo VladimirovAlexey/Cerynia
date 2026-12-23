@@ -1,0 +1,10 @@
+FF-M0: TMDFF model for the Stage 3 FF study (AV, 2026-12-22)
+Copy of artemide/src/Model/uTMDFF_model.f90 as of 2026-12-22 09:36 (uncommitted in artemide).
+
+  F(z,b) = 1/cosh( w(z) b/z ),   w(z) = l_a z + l_b (1-z)
+  pion (hadron 1): l_a = lambdaNP(1), l_b = lambdaNP(2)   (fit x16, x17)
+  kaon (hadron 2): l_a = lambdaNP(6), l_b = lambdaNP(7)   (fit x21, x22)
+  flavour-blind (all quarks the same), gluon slot exp(-10 b) (irrelevant for SIDIS at LO TMD).
+  limits: l_b = 0 -> sech(l_a b) (constant width in parton k_T);  l_a = l_b -> sech(l b/z) (constant in P_perp)
+Positive-definite and monotone in b (sech = Gaussian mixture), no polynomial.
+First fit: t97 (notebook stage-3.html#s3-t97).

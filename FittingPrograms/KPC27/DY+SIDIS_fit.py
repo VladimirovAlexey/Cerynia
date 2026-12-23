@@ -231,7 +231,9 @@ theData=loadData([
 
 #### Set to check in the end
 theData_candidates=loadData([                 
-                'compass.d.h+', 'compass.d.h-',                
+                'compass.d.h+', 'compass.d.h-',       
+                'hermes3D.p.pi+', 'hermes3D.p.pi-', 'hermes3D.p.k+', 'hermes3D.p.k-',
+                'hermes3D.d.pi+', 'hermes3D.d.pi-', 'hermes3D.d.k+', 'hermes3D.d.k-',
                 'hermes3D.p.pi+.no-vmsub', 'hermes3D.p.pi-.no-vmsub', 'hermes3D.p.k+.no-vmsub', 'hermes3D.p.k-.no-vmsub',
                 'hermes3D.d.pi+.no-vmsub', 'hermes3D.d.pi-.no-vmsub', 'hermes3D.d.k+.no-vmsub', 'hermes3D.d.k-.no-vmsub'
                 ],    
@@ -245,6 +247,7 @@ theData_FUUL=loadData([
                 ["DataLib/unpolSIDIS/"])
 
 setSIDIS=theData.cut(cutFuncSIDIS) 
+setSIDIS=setSIDIS.cut(makeFUUL) 
 setSIDIS.prepare()
 
 setSIDIS_candidates=theData_candidates.cut(cutFuncSIDIS) 
@@ -277,7 +280,7 @@ Cerynia.harpyInterface.print_chi2_table(setSIDIS_candidates,sys_shift=True)
 #%%
 inARRAY_TMDR=[1.2, 0.0774868, 0.0282233, 0.236881]
 inARRAY_PDF=[0.655258, 0.330587, 0.614791, 5.53932, 44.5678, 0.83603, 0.0383789, 7.37422, 0.0, 1.0, 0.0, 0.04]
-inARRAY_FF=[0.104116, 0, 0, 0, 0.129601, 0, 0, 0, 0, 0, 0, 0]
+inARRAY_FF=[0.0, 0.1998, 0, 0, 0, 0.0906, 0.1999, 0, 0, 0, 0, 0]
 initialValues=(inARRAY_TMDR+inARRAY_PDF+inARRAY_FF)
 
 searchLimits=((1.0,2.5),(0.005,0.3) ,(-0.05,0.2), (0.005,3.),
@@ -286,9 +289,9 @@ searchLimits=((1.0,2.5),(0.005,0.3) ,(-0.05,0.2), (0.005,3.),
               (0.0001,100.), (0.0001,100.),(0.0001,100.),(0.0001,100.),
               (0.,100.), (0.25,30.),(0.,1.),(0.04,100.),
               ### FF:
-              (0.01,5.), (0.,10.),(0.,10.),(0.,10.),
-              (0.01,5.), (0.,10.),(0.,10.),(0.,10.),
-              (0.,10.),  (0.,10.),(0.,1.), (0.,1.))
+              (0.,5.), (0.,5.), (0.,1.), (0.,1.),
+              (0.,1.), (0.,5.), (0.,5.), (0.,1.),
+              (0.,1.), (0.,1.), (0.,1.), (0.,1.))
 
 # True=Fit; False=FIX 
 paramToMin=numpy.array((False, False, False, False,
@@ -297,15 +300,16 @@ paramToMin=numpy.array((False, False, False, False,
                       False, False, False, False,
                       False, False, False, False,
                       ### FF:
-                      True,  False, False, False,
-                      True,  False, False, False,
+                      True,  True,  False, False,
+                      False, True,  True,  False,
                       False, False, False, False))
+
 
 scale=numpy.array([1, 0.02062, 0.01133, 0.1566, 
                    ### PDF:
                    0.3076, 0.8814, 0.3085, 8.594, 10, 1.288, 0.07402, 10, 1, 1, 1, 1,
                    ### FF:
-                   0.5, 0.1, 0.1, 0.1, 0.5, 0.1, 0.1, 0.1, 0.1, 0.1, 1, 1])[paramToMin]
+                    0.07, 0.07, 1, 1, 1, 0.18, 0.18, 1, 1, 1, 1, 1])[paramToMin]
 
 #%%
 #######################################
